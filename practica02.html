@@ -6,7 +6,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Práctica 02 - Laboratorio</title>
+    <meta name="author" content="Dr. Manuel Lara Lozano">
+    <meta name="description" content="Manual de Prácticas de Laboratorio de Ciencias Ómicas: Metabolómica. Universidad Anáhuac México.">
+
+    <title>Práctica 02 | Ciencias Ómicas: Metabolómica</title>
 
     <style>
 
@@ -55,8 +58,29 @@
             margin: 10px 0;
         }
 
+        header h2 {
+            color: var(--cafe);
+            font-size: 21px;
+            border: none;
+            margin: 15px 0 8px;
+            padding: 0;
+        }
+
         header p {
             margin: 4px;
+        }
+
+        .asignatura {
+            font-size: 18px;
+            font-weight: bold;
+            color: var(--naranja);
+            margin-top: 12px;
+        }
+
+        .autor {
+            font-size: 15px;
+            color: var(--cafe);
+            margin-top: 8px;
         }
 
         /* CONTENEDOR PRINCIPAL */
@@ -145,6 +169,16 @@
             font-size: 13px;
         }
 
+        footer strong {
+            color: var(--cafe);
+        }
+
+        .derechos {
+            margin-top: 8px;
+            font-size: 12px;
+            color: #999;
+        }
+
         /* ADAPTACIÓN A CELULARES */
 
         @media (max-width: 600px) {
@@ -156,6 +190,10 @@
 
             header h1 {
                 font-size: 20px;
+            }
+
+            header h2 {
+                font-size: 18px;
             }
 
             .logo {
@@ -204,14 +242,19 @@
              alt="Logotipo Universidad Anáhuac México"
              class="logo">
 
-        <h1>Universidad Anáhuac México</h1>
-        <h1>Licenciatura en Biotecnología</h1>
-            
-        <h2>MANUAL DE PRÁCTICAS DE LABORATORIO</h1>
+        <h1>UNIVERSIDAD ANÁHUAC MÉXICO</h1>
 
-        <p>Ciencias ómicas: Metabolómica</p>
-        
-        <p>Dr. Manuel Lara Lozano</p>
+        <p>Licenciatura en Biotecnología</p>
+
+        <h2>MANUAL DE PRÁCTICAS DE LABORATORIO</h2>
+
+        <p class="asignatura">
+            Ciencias Ómicas: Metabolómica
+        </p>
+
+        <p class="autor">
+            Autor: <strong>Dr. Manuel Lara Lozano</strong>
+        </p>
 
     </header>
 
@@ -325,11 +368,21 @@
 
     <footer>
 
-        Manual académico de prácticas de laboratorio
+        <strong>Manual de Prácticas de Laboratorio</strong>
+
+        <br>
+
+        Ciencias Ómicas: Metabolómica
 
         <br>
 
         Universidad Anáhuac México
+
+        <div class="derechos">
+            Autor: Dr. Manuel Lara Lozano
+            <br>
+            Material académico elaborado para fines educativos.
+        </div>
 
     </footer>
 
