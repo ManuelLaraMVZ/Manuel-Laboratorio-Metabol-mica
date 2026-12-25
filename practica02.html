@@ -6,7 +6,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Práctica 02 - Laboratorio</title>
+    <title>Práctica 02 - Electroforesis en gel de agarosa</title>
 
     <style>
 
@@ -28,8 +28,6 @@
             margin: 0;
             line-height: 1.6;
         }
-
-        /* ENCABEZADO INSTITUCIONAL */
 
         header {
             background: white;
@@ -59,8 +57,6 @@
             margin: 4px;
         }
 
-        /* CONTENEDOR PRINCIPAL */
-
         .contenedor {
             max-width: 900px;
             margin: 35px auto;
@@ -69,8 +65,6 @@
             border-radius: 10px;
             box-shadow: 0 2px 12px rgba(0,0,0,0.06);
         }
-
-        /* TÍTULOS */
 
         h2 {
             color: var(--cafe);
@@ -83,8 +77,6 @@
             color: var(--cafe);
         }
 
-        /* INFORMACIÓN GENERAL */
-
         .informacion {
             background: #FFF3EB;
             padding: 18px;
@@ -93,13 +85,17 @@
             border-radius: 4px;
         }
 
-        /* LISTAS */
+        .seguridad {
+            background: #FFF3EB;
+            padding: 18px;
+            border-left: 5px solid var(--naranja);
+            margin: 25px 0;
+            border-radius: 4px;
+        }
 
         li {
             margin-bottom: 10px;
         }
-
-        /* BOTÓN */
 
         button {
             background: var(--naranja);
@@ -116,16 +112,12 @@
             background: #D94D00;
         }
 
-        /* PIE DE PÁGINA */
-
         footer {
             text-align: center;
             color: #777;
             padding: 25px;
             font-size: 13px;
         }
-
-        /* ADAPTACIÓN A CELULARES */
 
         @media (max-width: 600px) {
 
@@ -141,10 +133,7 @@
             .logo {
                 max-width: 140px;
             }
-
         }
-
-        /* IMPRESIÓN */
 
         @media print {
 
@@ -162,7 +151,6 @@
             footer {
                 display: none;
             }
-
         }
 
     </style>
@@ -194,9 +182,9 @@
 
         <div id="practica">
 
-            <h2>Práctica 01</h2>
+            <h2>Práctica 02</h2>
 
-            <h2>Extracción de aceites aromáticos de tejido vegetal</h2>
+            <h2>Electroforesis de ADN en gel de agarosa</h2>
 
             <div class="informacion">
 
@@ -204,7 +192,9 @@
 
                 <strong>Tipo de práctica:</strong> Experimental<br>
 
-                <strong>Muestra:</strong> Tejido vegetal
+                <strong>Muestra:</strong> ADN<br>
+
+                <strong>Técnica:</strong> Electroforesis en gel de agarosa
 
             </div>
 
@@ -212,64 +202,358 @@
             <h2>1. Objetivo</h2>
 
             <p>
-                Obtener una fracción aromática a partir de tejido
-                vegetal mediante un procedimiento de extracción
-                por arrastre de vapor.
+                Separar y visualizar fragmentos de ADN mediante
+                electroforesis en gel de agarosa, con la finalidad
+                de analizar su tamaño aproximado y evaluar la
+                integridad de las muestras.
             </p>
 
 
             <h2>2. Fundamento teórico</h2>
 
             <p>
-                Los aceites esenciales son mezclas de compuestos
-                volátiles presentes en diferentes tejidos vegetales.
-                Entre sus componentes destacan los terpenos y sus
-                derivados. La destilación por arrastre de vapor
-                permite recuperar parte de estos compuestos
-                aprovechando su volatilidad.
+                La electroforesis en gel de agarosa es una técnica
+                ampliamente utilizada en biología molecular para
+                separar fragmentos de ácidos nucleicos de acuerdo
+                con su tamaño.
+            </p>
+
+            <p>
+                El ADN presenta una carga neta negativa debido
+                a los grupos fosfato de su esqueleto molecular.
+                Cuando se aplica un campo eléctrico, las moléculas
+                de ADN migran a través de la matriz de agarosa
+                hacia el electrodo positivo.
+            </p>
+
+            <p>
+                La agarosa forma una matriz porosa que permite
+                la separación de los fragmentos. Los fragmentos
+                de menor tamaño generalmente migran más rápido
+                y recorren una mayor distancia que los fragmentos
+                de mayor tamaño.
+            </p>
+
+            <p>
+                Para estimar el tamaño de los fragmentos se utiliza
+                un marcador de peso molecular o DNA ladder, que
+                contiene fragmentos de ADN de tamaños conocidos.
+            </p>
+
+            <p>
+                Finalmente, los fragmentos pueden visualizarse
+                mediante colorantes fluorescentes que se unen
+                al ADN y permiten su detección bajo iluminación
+                apropiada.
             </p>
 
 
             <h2>3. Materiales y reactivos</h2>
 
+            <h3>Material biológico</h3>
+
             <ul>
-                <li>Tejido vegetal fresco.</li>
-                <li>Agua destilada.</li>
-                <li>Matraz de destilación.</li>
-                <li>Condensador.</li>
-                <li>Fuente de calentamiento.</li>
-                <li>Recipiente colector.</li>
-                <li>Equipo de protección personal.</li>
+                <li>Muestras de ADN previamente extraídas.</li>
+                <li>Marcador de peso molecular de ADN (DNA ladder).</li>
+            </ul>
+
+            <h3>Reactivos</h3>
+
+            <ul>
+                <li>Agarosa.</li>
+                <li>Buffer de electroforesis (TAE o TBE).</li>
+                <li>Buffer de carga para ADN (loading dye).</li>
+                <li>Colorante fluorescente para visualización de ADN.</li>
+                <li>Agua destilada o desionizada, según el procedimiento de preparación.</li>
+            </ul>
+
+            <h3>Material y equipo</h3>
+
+            <ul>
+                <li>Cámara de electroforesis horizontal.</li>
+                <li>Fuente de poder.</li>
+                <li>Charola para preparación del gel.</li>
+                <li>Peine para formación de pozos.</li>
+                <li>Matraz o recipiente resistente al calentamiento.</li>
+                <li>Micropipetas y puntas.</li>
+                <li>Microtubos.</li>
+                <li>Balanza.</li>
+                <li>Horno de microondas o sistema de calentamiento adecuado.</li>
+                <li>Transiluminador UV o sistema de luz azul compatible con el colorante.</li>
             </ul>
 
 
             <h2>4. Procedimiento</h2>
 
+            <h3>4.1. Preparación del gel de agarosa</h3>
+
             <ol>
-                <li>Pesar y registrar la cantidad de tejido vegetal.</li>
-                <li>Fragmentar el tejido vegetal.</li>
-                <li>Colocar el tejido y el agua en el sistema de destilación.</li>
-                <li>Verificar el montaje del sistema.</li>
-                <li>Realizar el procedimiento bajo supervisión del docente.</li>
-                <li>Recuperar el destilado y registrar sus características.</li>
+
+                <li>
+                    Seleccionar la concentración de agarosa
+                    de acuerdo con el tamaño de los fragmentos
+                    de ADN que se desean separar.
+                </li>
+
+                <li>
+                    Pesar la cantidad correspondiente de agarosa
+                    y agregarla al volumen requerido de buffer
+                    de electroforesis (TAE o TBE).
+                </li>
+
+                <li>
+                    Calentar la mezcla hasta conseguir la
+                    disolución completa de la agarosa,
+                    siguiendo las indicaciones del fabricante.
+                </li>
+
+                <li>
+                    Permitir que la solución disminuya su
+                    temperatura antes de agregar el colorante,
+                    cuando el procedimiento y el reactivo
+                    seleccionado así lo requieran.
+                </li>
+
+                <li>
+                    Colocar los extremos de la charola,
+                    introducir el peine y verter la solución
+                    de agarosa.
+                </li>
+
+                <li>
+                    Dejar solidificar el gel y retirar
+                    cuidadosamente el peine.
+                </li>
+
             </ol>
 
 
-            <h2>5. Registro de resultados</h2>
+            <h3>4.2. Preparación de las muestras</h3>
+
+            <ol>
+
+                <li>
+                    Identificar los microtubos correspondientes
+                    a cada muestra de ADN.
+                </li>
+
+                <li>
+                    Mezclar las muestras con el buffer de carga,
+                    de acuerdo con las instrucciones del fabricante.
+                </li>
+
+                <li>
+                    Preparar el marcador de peso molecular
+                    conforme a las recomendaciones del proveedor.
+                </li>
+
+            </ol>
+
+
+            <h3>4.3. Montaje y corrida electroforética</h3>
+
+            <ol>
+
+                <li>
+                    Colocar el gel solidificado dentro de la
+                    cámara de electroforesis.
+                </li>
+
+                <li>
+                    Agregar buffer de electroforesis hasta
+                    cubrir adecuadamente el gel.
+                </li>
+
+                <li>
+                    Cargar cuidadosamente las muestras de ADN
+                    y el marcador de peso molecular en los
+                    pozos correspondientes.
+                </li>
+
+                <li>
+                    Colocar la tapa de la cámara y conectar
+                    los electrodos a la fuente de poder,
+                    verificando la polaridad.
+                </li>
+
+                <li>
+                    Aplicar el voltaje establecido de acuerdo
+                    con las dimensiones del gel y las
+                    recomendaciones del equipo.
+                </li>
+
+                <li>
+                    Permitir la migración del ADN hasta
+                    alcanzar una separación adecuada de
+                    los fragmentos.
+                </li>
+
+                <li>
+                    Apagar la fuente de poder antes de
+                    manipular la cámara o retirar el gel.
+                </li>
+
+            </ol>
+
+
+            <h3>4.4. Visualización de los fragmentos de ADN</h3>
+
+            <ol>
+
+                <li>
+                    Retirar cuidadosamente el gel de la
+                    cámara de electroforesis.
+                </li>
+
+                <li>
+                    Visualizar los fragmentos de ADN mediante
+                    el sistema de iluminación compatible
+                    con el colorante utilizado.
+                </li>
+
+                <li>
+                    Registrar la imagen del gel y documentar
+                    la posición de las bandas obtenidas.
+                </li>
+
+                <li>
+                    Comparar las bandas de las muestras
+                    con el marcador de peso molecular.
+                </li>
+
+            </ol>
+
+
+            <h2>5. Registro y análisis de resultados</h2>
 
             <p>
-                Registrar el volumen obtenido, las características
-                organolépticas y las observaciones del procedimiento.
+                Registrar los resultados obtenidos durante
+                la electroforesis y analizar el patrón de
+                migración de las muestras de ADN.
             </p>
+
+            <p>
+                Para el análisis se deberán considerar
+                los siguientes aspectos:
+            </p>
+
+            <ul>
+
+                <li>
+                    Presencia o ausencia de bandas de ADN.
+                </li>
+
+                <li>
+                    Número de bandas observadas por muestra.
+                </li>
+
+                <li>
+                    Tamaño aproximado de los fragmentos
+                    mediante comparación con el marcador
+                    de peso molecular.
+                </li>
+
+                <li>
+                    Intensidad de fluorescencia de las bandas.
+                </li>
+
+                <li>
+                    Presencia de arrastre (smearing) u otros
+                    patrones que puedan indicar degradación
+                    o problemas en la calidad de las muestras.
+                </li>
+
+            </ul>
 
 
             <h2>6. Cuestionario</h2>
 
             <ol>
-                <li>¿Qué es un aceite esencial?</li>
-                <li>¿Cuál es el fundamento de la destilación por arrastre de vapor?</li>
-                <li>¿Qué factores pueden modificar el rendimiento de extracción?</li>
+
+                <li>
+                    ¿Cuál es el fundamento de la electroforesis
+                    en gel de agarosa?
+                </li>
+
+                <li>
+                    ¿Por qué el ADN migra hacia el electrodo
+                    positivo durante la electroforesis?
+                </li>
+
+                <li>
+                    ¿Qué función desempeña la agarosa
+                    en la separación de los fragmentos de ADN?
+                </li>
+
+                <li>
+                    ¿Qué es un marcador de peso molecular
+                    y cuál es su utilidad?
+                </li>
+
+                <li>
+                    ¿Cómo influye la concentración de agarosa
+                    en la separación de los fragmentos de ADN?
+                </li>
+
+                <li>
+                    ¿Qué factores pueden modificar la
+                    migración electroforética del ADN?
+                </li>
+
+                <li>
+                    ¿Qué información puede obtenerse
+                    a partir de la intensidad y el patrón
+                    de las bandas observadas?
+                </li>
+
             </ol>
+
+
+            <h2>7. Medidas de seguridad</h2>
+
+            <div class="seguridad">
+
+                <ul>
+
+                    <li>
+                        Utilizar bata, guantes y lentes de
+                        seguridad durante el desarrollo
+                        de la práctica.
+                    </li>
+
+                    <li>
+                        Manipular cuidadosamente la agarosa
+                        caliente para evitar quemaduras.
+                    </li>
+
+                    <li>
+                        No manipular la cámara de electroforesis
+                        mientras la fuente de poder se encuentre
+                        encendida.
+                    </li>
+
+                    <li>
+                        Utilizar protección ocular adecuada
+                        cuando se trabaje con sistemas
+                        de iluminación ultravioleta.
+                    </li>
+
+                    <li>
+                        Manipular los colorantes fluorescentes
+                        de acuerdo con su ficha de datos
+                        de seguridad y las indicaciones
+                        del fabricante.
+                    </li>
+
+                    <li>
+                        Depositar los residuos generados
+                        en los contenedores correspondientes,
+                        de acuerdo con las normas del laboratorio.
+                    </li>
+
+                </ul>
+
+            </div>
 
         </div>
 
