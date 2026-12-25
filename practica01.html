@@ -1,0 +1,210 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Práctica 01 - Laboratorio</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            margin: 0;
+            color: #333;
+        }
+
+        header {
+            background: #7A0019;
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        header h1 {
+            margin-bottom: 8px;
+        }
+
+        .contenedor {
+            max-width: 900px;
+            margin: 30px auto;
+            background: white;
+            padding: 35px;
+            border-radius: 10px;
+        }
+
+        h2 {
+            color: #7A0019;
+            border-bottom: 2px solid #7A0019;
+            padding-bottom: 8px;
+        }
+
+        .informacion {
+            background: #f5eeee;
+            padding: 15px;
+            border-left: 5px solid #7A0019;
+            margin-bottom: 25px;
+        }
+
+        li {
+            margin-bottom: 10px;
+            line-height: 1.5;
+        }
+
+        p {
+            line-height: 1.7;
+        }
+
+        button {
+            background: #7A0019;
+            color: white;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        button:hover {
+            background: #570013;
+        }
+
+        footer {
+            text-align: center;
+            color: #777;
+            padding: 20px;
+            font-size: 13px;
+        }
+
+        @media print {
+            button {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>MANUAL DE PRÁCTICAS DE LABORATORIO</h1>
+    <p>Licenciatura en Biotecnología</p>
+    <p>Universidad Anáhuac México</p>
+</header>
+
+<div class="contenedor">
+
+    <div id="practica">
+
+        <h2>Práctica 01</h2>
+
+        <h2>Extracción de aceites aromáticos
+        de tejido vegetal</h2>
+
+        <div class="informacion">
+            <strong>Duración:</strong> 3 horas<br>
+            <strong>Tipo de práctica:</strong> Experimental<br>
+            <strong>Muestra:</strong> Tejido vegetal
+        </div>
+
+        <h2>1. Objetivo</h2>
+
+        <p>
+        Obtener una fracción aromática a partir de tejido
+        vegetal mediante un procedimiento de extracción
+        por arrastre de vapor.
+        </p>
+
+        <h2>2. Fundamento teórico</h2>
+
+        <p>
+        Los aceites esenciales son mezclas de compuestos
+        volátiles presentes en diferentes tejidos vegetales.
+        Entre sus componentes destacan los terpenos y sus
+        derivados. La destilación por arrastre de vapor
+        permite recuperar parte de estos compuestos
+        aprovechando su volatilidad.
+        </p>
+
+        <h2>3. Materiales y reactivos</h2>
+
+        <ul>
+            <li>Tejido vegetal fresco.</li>
+            <li>Agua destilada.</li>
+            <li>Matraz de destilación.</li>
+            <li>Condensador.</li>
+            <li>Fuente de calentamiento.</li>
+            <li>Recipiente colector.</li>
+            <li>Equipo de protección personal.</li>
+        </ul>
+
+        <h2>4. Procedimiento</h2>
+
+        <ol>
+            <li>Pesar y registrar la cantidad de tejido vegetal.</li>
+            <li>Fragmentar el tejido vegetal.</li>
+            <li>Colocar el tejido y el agua en el sistema de destilación.</li>
+            <li>Verificar el montaje del sistema.</li>
+            <li>Realizar el procedimiento bajo supervisión del docente.</li>
+            <li>Recuperar el destilado y registrar sus características.</li>
+        </ol>
+
+        <h2>5. Registro de resultados</h2>
+
+        <p>
+        Registrar el volumen obtenido, las características
+        organolépticas y las observaciones del procedimiento.
+        </p>
+
+        <h2>6. Cuestionario</h2>
+
+        <ol>
+            <li>¿Qué es un aceite esencial?</li>
+            <li>¿Cuál es el fundamento de la destilación por arrastre de vapor?</li>
+            <li>¿Qué factores pueden modificar el rendimiento de extracción?</li>
+        </ol>
+
+    </div>
+
+    <hr>
+
+    <p><strong>Herramientas para el secretario:</strong></p>
+
+    <button onclick="copiarPractica()">
+        Copiar práctica
+    </button>
+
+</div>
+
+<footer>
+    Manual académico de prácticas de laboratorio
+    <br>
+    Universidad Anáhuac México
+</footer>
+
+<script>
+function copiarPractica() {
+
+    const contenido = document.getElementById("practica");
+
+    const seleccion = window.getSelection();
+
+    const rango = document.createRange();
+
+    rango.selectNodeContents(contenido);
+
+    seleccion.removeAllRanges();
+
+    seleccion.addRange(rango);
+
+    document.execCommand("copy");
+
+    seleccion.removeAllRanges();
+
+    alert("¡Práctica copiada! Ya puedes pegarla en Word.");
+}
+</script>
+
+</body>
+</html>
