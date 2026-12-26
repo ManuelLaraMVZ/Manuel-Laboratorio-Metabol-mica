@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 
@@ -5,7 +6,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Práctica 01 - Laboratorio</title>
+    <title>Práctica 01 - Extracción de ARN total</title>
 
     <style>
 
@@ -54,6 +55,20 @@
             margin: 10px 0;
         }
 
+        header h2 {
+            color: var(--cafe);
+            font-size: 19px;
+            border: none;
+            margin: 8px 0;
+            padding: 0;
+        }
+
+        header h3 {
+            color: var(--cafe);
+            font-size: 16px;
+            margin: 8px 0;
+        }
+
         header p {
             margin: 4px;
         }
@@ -92,6 +107,16 @@
             border-radius: 4px;
         }
 
+        /* NOTAS DEL PROCEDIMIENTO */
+
+        .nota {
+            background: #FFF3EB;
+            border-left: 5px solid var(--naranja);
+            padding: 12px 16px;
+            margin: 12px 0;
+            border-radius: 4px;
+        }
+
         /* LISTAS */
 
         li {
@@ -100,39 +125,46 @@
 
         /* BOTONES */
 
+        .boton-menu,
+        .btn-geles,
         button {
-            background: var(--naranja);
-            color: white;
-            border: none;
-            padding: 12px 22px;
-            border-radius: 5px;
-            cursor: pointer;
-            font-size: 15px;
-            font-weight: bold;
-        }
-
-        button:hover {
-            background: #D94D00;
-        }
-
-        /* BOTÓN REGRESAR AL MENÚ */
-
-        .boton-menu {
             display: inline-block;
-            background: var(--cafe);
+            background: var(--naranja);
             color: white;
             text-decoration: none;
             padding: 12px 22px;
             border-radius: 5px;
             font-size: 15px;
             font-weight: bold;
-            margin-bottom: 25px;
+            border: none;
+            cursor: pointer;
             transition: background 0.3s ease;
+        }
+
+        .boton-menu {
+            background: var(--cafe);
+            margin-bottom: 25px;
         }
 
         .boton-menu:hover {
             background: var(--naranja);
-            color: white;
+        }
+
+        .btn-geles {
+            margin: 12px 0;
+        }
+
+        .btn-geles:hover,
+        button:hover {
+            background: #D94D00;
+        }
+
+        /* BOTÓN DE COPIAR */
+
+        .herramientas {
+            border-top: 1px solid #DDDDDD;
+            margin-top: 35px;
+            padding-top: 20px;
         }
 
         /* PIE DE PÁGINA */
@@ -161,10 +193,12 @@
                 max-width: 140px;
             }
 
-            .boton-menu {
+            .boton-menu,
+            .btn-geles {
                 display: block;
                 text-align: center;
             }
+
         }
 
         /* IMPRESIÓN */
@@ -204,13 +238,19 @@
              class="logo">
 
         <h1>Universidad Anáhuac México</h1>
- 	<h1>Facultad de Ciencias de la Salud<h1>
-        <h1>Licenciatura en Biotecnología<h1>
-        <h2>MANUAL DE PRÁCTICAS DE LABORATORIO<h2>
-        <h2>Ciencias ómicas: Metabolómica<h2>
+
+        <h1>Facultad de Ciencias de la Salud</h1>
+
+        <h1>Licenciatura en Biotecnología</h1>
+
+        <h2>MANUAL DE PRÁCTICAS DE LABORATORIO</h2>
+
+        <h2>Ciencias Ómicas: Metabolómica</h2>
+
         <h3>Dr. Manuel Lara Lozano</h3>
 
     </header>
+
 
     <!-- CONTENIDO DE LA PRÁCTICA -->
 
@@ -222,11 +262,15 @@
             ← Regresar al menú principal
         </a>
 
+
         <div id="practica">
 
             <h2>Práctica 01</h2>
 
             <h2>Extracción de ARN total</h2>
+
+
+            <!-- INFORMACIÓN GENERAL -->
 
             <div class="informacion">
 
@@ -239,116 +283,280 @@
             </div>
 
 
+            <!-- OBJETIVO -->
+
             <h2>1. Objetivo</h2>
 
             <p>
                 Obtener ARN total a partir de una muestra de tejido biológico
-				mediante un procedimiento de extracción y purificación, con la 
-				finalidad de recuperar material genético de calidad e integridad 
-				adecuadas para su posterior análisis molecular.
+                mediante un procedimiento de extracción y purificación, con la
+                finalidad de recuperar material genético de calidad e integridad
+                adecuadas para su posterior análisis molecular.
             </p>
 
+
+            <!-- FUNDAMENTO -->
 
             <h2>2. Fundamento teórico</h2>
 
             <p>
-                La extracción de ARN total es un procedimiento que permite obtener 
-				las diferentes moléculas de ARN presentes en una muestra biológica. 
-				Para ello, se realiza la ruptura de las células y la liberación de 
-				su contenido, seguida de la separación y purificación del ARN mediante 
-				reactivos específicos.
+                La extracción de ARN total es un procedimiento que permite obtener
+                las diferentes moléculas de ARN presentes en una muestra biológica.
+                Para ello, se realiza la ruptura de las células y la liberación de
+                su contenido, seguida de la separación y purificación del ARN mediante
+                reactivos específicos.
             </p>
 
 
+            <!-- MATERIALES -->
+
             <h2>3. Materiales y reactivos</h2>
 
+            <h3>Material biológico</h3>
+
             <ul>
-                <li>Tejido vegetal fresco.</li>
-                <li>Agua destilada.</li>
-                <li>Matraz de destilación.</li>
-                <li>Condensador.</li>
-                <li>Fuente de calentamiento.</li>
-                <li>Recipiente colector.</li>
+                <li>Tejido de rata.</li>
+            </ul>
+
+            <h3>Reactivos</h3>
+
+            <ul>
+                <li>TRIzol.</li>
+                <li>Cloroformo.</li>
+                <li>Isopropanol.</li>
+                <li>Etanol al 70–75 % grado biología molecular.</li>
+                <li>Agua grado biología molecular (GBM).</li>
+            </ul>
+
+            <h3>Material y equipo</h3>
+
+            <ul>
+                <li>Tubos de microcentrífuga de 1.5 mL y 200 µL.</li>
+                <li>Micropipetas y puntas.</li>
+                <li>Pistilo para disgregación de tejidos.</li>
+                <li>Mortero previamente congelado.</li>
+                <li>Vórtex.</li>
+                <li>Centrífuga refrigerada.</li>
+                <li>Espectrofotómetro digital.</li>
+                <li>Equipo para electroforesis en gel de agarosa.</li>
                 <li>Equipo de protección personal.</li>
             </ul>
 
 
+            <!-- PROCEDIMIENTO -->
+
             <h2>4. Procedimiento</h2>
 
             <ol>
-                <li>Anotar que tejido les tocó: _________.</li>
-				<li>Encender la centrífuga con refrigeración, cerrarla y programar que esté a 4 °C.</li>
-                <li>Si el tejido es suave y viene en trizol, disgregar con un pistilo. 
-					Si el tejido es fibroso, ocupar mortero previamente congelado.</li>
-                <li>Adicionar 800 &micro;L de TRIzol.</li>
-                <li>Homogenizar por pipeteo o por Vortex.</li>
-                <li>Centrifugar a 8,000 rpm por 2 min y recuperar el sobrenadante a un tubo nuevo de 1.5 mL.</li>
-                <li>Adicionar TRIzol suficiente para llevar a un volúmen final de 1 mL.</li>
-				<li>Adicionar 200 &micro;L de Cloroformo y homogenizar vigorosamente con la mano.</li>
-				<li>Incubar 5 min a temperatura ambiente (la última muestra pone el tiempo).</li>
-				<li>Centrifugar a 12,000 rpm por 10 - 15 min a 4° C.</li>
-				    <div class="nota">
-        				<strong>Nota:</strong> Mientras se centrifuga la muestra, rotular un tubo nuevo de 1.5 mL 
-						con el siguiente código: en la parte superior Rno_TEJIDO_ARNt; y en la parte lateral:
-						Rno_TEJIDO_ARNt y Mtb-P1-INICIALES DEL EQUIPO. Sellar la parte lateral con cinta adhesiva.
-   					 </div>
-				<li>Recuperar la fase acuosa en el tubo nuevo.</li>
-				<li>Adicionar 500 &micro;L de Isopropanol y mezclar de 6 a 8 veces por inversión suave.</li>
-				<div class="nota">
-        				<strong>Nota:</strong> Durante las primeras tres inversiones, se pueden ver unos hilos
-						formados por el ARN y las sales.
-   					 </div>
-				<li>Colocar la muestra en la centrífuga fria por 4 min.</li>
-				<li>Centrifugar a 12,000 rpm por 8 - 10 min a 4° C.</li>
-				<div class="nota">
-        				<strong>Nota:</strong> Verificar si se formó el pellet.
-   					 </div>
-				<li>Descartar el sobrenadante por decantación, procurando no perder la vista del pellet.</li>
-				<li>Adicionar 1 mL de Etanol al 70 - 75 % GBM (grado biología molecular).</li>
-				<div class="nota">
-        				<strong>Nota:</strong> Es un punto de pausa, se puede almacenar la muestra en congelación
-						a -20 o -80 °C, dependiendo el tiempo de almacenamiento.
-   					 </div>
-				<li>Dar un golpe de Vortex para desprender el pellet.</li>
-				<div class="nota">
-        				<strong>Nota:</strong> Procurar no excederse o se disgrega el pellet.
-   					 </div>
-				<li>Centrifugar a 7,500 rpm por 5 min, puede ser a temperatura ambiente.</li>
 
-				<li>Descartar el sobrenadante por decantación.</li>
-				<div class="nota">
-        				<strong>Nota:</strong> En este punto, no perder de vista el pellet porque puede desprenderse 
-						y eliminarse por error.
-   					 </div>
-				<li>Adicionar Agua GBM, resuspender suavemente por pipeteo y si no se ocupa, almacenar a -80 °C hasta su uso.</li>
-				<div class="nota">
-        				<strong>Nota:</strong> La cantidad de Agua GBM dependerá del tamaño del pellet.
-   					 </div>
-				<li>En un tubo de 200 uL, realizar una dilución 1:10 en un volumen final de 30 uL y etiquetarlo con las iniciales del equipo.</li>
-				<li>Realizar la lectura de la concentración y pureza del material genético obtenido mediante espectrofotometría digital.</li>
-				<div class="nota">
-        				<strong>Nota:</strong> Asegurarse que el valor leído sea para ARN (40)
-   					 </div>
-				<li>Realizar el corrimiento electroforético en un gel de agarosa al 1% .</li>
-					<a href="recursos/preparacion-geles.html" class="btn-geles">
-   					 Elaboración de geles de agarosa
-					</a>
+                <li>
+                    Anotar qué tejido les tocó: __________.
+                </li>
+
+                <li>
+                    Encender la centrífuga con refrigeración, cerrarla y programar
+                    que esté a 4 °C.
+                </li>
+
+                <li>
+                    Si el tejido es suave y viene en TRIzol, disgregar con un pistilo.
+                    Si el tejido es fibroso, utilizar un mortero previamente congelado.
+                </li>
+
+                <li>
+                    Adicionar 800 µL de TRIzol.
+                </li>
+
+                <li>
+                    Homogeneizar por pipeteo o mediante vórtex.
+                </li>
+
+                <li>
+                    Centrifugar a 8,000 rpm por 2 min y recuperar el sobrenadante
+                    en un tubo nuevo de 1.5 mL.
+                </li>
+
+                <li>
+                    Adicionar TRIzol suficiente para llevar a un volumen final de 1 mL.
+                </li>
+
+                <li>
+                    Adicionar 200 µL de cloroformo y homogenizar vigorosamente
+                    con la mano.
+                </li>
+
+                <li>
+                    Incubar 5 min a temperatura ambiente (la última muestra
+                    pone el tiempo).
+                </li>
+
+                <li>
+                    Centrifugar a 12,000 rpm por 10–15 min a 4 °C.
+                </li>
+
+                <li>
+
+                    <div class="nota">
+                        <strong>Nota:</strong> Mientras se centrifuga la muestra,
+                        rotular un tubo nuevo de 1.5 mL con el siguiente código:
+                        en la parte superior Rno_TEJIDO_ARNt; y en la parte lateral:
+                        Rno_TEJIDO_ARNt y Mtb-P1-INICIALES DEL EQUIPO.
+                        Sellar la parte lateral con cinta adhesiva.
+                    </div>
+
+                </li>
+
+                <li>
+                    Recuperar la fase acuosa en el tubo nuevo.
+                </li>
+
+                <li>
+                    Adicionar 500 µL de isopropanol y mezclar de 6 a 8 veces
+                    por inversión suave.
+
+                    <div class="nota">
+                        <strong>Nota:</strong> Durante las primeras tres inversiones,
+                        se pueden observar unos hilos formados por el ARN y las sales.
+                    </div>
+                </li>
+
+                <li>
+                    Colocar la muestra en la centrífuga fría por 4 min.
+                </li>
+
+                <li>
+                    Centrifugar a 12,000 rpm por 8–10 min a 4 °C.
+
+                    <div class="nota">
+                        <strong>Nota:</strong> Verificar si se formó el pellet.
+                    </div>
+                </li>
+
+                <li>
+                    Descartar el sobrenadante por decantación, procurando no perder
+                    de vista el pellet.
+                </li>
+
+                <li>
+                    Adicionar 1 mL de etanol al 70–75 % GBM (grado biología molecular).
+
+                    <div class="nota">
+                        <strong>Nota:</strong> Es un punto de pausa. Se puede almacenar
+                        la muestra en congelación a -20 o -80 °C, dependiendo del
+                        tiempo de almacenamiento.
+                    </div>
+                </li>
+
+                <li>
+                    Dar un golpe de vórtex para desprender el pellet.
+
+                    <div class="nota">
+                        <strong>Nota:</strong> Procurar no excederse para evitar
+                        que se disgregue el pellet.
+                    </div>
+                </li>
+
+                <li>
+                    Centrifugar a 7,500 rpm por 5 min; puede ser a temperatura ambiente.
+                </li>
+
+                <li>
+                    Descartar el sobrenadante por decantación.
+
+                    <div class="nota">
+                        <strong>Nota:</strong> En este punto, no perder de vista
+                        el pellet porque puede desprenderse y eliminarse por error.
+                    </div>
+                </li>
+
+                <li>
+                    Adicionar agua GBM, resuspender suavemente por pipeteo y,
+                    si no se utiliza, almacenar a -80 °C hasta su uso.
+
+                    <div class="nota">
+                        <strong>Nota:</strong> La cantidad de agua GBM dependerá
+                        del tamaño del pellet.
+                    </div>
+                </li>
+
+                <li>
+                    En un tubo de 200 µL, realizar una dilución 1:10 en un volumen
+                    final de 30 µL y etiquetarlo con las iniciales del equipo.
+                </li>
+
+                <li>
+                    Realizar la lectura de la concentración y pureza del material
+                    genético obtenido mediante espectrofotometría digital.
+
+                    <div class="nota">
+                        <strong>Nota:</strong> Asegurarse de seleccionar el modo
+                        de lectura para ARN (factor de conversión 40).
+                    </div>
+                </li>
+
+                <li>
+
+                    Realizar el corrimiento electroforético en un gel de agarosa al 1 %.
+
+                    <!-- BOTÓN AL RECURSO COMPLEMENTARIO -->
+
+                    <a href="recursos/preparacion-geles.html"
+                       class="btn-geles">
+
+                        Elaboración de geles de agarosa →
+
+                    </a>
+
+                </li>
+
             </ol>
+
+
+            <!-- RESULTADOS -->
 
             <h2>5. Registro de resultados</h2>
 
             <p>
-                Registrar el volumen obtenido, las características
-                organolépticas y las observaciones del procedimiento.
+                Registrar el volumen obtenido, la concentración de ARN,
+                los valores de pureza (A260/A280 y A260/A230), las
+                características del material obtenido y las observaciones
+                del procedimiento.
             </p>
 
+
+            <!-- CUESTIONARIO -->
 
             <h2>6. Cuestionario</h2>
 
             <ol>
-                <li>¿Qué es un aceite esencial?</li>
-                <li>¿Cuál es el fundamento de la destilación por arrastre de vapor?</li>
-                <li>¿Qué factores pueden modificar el rendimiento de extracción?</li>
+
+                <li>
+                    ¿Cuál es la función del TRIzol durante la extracción de ARN?
+                </li>
+
+                <li>
+                    ¿Cuál es la función del cloroformo en el proceso de separación
+                    de las fases?
+                </li>
+
+                <li>
+                    ¿Por qué se utiliza isopropanol durante la extracción de ARN?
+                </li>
+
+                <li>
+                    ¿Qué indican los valores de absorbancia A260/A280 y A260/A230?
+                </li>
+
+                <li>
+                    ¿Por qué es importante evitar la degradación del ARN durante
+                    el procedimiento?
+                </li>
+
+                <li>
+                    ¿Cuál es la utilidad de realizar una electroforesis en gel
+                    de agarosa para evaluar el ARN obtenido?
+                </li>
+
             </ol>
 
         </div>
@@ -356,13 +564,23 @@
 
         <hr>
 
+
         <!-- HERRAMIENTAS PARA EL SECRETARIO -->
 
-        <h3>Herramientas para el secretario</h3>
+        <div class="herramientas">
 
-        <button onclick="copiarPractica()">
-            Copiar práctica
-        </button>
+            <h3>Herramientas para el secretario</h3>
+
+            <p>
+                Utiliza el siguiente botón para copiar el contenido
+                de la práctica y pegarlo en un documento de Word.
+            </p>
+
+            <button onclick="copiarPractica()">
+                Copiar práctica
+            </button>
+
+        </div>
 
     </div>
 
@@ -376,10 +594,14 @@
         <br>
 
         Universidad Anáhuac México
-		 <br>
-		Facultad de Ciencias de la Salud
-		 <br>
-		Licenciatura en Biotecnología
+
+        <br>
+
+        Facultad de Ciencias de la Salud
+
+        <br>
+
+        Licenciatura en Biotecnología
 
     </footer>
 
