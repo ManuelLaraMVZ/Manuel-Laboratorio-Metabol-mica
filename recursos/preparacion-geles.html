@@ -13,6 +13,7 @@
         :root {
             --naranja: #FF5900;
             --naranja-oscuro: #D94B00;
+            --cafe: #6B3F23;
             --gris: #555555;
             --gris-claro: #F4F4F4;
             --blanco: #FFFFFF;
@@ -30,23 +31,27 @@
             line-height: 1.6;
         }
 
+        /* ENCABEZADO */
+
         header {
             background: var(--blanco);
-            padding: 25px 20px;
+            padding: 30px 20px;
             border-bottom: 5px solid var(--naranja);
             text-align: center;
         }
 
         header h1 {
-            color: var(--naranja);
+            color: var(--cafe);
             margin: 0;
-            font-size: 28px;
+            font-size: 27px;
         }
 
         header p {
             color: var(--gris);
             margin: 8px 0 0;
         }
+
+        /* CONTENEDOR */
 
         .contenedor {
             max-width: 950px;
@@ -62,17 +67,21 @@
             margin-bottom: 25px;
         }
 
+        /* TÍTULOS */
+
         h2 {
-            color: var(--naranja);
-            border-bottom: 2px solid #EEEEEE;
+            color: var(--cafe);
+            border-bottom: 2px solid var(--naranja);
             padding-bottom: 8px;
             margin-top: 0;
         }
 
         h3 {
-            color: #444444;
+            color: var(--cafe);
             margin-top: 22px;
         }
+
+        /* NOTAS */
 
         .nota {
             background: #FFF3EB;
@@ -89,6 +98,8 @@
             margin: 20px 0;
             border-radius: 4px;
         }
+
+        /* TABLAS */
 
         table {
             width: 100%;
@@ -112,6 +123,8 @@
             background: #F8F8F8;
         }
 
+        /* FÓRMULAS */
+
         .formula {
             background: var(--gris-claro);
             padding: 18px;
@@ -121,6 +134,8 @@
             font-weight: bold;
             margin: 20px 0;
         }
+
+        /* BOTONES */
 
         .botones {
             display: flex;
@@ -140,19 +155,48 @@
             border: none;
             cursor: pointer;
             font-size: 14px;
+            transition: background 0.3s ease;
         }
 
         .boton:hover {
             background: var(--naranja-oscuro);
         }
 
-        .boton-secundario {
-            background: #555555;
+        .boton-menu {
+            background: var(--cafe);
         }
 
-        .boton-secundario:hover {
-            background: #333333;
+        .boton-menu:hover {
+            background: var(--naranja);
         }
+
+        /* IMÁGENES DE REFERENCIA */
+
+        .imagen-paso {
+            margin: 20px auto;
+            text-align: center;
+            max-width: 650px;
+        }
+
+        .imagen-paso img {
+            display: block;
+            width: 100%;
+            max-height: 400px;
+            object-fit: contain;
+            background: #F4F4F4;
+            border-radius: 8px;
+            border: 1px solid #DDDDDD;
+            padding: 5px;
+        }
+
+        .imagen-paso figcaption {
+            color: #666666;
+            font-size: 13px;
+            margin-top: 8px;
+            font-style: italic;
+        }
+
+        /* PIE DE PÁGINA */
 
         footer {
             text-align: center;
@@ -161,7 +205,10 @@
             font-size: 13px;
         }
 
+        /* CELULARES */
+
         @media (max-width: 600px) {
+
             .contenido {
                 padding: 20px;
             }
@@ -173,27 +220,70 @@
             table {
                 font-size: 13px;
             }
+
+            .boton {
+                width: 100%;
+                text-align: center;
+            }
+
+        }
+
+        /* IMPRESIÓN */
+
+        @media print {
+
+            body {
+                background: white;
+            }
+
+            .contenedor {
+                margin: 0;
+                max-width: 100%;
+            }
+
+            .botones,
+            footer {
+                display: none;
+            }
+
+            .contenido {
+                box-shadow: none;
+                break-inside: avoid;
+            }
+
         }
 
     </style>
+
 </head>
 
 <body>
 
+<!-- ENCABEZADO -->
+
 <header>
+
     <h1>Elaboración de geles de agarosa</h1>
-    <p>Recurso complementario | Laboratorio de Biotecnología</p>
+
+    <p>Recurso complementario | Laboratorio de Metabolómica</p>
+
 </header>
+
 
 <div class="contenedor">
 
-        <!-- BOTÓN REGRESAR AL MENÚ PRINCIPAL -->
+    <!-- REGRESAR AL MENÚ PRINCIPAL -->
 
-        <a href="index.html" class="boton-menu">
+    <div class="botones">
+
+        <a href="../index.html" class="boton boton-menu">
             ← Regresar al menú principal
         </a>
 
-    <!-- OBJETIVO -->
+    </div>
+
+
+    <!-- 1. OBJETIVO -->
 
     <section class="contenido">
 
@@ -207,7 +297,8 @@
 
     </section>
 
-    <!-- FUNDAMENTO -->
+
+    <!-- 2. FUNDAMENTO -->
 
     <section class="contenido">
 
@@ -236,7 +327,8 @@
 
     </section>
 
-    <!-- MATERIALES -->
+
+    <!-- 3. MATERIALES -->
 
     <section class="contenido">
 
@@ -260,13 +352,13 @@
         <ul>
             <li>Agarosa.</li>
             <li>Buffer de electroforesis (TAE o TBE).</li>
-            <li>Agua destilada, cuando corresponda a la preparación del buffer.</li>
-            <li>Colorante para ácidos nucleicos, según el protocolo de trabajo.</li>
+            <li>Colorante para ácidos nucleicos, según el protocolo.</li>
         </ul>
 
     </section>
 
-    <!-- CONCENTRACIONES -->
+
+    <!-- 4. CONCENTRACIONES -->
 
     <section class="contenido">
 
@@ -289,6 +381,7 @@
             </thead>
 
             <tbody>
+
                 <tr>
                     <td>0.8 %</td>
                     <td>0.40 g</td>
@@ -312,20 +405,24 @@
                     <td>1.00 g</td>
                     <td>50 mL</td>
                 </tr>
+
             </tbody>
 
         </table>
 
         <div class="nota">
+
             <strong>Nota:</strong> Las cantidades de la tabla son
             ejemplos para preparar 50 mL de gel. La concentración
             debe seleccionarse de acuerdo con el tamaño de los
             fragmentos de ADN que se desean separar.
+
         </div>
 
     </section>
 
-    <!-- CALCULO -->
+
+    <!-- 5. CÁLCULO -->
 
     <section class="contenido">
 
@@ -337,8 +434,10 @@
         </p>
 
         <div class="formula">
+
             Masa de agarosa (g) =
             (% deseado × volumen en mL) / 100
+
         </div>
 
         <p><strong>Ejemplo:</strong></p>
@@ -348,7 +447,9 @@
         </p>
 
         <div class="formula">
+
             (1.5 × 50) / 100 = 0.75 g
+
         </div>
 
         <p>
@@ -358,7 +459,8 @@
 
     </section>
 
-    <!-- PROCEDIMIENTO -->
+
+    <!-- 6. PROCEDIMIENTO -->
 
     <section class="contenido">
 
@@ -366,32 +468,73 @@
 
         <ol>
 
+            <!-- PASO 1 -->
+
             <li>
                 Pesar la cantidad de agarosa correspondiente
                 a la concentración deseada.
+
+                <figure class="imagen-paso">
+
+                    <img src="imagenes/pesaje-agarosa.jpg"
+                         alt="Pesaje de agarosa">
+
+                    <figcaption>
+                        Figura 1. Pesaje de la agarosa en una balanza analítica.
+                    </figcaption>
+
+                </figure>
+
             </li>
+
+
+            <!-- PASO 2 -->
 
             <li>
                 Colocar la agarosa en un matraz o recipiente
                 resistente al calor.
             </li>
 
+
+            <!-- PASO 3 -->
+
             <li>
                 Agregar el volumen correspondiente de buffer
                 de electroforesis (TAE o TBE).
             </li>
+
+
+            <!-- PASO 4 -->
 
             <li>
                 Calentar la mezcla utilizando un sistema de
                 calentamiento apropiado hasta disolver
                 completamente la agarosa. Evitar la ebullición
                 excesiva y vigilar continuamente el recipiente.
+
+                <figure class="imagen-paso">
+
+                    <img src="imagenes/disolucion-agarosa.jpg"
+                         alt="Disolución de agarosa mediante calentamiento">
+
+                    <figcaption>
+                        Figura 2. Disolución de la agarosa en el buffer de electroforesis.
+                    </figcaption>
+
+                </figure>
+
             </li>
+
+
+            <!-- PASO 5 -->
 
             <li>
                 Dejar enfriar la solución hasta una temperatura
                 adecuada para su manipulación y vertido.
             </li>
+
+
+            <!-- PASO 6 -->
 
             <li>
                 Agregar el colorante para ácidos nucleicos,
@@ -399,19 +542,55 @@
                 del fabricante.
             </li>
 
+
+            <!-- PASO 7 -->
+
             <li>
                 Colocar el peine en la charola de electroforesis
                 y verter cuidadosamente la solución de agarosa.
+
+                <figure class="imagen-paso">
+
+                    <img src="imagenes/preparacion-charola.jpg"
+                         alt="Preparación de la charola y colocación del peine">
+
+                    <figcaption>
+                        Figura 3. Colocación del peine y preparación de la charola.
+                    </figcaption>
+
+                </figure>
+
             </li>
+
+
+            <!-- PASO 8 -->
 
             <li>
                 Permitir que el gel solidifique completamente.
+
+                <figure class="imagen-paso">
+
+                    <img src="imagenes/vertido-gel.jpg"
+                         alt="Gel de agarosa solidificado">
+
+                    <figcaption>
+                        Figura 4. Gel de agarosa después de su solidificación.
+                    </figcaption>
+
+                </figure>
+
             </li>
+
+
+            <!-- PASO 9 -->
 
             <li>
                 Retirar cuidadosamente el peine y colocar el gel
                 en la cámara de electroforesis.
             </li>
+
+
+            <!-- PASO 10 -->
 
             <li>
                 Cubrir el gel con buffer de electroforesis
@@ -421,15 +600,18 @@
         </ol>
 
         <div class="nota">
+
             <strong>Importante:</strong> Utilizar el mismo tipo
             de buffer para preparar el gel y para realizar la
             electroforesis. Seguir las condiciones establecidas
             en el protocolo experimental.
+
         </div>
 
     </section>
 
-    <!-- SEGURIDAD -->
+
+    <!-- 7. SEGURIDAD -->
 
     <section class="contenido">
 
@@ -438,6 +620,7 @@
         <div class="seguridad">
 
             <ul>
+
                 <li>
                     Utilizar bata, guantes y lentes de seguridad.
                 </li>
@@ -467,19 +650,19 @@
                     Disponer los residuos de acuerdo con las
                     indicaciones institucionales.
                 </li>
+
             </ul>
 
         </div>
 
     </section>
 
-  <!-- BOTÓN REGRESAR AL MENÚ PRINCIPAL -->
+
+    <!-- BOTÓN FINAL -->
 
     <div class="botones">
 
-      
-
-        <a href="index.html" class="boton-menu">
+        <a href="../index.html" class="boton boton-menu">
             ← Regresar al menú principal
         </a>
 
@@ -487,8 +670,21 @@
 
 </div>
 
+
+<!-- PIE DE PÁGINA -->
+
 <footer>
+
     Laboratorio de Biotecnología | Universidad Anáhuac México
+
+    <br>
+
+    Facultad de Ciencias de la Salud
+
+    <br>
+
+    Licenciatura en Biotecnología
+
 </footer>
 
 </body>
