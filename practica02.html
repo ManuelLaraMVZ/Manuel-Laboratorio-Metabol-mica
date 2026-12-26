@@ -6,10 +6,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="author" content="Dr. Manuel Lara Lozano">
-    <meta name="description" content="Manual de Prácticas de Laboratorio de Ciencias Ómicas: Metabolómica. Universidad Anáhuac México.">
-
-    <title>Práctica 02 | Ciencias Ómicas: Metabolómica</title>
+    <title>Práctica 02 - Retrotranscripción</title>
 
     <style>
 
@@ -60,27 +57,20 @@
 
         header h2 {
             color: var(--cafe);
-            font-size: 21px;
+            font-size: 19px;
             border: none;
-            margin: 15px 0 8px;
+            margin: 8px 0;
             padding: 0;
+        }
+
+        header h3 {
+            color: var(--cafe);
+            font-size: 16px;
+            margin: 8px 0;
         }
 
         header p {
             margin: 4px;
-        }
-
-        .asignatura {
-            font-size: 18px;
-            font-weight: bold;
-            color: var(--naranja);
-            margin-top: 12px;
-        }
-
-        .autor {
-            font-size: 15px;
-            color: var(--cafe);
-            margin-top: 8px;
         }
 
         /* CONTENEDOR PRINCIPAL */
@@ -117,6 +107,68 @@
             border-radius: 4px;
         }
 
+        /* NOTAS */
+
+        .nota {
+            background: #FFF3EB;
+            border-left: 5px solid var(--naranja);
+            padding: 12px 16px;
+            margin: 12px 0;
+            border-radius: 4px;
+        }
+
+        /* SEGURIDAD */
+
+        .seguridad {
+            background: #FFF3EB;
+            border-left: 5px solid var(--naranja);
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+
+        /* FÓRMULAS */
+
+        .formula {
+            background: #F7F7F7;
+            border-left: 4px solid var(--cafe);
+            padding: 15px;
+            margin: 15px 0;
+            text-align: center;
+            font-weight: bold;
+            overflow-wrap: break-word;
+        }
+
+        /* TABLAS */
+
+        .tabla-contenedor {
+            width: 100%;
+            overflow-x: auto;
+            margin: 18px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 400px;
+        }
+
+        th {
+            background: var(--cafe);
+            color: white;
+            padding: 12px;
+            text-align: left;
+        }
+
+        td {
+            border: 1px solid #ddd;
+            padding: 11px;
+        }
+
+        tr:nth-child(even) {
+            background: #FFF8F4;
+        }
+
         /* LISTAS */
 
         li {
@@ -125,39 +177,32 @@
 
         /* BOTONES */
 
+        .boton-menu,
         button {
-            background: var(--naranja);
-            color: white;
-            border: none;
-            padding: 12px 22px;
-            border-radius: 5px;
-            cursor: pointer;
-            font-size: 15px;
-            font-weight: bold;
-        }
-
-        button:hover {
-            background: #D94D00;
-        }
-
-        /* BOTÓN REGRESAR AL MENÚ */
-
-        .boton-menu {
             display: inline-block;
-            background: var(--cafe);
+            background: var(--naranja);
             color: white;
             text-decoration: none;
             padding: 12px 22px;
             border-radius: 5px;
             font-size: 15px;
             font-weight: bold;
-            margin-bottom: 25px;
+            border: none;
+            cursor: pointer;
             transition: background 0.3s ease;
+        }
+
+        .boton-menu {
+            background: var(--cafe);
+            margin-bottom: 25px;
         }
 
         .boton-menu:hover {
             background: var(--naranja);
-            color: white;
+        }
+
+        button:hover {
+            background: #D94D00;
         }
 
         /* PIE DE PÁGINA */
@@ -167,16 +212,6 @@
             color: #777;
             padding: 25px;
             font-size: 13px;
-        }
-
-        footer strong {
-            color: var(--cafe);
-        }
-
-        .derechos {
-            margin-top: 8px;
-            font-size: 12px;
-            color: #999;
         }
 
         /* ADAPTACIÓN A CELULARES */
@@ -192,10 +227,6 @@
                 font-size: 20px;
             }
 
-            header h2 {
-                font-size: 18px;
-            }
-
             .logo {
                 max-width: 140px;
             }
@@ -204,6 +235,7 @@
                 display: block;
                 text-align: center;
             }
+
         }
 
         /* IMPRESIÓN */
@@ -242,19 +274,17 @@
              alt="Logotipo Universidad Anáhuac México"
              class="logo">
 
-        <h1>UNIVERSIDAD ANÁHUAC MÉXICO</h1>
+        <h1>Universidad Anáhuac México</h1>
 
-        <p>Licenciatura en Biotecnología</p>
+        <h1>Facultad de Ciencias de la Salud</h1>
+
+        <h1>Licenciatura en Biotecnología</h1>
 
         <h2>MANUAL DE PRÁCTICAS DE LABORATORIO</h2>
 
-        <p class="asignatura">
-            Ciencias Ómicas: Metabolómica
-        </p>
+        <h2>Ciencias Ómicas: Metabolómica</h2>
 
-        <p class="autor">
-            Autor: <strong>Dr. Manuel Lara Lozano</strong>
-        </p>
+        <h3>Dr. Manuel Lara Lozano</h3>
 
     </header>
 
@@ -262,8 +292,6 @@
     <!-- CONTENIDO DE LA PRÁCTICA -->
 
     <div class="contenedor">
-
-        <!-- BOTÓN REGRESAR AL MENÚ PRINCIPAL -->
 
         <a href="index.html" class="boton-menu">
             ← Regresar al menú principal
@@ -273,93 +301,570 @@
 
             <h2>Práctica 02</h2>
 
-            <h2>Electroforesis en gel de agarosa</h2>
+            <h2>Síntesis de ADN complementario (cDNA) mediante retrotranscripción</h2>
+
+
+            <!-- INFORMACIÓN GENERAL -->
 
             <div class="informacion">
 
-                <strong>Duración:</strong> 3 horas<br>
-
+                <strong>Duración total:</strong> Una sesión de laboratorio<br>
+                <strong>Sesión:</strong> Tratamiento con DNasa I y síntesis de cDNA<br>
                 <strong>Tipo de práctica:</strong> Experimental<br>
-
-                <strong>Muestra:</strong> ARN total
+                <strong>Muestra:</strong> ARN total de tejido hepático de rata<br>
+                <strong>Producto esperado:</strong> ADN complementario (cDNA)
 
             </div>
 
 
+            <!-- OBJETIVO -->
+
             <h2>1. Objetivo</h2>
 
             <p>
-                Obtener una fracción aromática a partir de tejido
-                vegetal mediante un procedimiento de extracción
-                por arrastre de vapor.
+                Obtener ADN complementario (cDNA) a partir de ARN total
+                aislado de tejido hepático, mediante la eliminación previa
+                de ADN genómico contaminante y la síntesis de cDNA utilizando
+                la enzima transcriptasa reversa SuperScript IV.
             </p>
 
+
+            <!-- FUNDAMENTO -->
 
             <h2>2. Fundamento teórico</h2>
 
             <p>
-                Los aceites esenciales son mezclas de compuestos
-                volátiles presentes en diferentes tejidos vegetales.
-                Entre sus componentes destacan los terpenos y sus
-                derivados. La destilación por arrastre de vapor
-                permite recuperar parte de estos compuestos
-                aprovechando su volatilidad.
+                La retrotranscripción es un proceso mediante el cual se
+                sintetiza ADN complementario (cDNA) utilizando una molécula
+                de ARN como molde. Esta reacción es catalizada por una enzima
+                denominada transcriptasa reversa.
+            </p>
+
+            <p>
+                Antes de realizar la retrotranscripción, el ARN se trata
+                con DNasa I para eliminar posibles restos de ADN genómico
+                que pudieran contaminar la muestra. Posteriormente, se
+                inactiva la enzima mediante EDTA y calentamiento.
+            </p>
+
+            <p>
+                Durante la retrotranscripción, la enzima SuperScript IV
+                utiliza el ARN como molde para sintetizar una cadena de
+                ADN complementario. El cDNA obtenido puede utilizarse
+                posteriormente en diferentes técnicas de análisis
+                molecular, como la PCR y la PCR cuantitativa (qPCR).
             </p>
 
 
+            <!-- MATERIALES -->
+
             <h2>3. Materiales y reactivos</h2>
 
+            <h3>Material biológico</h3>
+
             <ul>
-                <li>Tejido vegetal fresco.</li>
-                <li>Agua destilada.</li>
-                <li>Matraz de destilación.</li>
-                <li>Condensador.</li>
-                <li>Fuente de calentamiento.</li>
-                <li>Recipiente colector.</li>
+                <li>ARN total obtenido de tejido hepático de rata (Práctica 01).</li>
+            </ul>
+
+            <h3>Reactivos</h3>
+
+            <ul>
+                <li>ARN total (5 µg).</li>
+                <li>DNasa I.</li>
+                <li>Buffer para DNasa I.</li>
+                <li>EDTA (25 mM).</li>
+                <li>Agua grado biología molecular (GBM).</li>
+                <li>Buffer de retrotranscripción 5X.</li>
+                <li>DTT.</li>
+                <li>RNaseOUT (inhibidor de RNasas).</li>
+                <li>SuperScript IV (Thermo Fisher Scientific).</li>
+            </ul>
+
+            <h3>Material y equipo</h3>
+
+            <ul>
+                <li>Tubos de microcentrífuga de 1.5 mL y 200 µL.</li>
+                <li>Micropipetas y puntas con filtro.</li>
+                <li>Gradilla para microtubos.</li>
+                <li>Vórtex.</li>
+                <li>Termobloque o termociclador.</li>
+                <li>Hielo y recipiente para baño de hielo.</li>
                 <li>Equipo de protección personal.</li>
             </ul>
 
 
+            <!-- PROCEDIMIENTO -->
+
             <h2>4. Procedimiento</h2>
 
+            <h3>4.1. Preparación de la muestra de ARN</h3>
+
             <ol>
-                <li>Pesar y registrar la cantidad de tejido vegetal.</li>
-                <li>Fragmentar el tejido vegetal.</li>
-                <li>Colocar el tejido y el agua en el sistema de destilación.</li>
-                <li>Verificar el montaje del sistema.</li>
-                <li>Realizar el procedimiento bajo supervisión del docente.</li>
-                <li>Recuperar el destilado y registrar sus características.</li>
+
+                <li>
+                    Recuperar el ARN total obtenido durante la Práctica 01.
+                    Verificar la concentración de ARN mediante
+                    espectrofotometría.
+                </li>
+
+                <li>
+                    Calcular el volumen de ARN necesario para obtener
+                    5 µg de material genético.
+                </li>
+
             </ol>
 
+            <div class="nota">
+
+                <strong>Nota:</strong> El volumen de ARN y el agua GBM
+                deberán ajustarse para obtener un volumen inicial
+                de reacción de 10 µL.
+
+            </div>
+
+            <h3>Cálculo del volumen de ARN</h3>
+
+            <p>
+                Utilizar la concentración de ARN obtenida durante
+                la cuantificación de la Práctica 01.
+            </p>
+
+            <div class="formula">
+
+                Volumen de ARN (µL) =
+                5000 ng / Concentración de ARN (ng/µL)
+
+            </div>
+
+            <p>
+                Completar el volumen hasta 10 µL con agua grado
+                biología molecular.
+            </p>
+
+            <div class="tabla-contenedor">
+
+                <table>
+
+                    <tr>
+                        <th>Reactivo</th>
+                        <th>Volumen</th>
+                    </tr>
+
+                    <tr>
+                        <td>ARN total (5 µg)</td>
+                        <td>________ µL</td>
+                    </tr>
+
+                    <tr>
+                        <td>Agua GBM</td>
+                        <td>________ µL</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>Volumen inicial</strong></td>
+                        <td><strong>10 µL</strong></td>
+                    </tr>
+
+                </table>
+
+            </div>
+
+
+            <h3>4.2. Tratamiento con DNasa I</h3>
+
+            <ol>
+
+                <li>
+                    Preparar la reacción inicial de ARN en un tubo
+                    de microcentrífuga, con un volumen final de 10 µL.
+                </li>
+
+                <li>
+                    Adicionar 1 µL de buffer para DNasa I.
+                </li>
+
+                <li>
+                    Adicionar 1 µL de DNasa I.
+                </li>
+
+                <li>
+                    Mezclar suavemente para homogenizar la reacción.
+                </li>
+
+                <li>
+                    Incubar durante 15 minutos a temperatura ambiente.
+                </li>
+
+                <li>
+                    Adicionar 1 µL de EDTA (25 mM) para inactivar
+                    la DNasa I.
+                </li>
+
+                <li>
+                    Incubar a 65 °C durante 10 minutos.
+                </li>
+
+            </ol>
+
+            <div class="nota">
+
+                <strong>Nota:</strong> Después de agregar DNasa I,
+                buffer y EDTA, el volumen de la reacción será de 13 µL.
+
+            </div>
+
+
+            <h3>4.3. Síntesis de ADN complementario (cDNA)</h3>
+
+            <ol>
+
+                <li>
+                    Una vez finalizada la inactivación de la DNasa I,
+                    preparar la reacción de retrotranscripción.
+                </li>
+
+                <li>
+                    Adicionar 4 µL de buffer de retrotranscripción 5X.
+                </li>
+
+                <li>
+                    Adicionar 1 µL de DTT.
+                </li>
+
+                <li>
+                    Adicionar 1 µL de RNaseOUT (inhibidor de RNasas).
+                </li>
+
+                <li>
+                    Adicionar 1 µL de SuperScript IV (Thermo Fisher Scientific).
+                </li>
+
+                <li>
+                    Mezclar suavemente para homogenizar la reacción.
+                </li>
+
+            </ol>
+
+            <div class="nota">
+
+                <strong>Nota:</strong> La enzima SuperScript IV contiene
+                glicerol. Al realizar la transferencia, enjuagar la punta
+                dentro de la reacción de 3 a 4 veces para asegurar la
+                recuperación del volumen de enzima.
+
+            </div>
+
+            <div class="nota">
+
+                <strong>Nota:</strong> La tabla de composición considera
+                1 µL de SuperScript IV. Verificar que el volumen y las
+                concentraciones de los reactivos correspondan con la
+                formulación y las indicaciones del fabricante.
+
+            </div>
+
+
+            <!-- TABLA DE REACCIÓN -->
+
+            <h3>Composición de la reacción de retrotranscripción</h3>
+
+            <div class="tabla-contenedor">
+
+                <table>
+
+                    <tr>
+                        <th>Reactivo</th>
+                        <th>Volumen</th>
+                    </tr>
+
+                    <tr>
+                        <td>ARN tratado con DNasa I</td>
+                        <td>13 µL</td>
+                    </tr>
+
+                    <tr>
+                        <td>Buffer de retrotranscripción 5X</td>
+                        <td>4 µL</td>
+                    </tr>
+
+                    <tr>
+                        <td>DTT</td>
+                        <td>1 µL</td>
+                    </tr>
+
+                    <tr>
+                        <td>RNaseOUT</td>
+                        <td>1 µL</td>
+                    </tr>
+
+                    <tr>
+                        <td>SuperScript IV</td>
+                        <td>1 µL</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>Volumen final</strong></td>
+                        <td><strong>20 µL</strong></td>
+                    </tr>
+
+                </table>
+
+            </div>
+
+
+            <!-- TERMOCICLADOR -->
+
+            <h3>4.4. Programa de retrotranscripción en termociclador</h3>
+
+            <p>
+                Colocar los tubos en el termociclador y programar
+                las siguientes condiciones:
+            </p>
+
+            <div class="tabla-contenedor">
+
+                <table>
+
+                    <tr>
+                        <th>Etapa</th>
+                        <th>Temperatura</th>
+                        <th>Tiempo</th>
+                    </tr>
+
+                    <tr>
+                        <td>1. Hibridación inicial</td>
+                        <td>23 °C</td>
+                        <td>10 minutos</td>
+                    </tr>
+
+                    <tr>
+                        <td>2. Retrotranscripción</td>
+                        <td>50 °C</td>
+                        <td>10 minutos</td>
+                    </tr>
+
+                    <tr>
+                        <td>3. Inactivación enzimática</td>
+                        <td>80 °C</td>
+                        <td>10 minutos</td>
+                    </tr>
+
+                    <tr>
+                        <td>4. Mantenimiento</td>
+                        <td>4 °C</td>
+                        <td>Mantener</td>
+                    </tr>
+
+                </table>
+
+            </div>
+
+            <div class="nota">
+
+                <strong>Nota:</strong> Al finalizar el programa,
+                recuperar las muestras y conservar el cDNA de acuerdo
+                con las indicaciones del responsable del laboratorio.
+
+            </div>
+
+
+            <!-- DILUCIÓN -->
+
+            <h3>4.5. Dilución del cDNA</h3>
+
+            <ol>
+
+                <li>
+                    Recuperar la muestra de cDNA obtenida mediante
+                    retrotranscripción.
+                </li>
+
+                <li>
+                    Preparar una dilución adicionando 20 µL de muestra
+                    de cDNA en 80 µL de agua GBM.
+                </li>
+
+                <li>
+                    Mezclar suavemente para homogenizar la muestra.
+                </li>
+
+                <li>
+                    Identificar el tubo y conservarlo de acuerdo
+                    con las indicaciones del responsable del laboratorio.
+                </li>
+
+            </ol>
+
+            <div class="tabla-contenedor">
+
+                <table>
+
+                    <tr>
+                        <th>Reactivo</th>
+                        <th>Volumen</th>
+                    </tr>
+
+                    <tr>
+                        <td>Muestra de cDNA</td>
+                        <td>20 µL</td>
+                    </tr>
+
+                    <tr>
+                        <td>Agua GBM</td>
+                        <td>80 µL</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>Volumen final</strong></td>
+                        <td><strong>100 µL</strong></td>
+                    </tr>
+
+                </table>
+
+            </div>
+
+            <div class="nota">
+
+                <strong>Nota:</strong> Esta dilución corresponde a
+                una dilución 1:5. La concentración final dependerá
+                de la concentración real de cDNA de la muestra original.
+
+            </div>
+
+
+            <!-- RESULTADOS -->
 
             <h2>5. Registro de resultados</h2>
 
             <p>
-                Registrar el volumen obtenido, las características
-                organolépticas y las observaciones del procedimiento.
+                Registrar la información correspondiente al ARN
+                utilizado y al cDNA obtenido.
             </p>
 
+            <ul>
+
+                <li>Concentración inicial del ARN (ng/µL).</li>
+
+                <li>Volumen de ARN utilizado para obtener 5 µg.</li>
+
+                <li>Volumen de agua GBM utilizado.</li>
+
+                <li>Volumen final de la reacción de retrotranscripción.</li>
+
+                <li>Condiciones utilizadas en el termociclador.</li>
+
+                <li>Volumen final de cDNA obtenido.</li>
+
+                <li>Factor de dilución aplicado.</li>
+
+                <li>Observaciones durante el procedimiento.</li>
+
+            </ul>
+
+
+            <!-- CUESTIONARIO -->
 
             <h2>6. Cuestionario</h2>
 
             <ol>
-                <li>¿Qué es un aceite esencial?</li>
-                <li>¿Cuál es el fundamento de la destilación por arrastre de vapor?</li>
-                <li>¿Qué factores pueden modificar el rendimiento de extracción?</li>
+
+                <li>
+                    ¿Cuál es la finalidad de realizar un tratamiento
+                    con DNasa I antes de la retrotranscripción?
+                </li>
+
+                <li>
+                    ¿Qué función tiene el EDTA durante el procedimiento?
+                </li>
+
+                <li>
+                    ¿Cuál es la función de la enzima transcriptasa reversa?
+                </li>
+
+                <li>
+                    ¿Qué diferencia existe entre una molécula de ARN
+                    y una molécula de ADN complementario (cDNA)?
+                </li>
+
+                <li>
+                    ¿Cuál es la función del RNaseOUT durante la reacción?
+                </li>
+
+                <li>
+                    ¿Por qué es importante mantener condiciones libres
+                    de RNasas durante la preparación de las muestras?
+                </li>
+
+                <li>
+                    ¿Cuál es la finalidad de utilizar diferentes
+                    temperaturas durante el programa de retrotranscripción?
+                </li>
+
+                <li>
+                    Si se obtiene una concentración inicial de ARN
+                    de 500 ng/µL, ¿qué volumen se necesita para
+                    obtener 5 µg de ARN?
+                </li>
+
+                <li>
+                    ¿Qué significa realizar una dilución 1:5 y cómo
+                    afecta la concentración final de la muestra?
+                </li>
+
             </ol>
+
+
+            <!-- SEGURIDAD -->
+
+            <h2>7. Consideraciones de seguridad</h2>
+
+            <div class="seguridad">
+
+                <ul>
+
+                    <li>
+                        Utilizar bata, guantes y lentes de seguridad
+                        durante todo el procedimiento.
+                    </li>
+
+                    <li>
+                        Utilizar puntas con filtro para evitar
+                        contaminación cruzada.
+                    </li>
+
+                    <li>
+                        Mantener las muestras y reactivos protegidos
+                        de posibles contaminaciones con RNasas.
+                    </li>
+
+                    <li>
+                        Manipular cuidadosamente la DNasa I y los
+                        demás reactivos de acuerdo con sus fichas
+                        de seguridad e indicaciones del fabricante.
+                    </li>
+
+                    <li>
+                        Mantener los reactivos en las condiciones
+                        de almacenamiento recomendadas.
+                    </li>
+
+                    <li>
+                        Evitar ciclos innecesarios de congelación
+                        y descongelación.
+                    </li>
+
+                    <li>
+                        Disponer los residuos biológicos y químicos
+                        de acuerdo con las indicaciones institucionales.
+                    </li>
+
+                </ul>
+
+            </div>
 
         </div>
 
-
         <hr>
-
-        <!-- HERRAMIENTAS PARA EL SECRETARIO -->
-
-        <h3>Herramientas para el secretario</h3>
-
-        <button onclick="copiarPractica()">
-            Copiar práctica
-        </button>
 
     </div>
 
@@ -368,52 +873,17 @@
 
     <footer>
 
-        <strong>Manual de Prácticas de Laboratorio</strong>
-
-        <br>
-
-        Ciencias Ómicas: Metabolómica
-
-        <br>
-
         Universidad Anáhuac México
 
-        <div class="derechos">
-            Autor: Dr. Manuel Lara Lozano
-            <br>
-            Material académico elaborado para fines educativos.
-        </div>
+        <br>
+
+        Facultad de Ciencias de la Salud
+
+        <br>
+
+        Licenciatura en Biotecnología | Laboratorio de Metabolómica
 
     </footer>
-
-
-    <!-- FUNCIÓN PARA COPIAR -->
-
-    <script>
-
-        function copiarPractica() {
-
-            const contenido = document.getElementById("practica");
-
-            const rango = document.createRange();
-
-            const seleccion = window.getSelection();
-
-            rango.selectNodeContents(contenido);
-
-            seleccion.removeAllRanges();
-
-            seleccion.addRange(rango);
-
-            document.execCommand("copy");
-
-            seleccion.removeAllRanges();
-
-            alert("¡Práctica copiada! Ya puedes pegarla en Word.");
-
-        }
-
-    </script>
 
 </body>
 
