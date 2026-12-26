@@ -1,0 +1,420 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="author" content="Dr. Manuel Lara Lozano">
+    <meta name="description" content="Manual de Prácticas de Laboratorio de Ciencias Ómicas: Metabolómica. Universidad Anáhuac México.">
+
+    <title>Práctica 02 | Ciencias Ómicas: Metabolómica</title>
+
+    <style>
+
+        :root {
+            --naranja: #FF5900;
+            --cafe: #6B3F23;
+            --fondo: #F7F7F7;
+            --texto: #333333;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: var(--fondo);
+            color: var(--texto);
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        /* ENCABEZADO INSTITUCIONAL */
+
+        header {
+            background: white;
+            color: var(--cafe);
+            padding: 30px 20px;
+            text-align: center;
+            border-bottom: 5px solid var(--naranja);
+        }
+
+        .logo {
+            display: block;
+            max-width: 180px;
+            max-height: 150px;
+            width: auto;
+            height: auto;
+            margin: 0 auto 15px;
+            object-fit: contain;
+        }
+
+        header h1 {
+            color: var(--cafe);
+            font-size: 24px;
+            margin: 10px 0;
+        }
+
+        header h2 {
+            color: var(--cafe);
+            font-size: 21px;
+            border: none;
+            margin: 15px 0 8px;
+            padding: 0;
+        }
+
+        header p {
+            margin: 4px;
+        }
+
+        .asignatura {
+            font-size: 18px;
+            font-weight: bold;
+            color: var(--naranja);
+            margin-top: 12px;
+        }
+
+        .autor {
+            font-size: 15px;
+            color: var(--cafe);
+            margin-top: 8px;
+        }
+
+        /* CONTENEDOR PRINCIPAL */
+
+        .contenedor {
+            max-width: 900px;
+            margin: 35px auto;
+            padding: 35px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+        }
+
+        /* TÍTULOS */
+
+        h2 {
+            color: var(--cafe);
+            border-bottom: 2px solid var(--naranja);
+            padding-bottom: 8px;
+            margin-top: 30px;
+        }
+
+        h3 {
+            color: var(--cafe);
+        }
+
+        /* INFORMACIÓN GENERAL */
+
+        .informacion {
+            background: #FFF3EB;
+            padding: 18px;
+            border-left: 5px solid var(--naranja);
+            margin: 25px 0;
+            border-radius: 4px;
+        }
+
+        /* LISTAS */
+
+        li {
+            margin-bottom: 10px;
+        }
+
+        /* BOTONES */
+
+        button {
+            background: var(--naranja);
+            color: white;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background: #D94D00;
+        }
+
+        /* BOTÓN REGRESAR AL MENÚ */
+
+        .boton-menu {
+            display: inline-block;
+            background: var(--cafe);
+            color: white;
+            text-decoration: none;
+            padding: 12px 22px;
+            border-radius: 5px;
+            font-size: 15px;
+            font-weight: bold;
+            margin-bottom: 25px;
+            transition: background 0.3s ease;
+        }
+
+        .boton-menu:hover {
+            background: var(--naranja);
+            color: white;
+        }
+
+        /* PIE DE PÁGINA */
+
+        footer {
+            text-align: center;
+            color: #777;
+            padding: 25px;
+            font-size: 13px;
+        }
+
+        footer strong {
+            color: var(--cafe);
+        }
+
+        .derechos {
+            margin-top: 8px;
+            font-size: 12px;
+            color: #999;
+        }
+
+        /* ADAPTACIÓN A CELULARES */
+
+        @media (max-width: 600px) {
+
+            .contenedor {
+                margin: 15px;
+                padding: 20px;
+            }
+
+            header h1 {
+                font-size: 20px;
+            }
+
+            header h2 {
+                font-size: 18px;
+            }
+
+            .logo {
+                max-width: 140px;
+            }
+
+            .boton-menu {
+                display: block;
+                text-align: center;
+            }
+        }
+
+        /* IMPRESIÓN */
+
+        @media print {
+
+            body {
+                background: white;
+            }
+
+            .contenedor {
+                box-shadow: none;
+                margin: 0;
+                max-width: 100%;
+            }
+
+            button,
+            .boton-menu,
+            footer {
+                display: none;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- ENCABEZADO INSTITUCIONAL -->
+
+    <header>
+
+        <img src="logo-anahuac.webp"
+             alt="Logotipo Universidad Anáhuac México"
+             class="logo">
+
+        <h1>UNIVERSIDAD ANÁHUAC MÉXICO</h1>
+
+        <p>Licenciatura en Biotecnología</p>
+
+        <h2>MANUAL DE PRÁCTICAS DE LABORATORIO</h2>
+
+        <p class="asignatura">
+            Ciencias Ómicas: Metabolómica
+        </p>
+
+        <p class="autor">
+            Autor: <strong>Dr. Manuel Lara Lozano</strong>
+        </p>
+
+    </header>
+
+
+    <!-- CONTENIDO DE LA PRÁCTICA -->
+
+    <div class="contenedor">
+
+        <!-- BOTÓN REGRESAR AL MENÚ PRINCIPAL -->
+
+        <a href="index.html" class="boton-menu">
+            ← Regresar al menú principal
+        </a>
+
+        <div id="practica">
+
+            <h2>Práctica 02</h2>
+
+            <h2>Electroforesis en gel de agarosa</h2>
+
+            <div class="informacion">
+
+                <strong>Duración:</strong> 3 horas<br>
+
+                <strong>Tipo de práctica:</strong> Experimental<br>
+
+                <strong>Muestra:</strong> ARN total
+
+            </div>
+
+
+            <h2>1. Objetivo</h2>
+
+            <p>
+                Obtener una fracción aromática a partir de tejido
+                vegetal mediante un procedimiento de extracción
+                por arrastre de vapor.
+            </p>
+
+
+            <h2>2. Fundamento teórico</h2>
+
+            <p>
+                Los aceites esenciales son mezclas de compuestos
+                volátiles presentes en diferentes tejidos vegetales.
+                Entre sus componentes destacan los terpenos y sus
+                derivados. La destilación por arrastre de vapor
+                permite recuperar parte de estos compuestos
+                aprovechando su volatilidad.
+            </p>
+
+
+            <h2>3. Materiales y reactivos</h2>
+
+            <ul>
+                <li>Tejido vegetal fresco.</li>
+                <li>Agua destilada.</li>
+                <li>Matraz de destilación.</li>
+                <li>Condensador.</li>
+                <li>Fuente de calentamiento.</li>
+                <li>Recipiente colector.</li>
+                <li>Equipo de protección personal.</li>
+            </ul>
+
+
+            <h2>4. Procedimiento</h2>
+
+            <ol>
+                <li>Pesar y registrar la cantidad de tejido vegetal.</li>
+                <li>Fragmentar el tejido vegetal.</li>
+                <li>Colocar el tejido y el agua en el sistema de destilación.</li>
+                <li>Verificar el montaje del sistema.</li>
+                <li>Realizar el procedimiento bajo supervisión del docente.</li>
+                <li>Recuperar el destilado y registrar sus características.</li>
+            </ol>
+
+
+            <h2>5. Registro de resultados</h2>
+
+            <p>
+                Registrar el volumen obtenido, las características
+                organolépticas y las observaciones del procedimiento.
+            </p>
+
+
+            <h2>6. Cuestionario</h2>
+
+            <ol>
+                <li>¿Qué es un aceite esencial?</li>
+                <li>¿Cuál es el fundamento de la destilación por arrastre de vapor?</li>
+                <li>¿Qué factores pueden modificar el rendimiento de extracción?</li>
+            </ol>
+
+        </div>
+
+
+        <hr>
+
+        <!-- HERRAMIENTAS PARA EL SECRETARIO -->
+
+        <h3>Herramientas para el secretario</h3>
+
+        <button onclick="copiarPractica()">
+            Copiar práctica
+        </button>
+
+    </div>
+
+
+    <!-- PIE DE PÁGINA -->
+
+    <footer>
+
+        <strong>Manual de Prácticas de Laboratorio</strong>
+
+        <br>
+
+        Ciencias Ómicas: Metabolómica
+
+        <br>
+
+        Universidad Anáhuac México
+
+        <div class="derechos">
+            Autor: Dr. Manuel Lara Lozano
+            <br>
+            Material académico elaborado para fines educativos.
+        </div>
+
+    </footer>
+
+
+    <!-- FUNCIÓN PARA COPIAR -->
+
+    <script>
+
+        function copiarPractica() {
+
+            const contenido = document.getElementById("practica");
+
+            const rango = document.createRange();
+
+            const seleccion = window.getSelection();
+
+            rango.selectNodeContents(contenido);
+
+            seleccion.removeAllRanges();
+
+            seleccion.addRange(rango);
+
+            document.execCommand("copy");
+
+            seleccion.removeAllRanges();
+
+            alert("¡Práctica copiada! Ya puedes pegarla en Word.");
+
+        }
+
+    </script>
+
+</body>
+
+</html>
