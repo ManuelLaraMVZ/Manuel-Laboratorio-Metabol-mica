@@ -207,6 +207,26 @@
             background-color: var(--cafe);
         }
 
+        .video-container {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 10px;
+            margin: 20px 0;
+            background-color: #000;
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
         .pie-pagina {
             text-align: center;
             color: var(--gris);
@@ -263,7 +283,8 @@
                 max-width: 100%;
             }
 
-            .boton-menu {
+            .boton-menu,
+            .video-container {
                 display: none;
             }
         }
@@ -304,9 +325,11 @@
         de una muestra problema
     </p>
 
-    <div class="informacion">
-        <strong>Fecha:</strong> 23 de febrero.<br>
-        <strong>Modalidad:</strong> Trabajo experimental y análisis de datos.
+     <div class="informacion">
+        <strong>Duración:</strong> Dos sesiones de 1.5 horas.<br>
+         <strong>Sesión 1:</strong> Protocolo de RT-qPCR.<br>
+         <strong>Sesión 2:</strong> Electroforesis en gel de agarosa.<br>
+        <strong>Modalidad:</strong> Trabajo experimental y análisis de resultados.
     </div>
 
     <h2>1. Objetivo</h2>
@@ -704,7 +727,32 @@
         de detección.
     </div>
 
-    <h2>6. Resultados</h2>
+    <h2>6. Recurso audiovisual</h2>
+
+    <p>
+        Revisa el siguiente video como apoyo para el análisis de los resultados
+        y el desarrollo de la cuantificación absoluta mediante qPCR.
+    </p>
+
+    <div class="video-container">
+        <iframe
+            src="https://www.youtube.com/embed/pmH5K3I13tg"
+            title="Recurso audiovisual de la Práctica 04"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen>
+        </iframe>
+    </div>
+
+    <div class="nota">
+        <strong>Nota:</strong> En la Práctica 03 se encuentran disponibles
+        los videos tutoriales para realizar la construcción de las curvas
+        de amplificación y de disociación. Consulta esos recursos si necesitas
+        repasar el procedimiento de análisis y representación gráfica de
+        los resultados.
+    </div>
+
+    <h2>7. Resultados</h2>
 
     <p>
         Elaborar un reporte que integre los resultados experimentales y los
@@ -729,7 +777,7 @@
         <li>Interpretación y discusión de los resultados.</li>
     </ol>
 
-    <h2>7. Cuestionario</h2>
+    <h2>8. Cuestionario</h2>
 
     <ol>
         <li>
@@ -769,7 +817,7 @@
         </li>
     </ol>
 
-    <h2>8. Medidas de seguridad</h2>
+    <h2>9. Medidas de seguridad</h2>
 
     <div class="alerta">
         <ul>
