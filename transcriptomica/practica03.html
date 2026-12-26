@@ -2,953 +2,409 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Práctica 03. RT-qPCR, amplificación y análisis de productos de ADN. Universidad Anáhuac México.">
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<meta name="description" content="Práctica 03. RT-qPCR, amplificación y análisis de productos de ADN. Universidad Anáhuac México."/>
 <title>Práctica 03 | RT-qPCR</title>
 
 <style>
-:root {
-  --naranja: #FF5900;
-  --oscuro: #C74600;
-  --cafe: #6B3F23;
-  --fondo: #F7F7F7;
-  --borde: #E8E1DA;
-  --texto: #333333;
+:root{--naranja:#FF5900;--oscuro:#C74600;--cafe:#6B3F23;--fondo:#F7F7F7;--borde:#E8E1DA;--texto:#333}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:16px/1.7 Arial,Helvetica,sans-serif;background:var(--fondo);color:var(--texto)}
+h1,h2,h3{line-height:1.3}
+a:focus-visible{outline:3px solid var(--naranja);outline-offset:4px}
+
+.hero{text-align:center;background:linear-gradient(135deg,#fff,#fff0e6);padding:40px 20px;border-bottom:5px solid var(--naranja)}
+.logo{display:block;max-width:260px;max-height:120px;width:auto;height:auto;object-fit:contain;margin:0 auto 25px}
+.etiqueta{display:inline-block;background:#ffe4d3;color:var(--cafe);padding:8px 18px;border-radius:30px;font-size:12px;font-weight:bold;letter-spacing:1px}
+.hero h1{font-size:clamp(26px,5vw,40px);color:var(--cafe);margin:20px auto 12px}
+.subtitulo{font-size:19px;font-weight:bold;color:var(--oscuro)}
+.institucion{color:var(--cafe);font-size:15px}
+
+.contenedor{max-width:1050px;margin:35px auto;padding:0 20px}
+.navegacion{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:25px 0}
+.boton{display:inline-block;padding:12px 22px;border-radius:8px;background:var(--cafe);color:#fff;text-decoration:none;font-weight:bold;text-align:center;font-size:14px}
+.boton:hover{background:var(--oscuro)}
+.boton-naranja{background:var(--oscuro)}
+.boton-naranja:hover{background:var(--cafe)}
+
+.datos-generales{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:15px;margin:25px 0 35px}
+.dato{background:#fff;border:1px solid var(--borde);border-top:4px solid var(--naranja);border-radius:12px;padding:20px;box-shadow:0 3px 10px #0000000a}
+.dato span{display:block;color:#666;font-size:13px;margin-bottom:8px}
+.dato strong{color:var(--cafe)}
+
+.seccion{background:#fff;padding:30px;border:1px solid var(--borde);border-radius:12px;margin-bottom:25px;box-shadow:0 3px 12px #0000000a}
+.seccion h2{color:var(--cafe);border-bottom:3px solid var(--naranja);padding-bottom:12px;margin-top:0;font-size:23px}
+.seccion h3{color:var(--cafe);font-size:19px}
+.etapa{background:#fff8f3;border-left:5px solid var(--naranja);padding:20px;border-radius:8px;margin:25px 0}
+.etapa h3:first-child{margin-top:0}
+
+.procedimiento{list-style:none;padding:0}
+.procedimiento>li{position:relative;padding:20px 20px 20px 70px;margin-bottom:15px;background:white;border:1px solid var(--borde);border-left:4px solid var(--naranja);border-radius:10px}
+.procedimiento>li::before{content:counter(list-item);position:absolute;left:18px;top:18px;width:34px;height:34px;border-radius:50%;background:var(--naranja);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:bold;box-shadow:0 2px 6px #0000001f}
+
+.nota{background:#EAF4FF;border-left:5px solid #2463A5;color:#173B60;padding:16px 20px;border-radius:8px;margin:20px 0}
+.nota strong{color:#164D80}
+.indicaciones{background:#F0F7ED;border-left:5px solid #438347;padding:20px 24px;border-radius:9px}
+.indicaciones p{margin:0 0 12px}
+.indicaciones p:last-child{margin:0}
+.seguridad{background:#FFF0F0;border-left:5px solid #C62828;padding:20px;border-radius:8px}
+.seguridad li{margin-bottom:10px}
+.formula{background:#f3f4f6;border-left:4px solid var(--cafe);padding:20px;margin:20px 0;border-radius:8px;text-align:center;font-size:18px;font-weight:bold;overflow-wrap:anywhere}
+
+.tabla-contenedor{overflow-x:auto;margin:20px 0}
+table{border-collapse:collapse;width:100%;min-width:400px}
+th{background:var(--cafe);color:white;text-align:left;padding:14px}
+td{padding:13px;border-bottom:1px solid #ddd}
+tbody tr:nth-child(even){background:#fff8f4}
+tbody tr:last-child{font-weight:bold}
+
+.cuestionario{counter-reset:pregunta;list-style:none;padding:0}
+.cuestionario li{counter-increment:pregunta;background:#fff8f3;border-left:4px solid var(--naranja);padding:15px 18px;margin-bottom:12px;border-radius:7px}
+.cuestionario li::before{content:counter(pregunta) '. ';font-weight:bold;color:var(--oscuro)}
+
+footer{text-align:center;background:#fff;border-top:3px solid var(--naranja);padding:30px 20px;color:#666;font-size:14px}
+
+@media(max-width:600px){
+.hero{padding:30px 15px}
+.logo{max-width:200px;max-height:95px}
+.contenedor{margin:20px auto;padding:0 15px}
+.seccion{padding:20px}
+.datos-generales{grid-template-columns:1fr}
+.boton{width:100%}
+.etapa{padding:15px}
+.procedimiento>li{padding:65px 15px 18px}
+.procedimiento>li::before{left:15px;top:15px}
+.indicaciones{padding:16px}
 }
 
-* { box-sizing: border-box; }
-
-html { scroll-behavior: smooth; }
-
-body {
-  margin: 0;
-  font: 16px/1.7 Arial, Helvetica, sans-serif;
-  background: var(--fondo);
-  color: var(--texto);
-  overflow-x: hidden;
+@media print{
+body{background:white}
+.contenedor{max-width:100%;margin:0}
+.navegacion,footer{display:none}
+.seccion{box-shadow:none}
+.dato,.nota,.indicaciones,.formula,.procedimiento>li{break-inside:avoid}
 }
 
-h1, h2, h3 { line-height: 1.3; }
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
-a:focus-visible {
-  outline: 3px solid var(--naranja);
-  outline-offset: 4px;
+.total{background:#FFE4D3!important;font-weight:bold;color:var(--cafe)}
+.recurso{background:#FFF3EB;border:1px solid #FFD8C2;border-radius:12px;padding:25px;margin:30px 0;text-align:center}
+.recurso h3{color:var(--cafe);margin-top:0}
+.video-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;margin-top:25px}
+.video-tarjeta{background:#FFF8F3;padding:18px;border-radius:12px;border:1px solid var(--borde)}
+.video-tarjeta h3{margin-top:0}
+.video-container{position:relative;width:100%;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:10px;background:#000}
+.video-container iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+
+@media(max-width:600px){.video-grid{grid-template-columns:1fr}}
+@media print{.recurso,.video-grid{display:none}}
+
+/* GRÁFICA 3D: ÚNICA INCORPORACIÓN VISUAL */
+.grafica-3d{
+  width:100%;
+  min-width:0;
+  background:#FFF8F3;
+  border:1px solid #FFD8C2;
+  border-left:5px solid var(--naranja);
+  border-radius:12px;
+  padding:20px;
+  margin:30px 0 10px;
 }
-
-.hero {
-  text-align: center;
-  background: linear-gradient(135deg, #fff, #fff0e6);
-  padding: 40px 20px;
-  border-bottom: 5px solid var(--naranja);
+.grafica-3d h3{color:var(--cafe);margin-top:0}
+.grafica-3d iframe{
+  display:block;
+  width:100%;
+  height:620px;
+  border:0;
+  border-radius:10px;
+  background:#fff;
 }
-
-.logo {
-  display: block;
-  max-width: 260px;
-  max-height: 120px;
-  width: auto;
-  height: auto;
-  object-fit: contain;
-  margin: 0 auto 25px;
+@media(max-width:600px){
+  .grafica-3d{padding:10px;margin:20px 0}
+  .grafica-3d iframe{height:480px}
 }
-
-.etiqueta {
-  display: inline-block;
-  background: #ffe4d3;
-  color: var(--cafe);
-  padding: 8px 18px;
-  border-radius: 30px;
-  font-size: 12px;
-  font-weight: bold;
-  letter-spacing: 1px;
-}
-
-.hero h1 {
-  font-size: clamp(26px, 5vw, 40px);
-  color: var(--cafe);
-  margin: 20px auto 12px;
-}
-
-.subtitulo {
-  font-size: 19px;
-  font-weight: bold;
-  color: var(--oscuro);
-}
-
-.institucion {
-  color: var(--cafe);
-  font-size: 15px;
-}
-
-.contenedor {
-  max-width: 1050px;
-  margin: 35px auto;
-  padding: 0 20px;
-}
-
-.navegacion {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 12px;
-  margin: 25px 0;
-}
-
-.boton {
-  display: inline-block;
-  padding: 12px 22px;
-  border-radius: 8px;
-  background: var(--cafe);
-  color: white;
-  text-decoration: none;
-  font-weight: bold;
-  text-align: center;
-  font-size: 14px;
-}
-
-.boton:hover { background: var(--oscuro); }
-.boton-naranja { background: var(--oscuro); }
-.boton-naranja:hover { background: var(--cafe); }
-
-.datos-generales {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-  gap: 15px;
-  margin: 25px 0 35px;
-}
-
-.dato {
-  background: white;
-  border: 1px solid var(--borde);
-  border-top: 4px solid var(--naranja);
-  border-radius: 12px;
-  padding: 20px;
-  box-shadow: 0 3px 10px #0000000a;
-}
-
-.dato span {
-  display: block;
-  color: #666;
-  font-size: 13px;
-  margin-bottom: 8px;
-}
-
-.dato strong { color: var(--cafe); }
-
-.seccion {
-  background: white;
-  padding: 30px;
-  border: 1px solid var(--borde);
-  border-radius: 12px;
-  margin-bottom: 25px;
-  box-shadow: 0 3px 12px #0000000a;
-  min-width: 0;
-}
-
-.seccion h2 {
-  color: var(--cafe);
-  border-bottom: 3px solid var(--naranja);
-  padding-bottom: 12px;
-  margin-top: 0;
-  font-size: 23px;
-}
-
-.seccion h3 {
-  color: var(--cafe);
-  font-size: 19px;
-}
-
-.etapa {
-  background: #fff8f3;
-  border-left: 5px solid var(--naranja);
-  padding: 20px;
-  border-radius: 8px;
-  margin: 25px 0;
-}
-
-.etapa h3:first-child { margin-top: 0; }
-
-.procedimiento {
-  list-style: none;
-  padding: 0;
-}
-
-.procedimiento > li {
-  position: relative;
-  padding: 20px 20px 20px 70px;
-  margin-bottom: 15px;
-  background: white;
-  border: 1px solid var(--borde);
-  border-left: 4px solid var(--naranja);
-  border-radius: 10px;
-}
-
-.procedimiento > li::before {
-  content: counter(list-item);
-  position: absolute;
-  left: 18px;
-  top: 18px;
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  background: var(--naranja);
-  color: white;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: bold;
-}
-
-.nota {
-  background: #EAF4FF;
-  border-left: 5px solid #2463A5;
-  color: #173B60;
-  padding: 16px 20px;
-  border-radius: 8px;
-  margin: 20px 0;
-}
-
-.nota strong { color: #164D80; }
-
-.indicaciones {
-  background: #F0F7ED;
-  border-left: 5px solid #438347;
-  padding: 20px 24px;
-  border-radius: 9px;
-}
-
-.seguridad {
-  background: #FFF0F0;
-  border-left: 5px solid #C62828;
-  padding: 20px;
-  border-radius: 8px;
-}
-
-.seguridad li { margin-bottom: 10px; }
-
-.formula {
-  background: #f3f4f6;
-  border-left: 4px solid var(--cafe);
-  padding: 20px;
-  margin: 20px 0;
-  border-radius: 8px;
-  text-align: center;
-  font-size: 18px;
-  font-weight: bold;
-  overflow-wrap: anywhere;
-}
-
-.tabla-contenedor {
-  width: 100%;
-  overflow-x: auto;
-  margin: 20px 0;
-  -webkit-overflow-scrolling: touch;
-}
-
-table {
-  border-collapse: collapse;
-  width: 100%;
-  min-width: 400px;
-}
-
-th {
-  background: var(--cafe);
-  color: white;
-  text-align: left;
-  padding: 14px;
-}
-
-td {
-  padding: 13px;
-  border-bottom: 1px solid #ddd;
-}
-
-tbody tr:nth-child(even) { background: #fff8f4; }
-
-.total {
-  background: #FFE4D3 !important;
-  font-weight: bold;
-  color: var(--cafe);
-}
-
-.recurso {
-  background: #FFF3EB;
-  border: 1px solid #FFD8C2;
-  border-radius: 12px;
-  padding: 25px;
-  margin: 30px 0;
-  text-align: center;
-}
-
-.recurso h3 {
-  color: var(--cafe);
-  margin-top: 0;
-}
-
-.video-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 20px;
-  margin-top: 25px;
-}
-
-.video-tarjeta {
-  background: #FFF8F3;
-  padding: 18px;
-  border-radius: 12px;
-  border: 1px solid var(--borde);
-  min-width: 0;
-}
-
-.video-tarjeta h3 { margin-top: 0; }
-
-.video-container {
-  position: relative;
-  width: 100%;
-  padding-bottom: 56.25%;
-  height: 0;
-  overflow: hidden;
-  border-radius: 10px;
-  background: black;
-}
-
-.video-container iframe {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  border: 0;
-}
-
-/* VISUALIZACIÓN 3D */
-
-.grafica-interactiva {
-  width: 100%;
-  min-width: 0;
-  background: #FFF8F3;
-  border: 1px solid #FFD8C2;
-  border-left: 5px solid var(--naranja);
-  border-radius: 12px;
-  padding: 22px;
-  margin: 30px 0;
-}
-
-.grafica-interactiva h3 {
-  color: var(--cafe);
-  margin-top: 0;
-}
-
-.grafica-interactiva iframe {
-  display: block;
-  width: 100%;
-  height: 650px;
-  border: 0;
-  border-radius: 10px;
-  background: white;
-}
-
-.estado-grafica {
-  font-size: 13px;
-  color: #666;
-  margin-top: 10px;
-}
-
-.estado-grafica[hidden] { display: none; }
-
-.grafica-interactiva a {
-  color: var(--oscuro);
-  font-weight: bold;
-  overflow-wrap: anywhere;
-}
-
-.cuestionario {
-  counter-reset: pregunta;
-  list-style: none;
-  padding: 0;
-}
-
-.cuestionario li {
-  counter-increment: pregunta;
-  background: #fff8f3;
-  border-left: 4px solid var(--naranja);
-  padding: 15px 18px;
-  margin-bottom: 12px;
-  border-radius: 7px;
-}
-
-.cuestionario li::before {
-  content: counter(pregunta) '. ';
-  font-weight: bold;
-  color: var(--oscuro);
-}
-
-footer {
-  text-align: center;
-  background: white;
-  border-top: 3px solid var(--naranja);
-  padding: 30px 20px;
-  color: #666;
-  font-size: 14px;
-}
-
-/* TABLETAS */
-@media (max-width: 900px) {
-  .contenedor {
-    max-width: 100%;
-    padding: 0 18px;
-  }
-
-  .datos-generales {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .grafica-interactiva iframe {
-    height: 550px;
-  }
-}
-
-/* CELULARES */
-@media (max-width: 600px) {
-  body {
-    font-size: 15px;
-    line-height: 1.65;
-  }
-
-  .hero { padding: 28px 16px; }
-
-  .logo {
-    max-width: 180px;
-    max-height: 85px;
-  }
-
-  .etiqueta {
-    font-size: 10px;
-    padding: 7px 12px;
-  }
-
-  .hero h1 {
-    font-size: clamp(24px, 7vw, 32px);
-  }
-
-  .subtitulo { font-size: 16px; }
-  .institucion { font-size: 13px; }
-
-  .contenedor {
-    padding: 0 12px;
-    margin: 18px auto;
-  }
-
-  .seccion {
-    padding: 18px 15px;
-  }
-
-  .seccion h2 { font-size: 21px; }
-  .seccion h3 { font-size: 17px; }
-
-  .navegacion {
-    flex-direction: column;
-    gap: 10px;
-  }
-
-  .boton {
-    display: block;
-    width: 100%;
-    padding: 13px 15px;
-  }
-
-  .datos-generales {
-    grid-template-columns: 1fr;
-    gap: 12px;
-  }
-
-  .dato { padding: 16px; }
-  .etapa { padding: 16px 12px; }
-
-  .procedimiento > li {
-    padding: 60px 14px 16px;
-  }
-
-  .procedimiento > li::before {
-    left: 14px;
-    top: 14px;
-  }
-
-  .nota, .seguridad, .indicaciones, .formula {
-    padding: 15px;
-  }
-
-  table {
-    min-width: 430px;
-    font-size: 13px;
-  }
-
-  th, td { padding: 10px; }
-
-  .video-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .video-tarjeta { padding: 12px; }
-
-  .grafica-interactiva {
-    padding: 12px;
-    margin: 20px 0;
-  }
-
-  .grafica-interactiva iframe {
-    height: 520px;
-  }
-
-  footer {
-    padding: 24px 15px;
-    font-size: 12px;
-  }
-}
-
-@media (max-width: 380px) {
-  .contenedor { padding: 0 8px; }
-  .seccion { padding: 15px 10px; }
-  .grafica-interactiva { padding: 8px; }
-  .grafica-interactiva iframe { height: 450px; }
-}
-
-@media print {
-  body { background: white; }
-  .contenedor { max-width: 100%; margin: 0; }
-  .navegacion, footer, .video-grid,
-  .grafica-interactiva iframe { display: none; }
-  .seccion { box-shadow: none; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
+@media print{
+  .grafica-3d iframe{display:none}
 }
 </style>
 </head>
 
 <body>
-
 <header class="hero">
-  <img
-    src="logo-anahuac.webp"
-    alt="Logotipo Universidad Anáhuac México"
-    class="logo">
-
-  <span class="etiqueta">UNIVERSIDAD ANÁHUAC MÉXICO</span>
-
-  <h1>
-    Práctica 03<br>
-    RT-qPCR: amplificación y análisis de productos de ADN
-  </h1>
-
-  <p class="subtitulo">
-    Análisis de expresión génica mediante PCR cuantitativa en tiempo real
-  </p>
-
-  <p class="institucion">
-    Facultad de Ciencias de la Salud<br>
-    Licenciatura en Biotecnología<br>
-    Ciencias Ómicas: Metabolómica<br>
-    Dr. Manuel Lara Lozano
-  </p>
+<img alt="Logotipo Universidad Anáhuac México" class="logo" src="logo-anahuac.webp"/>
+<span class="etiqueta">UNIVERSIDAD ANÁHUAC MÉXICO</span>
+<h1>Práctica 03<br/>RT-qPCR: amplificación y análisis de productos de ADN</h1>
+<p class="subtitulo">Análisis de expresión génica mediante PCR cuantitativa en tiempo real</p>
+<p class="institucion">Facultad de Ciencias de la Salud<br/>Licenciatura en Biotecnología<br/>Ciencias Ómicas: Metabolómica<br/>Dr. Manuel Lara Lozano</p>
 </header>
 
 <main class="contenedor">
 
-<nav class="navegacion" aria-label="Navegación de la práctica">
-  ../index.html
-    ← Regresar al menú principal
-  </a>
-  #seguridad
-    Leer precauciones ↓
-  </a>
-  #procedimiento
-    Consultar procedimiento ↓
-  </a>
-  #resultados
-    Registro de resultados ↓
-  </a>
+<nav aria-label="Navegación de la práctica" class="navegacion">
+../index.html← Regresar al menú principal</a>
+#seguridadLeer precauciones ↓</a>
+#procedimientoConsultar procedimiento ↓</a>
+#resultadosRegistro de resultados ↓</a>
 </nav>
 
 <div class="datos-generales">
-  <div class="dato">
-    <span>Duración total</span>
-    <strong>2 sesiones de 1.5 horas</strong>
-  </div>
-  <div class="dato">
-    <span>Sesión 1</span>
-    <strong>Protocolo de RT-qPCR</strong>
-  </div>
-  <div class="dato">
-    <span>Sesión 2</span>
-    <strong>Electroforesis en gel de agarosa</strong>
-  </div>
-  <div class="dato">
-    <span>Modalidad</span>
-    <strong>Experimental y análisis de resultados</strong>
-  </div>
+<div class="dato"><span>Duración total</span><strong>2 sesiones de 1.5 horas</strong></div>
+<div class="dato"><span>Sesión 1</span><strong>Protocolo de RT-qPCR</strong></div>
+<div class="dato"><span>Sesión 2</span><strong>Electroforesis en gel de agarosa</strong></div>
+<div class="dato"><span>Modalidad</span><strong>Experimental y análisis de resultados</strong></div>
 </div>
 
 <section class="seccion" id="seguridad">
-  <h2>1. Medidas de seguridad</h2>
-  <div class="seguridad">
-    <ul>
-      <li>Utilizar bata de laboratorio durante toda la práctica.</li>
-      <li>Usar guantes al manipular muestras y reactivos.</li>
-      <li>Evitar la contaminación de muestras y reactivos.</li>
-      <li>Manipular los reactivos según sus fichas de seguridad.</li>
-      <li>Seguir las indicaciones del profesor para el manejo del equipo de electroforesis y visualización de geles.</li>
-      <li>No observar directamente fuentes de luz UV. Utilizar protección adecuada cuando corresponda.</li>
-    </ul>
-  </div>
+<h2>1. Medidas de seguridad</h2>
+<div class="seguridad"><ul>
+<li>Utilizar bata de laboratorio durante toda la práctica.</li>
+<li>Usar guantes al manipular muestras y reactivos.</li>
+<li>Evitar la contaminación de muestras y reactivos.</li>
+<li>Manipular los reactivos según sus fichas de seguridad.</li>
+<li>Seguir las indicaciones del profesor para el manejo del equipo de electroforesis y visualización de geles.</li>
+<li>No observar directamente fuentes de luz UV. Utilizar protección adecuada cuando corresponda.</li>
+</ul></div>
 </section>
 
 <section class="seccion" id="indicaciones">
-  <h2>2. Indicaciones antes de iniciar</h2>
-  <div class="indicaciones">
-    <p>
-      <strong>Espacio pendiente de completar:</strong>
-      agrega aquí las indicaciones que deberán leer los estudiantes
-      antes de comenzar la práctica.
-    </p>
-    <p>[Escribir aquí las indicaciones previas de la práctica.]</p>
-  </div>
+<h2>2. Indicaciones antes de iniciar</h2>
+<div class="indicaciones">
+<p><strong>Espacio pendiente de completar:</strong> agrega aquí las indicaciones que deberán leer los estudiantes antes de comenzar la práctica.</p>
+<p>[Escribir aquí las indicaciones previas de la práctica.]</p>
+</div>
 </section>
 
 <section class="seccion" id="objetivo">
-  <h2>3. Objetivo</h2>
-  <p>
-    Realizar una reacción de PCR cuantitativa en tiempo real (RT-qPCR)
-    utilizando ADN complementario (cDNA), analizar las curvas de
-    amplificación y disociación, e identificar características de los
-    productos obtenidos mediante electroforesis en gel de agarosa.
-  </p>
+<h2>3. Objetivo</h2>
+<p>Realizar una reacción de PCR cuantitativa en tiempo real (RT-qPCR) utilizando ADN complementario (cDNA), analizar las curvas de amplificación y disociación, e identificar características de los productos obtenidos mediante electroforesis en gel de agarosa.</p>
 </section>
 
 <section class="seccion" id="fundamento">
-  <h2>4. Fundamento teórico</h2>
-  <p>
-    La PCR cuantitativa en tiempo real (qPCR) es una técnica que permite
-    monitorear la amplificación de una secuencia específica de ADN
-    durante cada ciclo de reacción. Para estudiar la expresión génica,
-    primero se obtiene ADN complementario (cDNA) a partir de ARN
-    mediante retrotranscripción.
-  </p>
-  <p>
-    Durante la amplificación, la fluorescencia aumenta conforme se
-    generan productos de ADN. El análisis de las curvas de amplificación
-    permite evaluar el comportamiento de la reacción.
-  </p>
-  <p>
-    La curva de disociación permite evaluar la presencia de productos
-    con diferentes temperaturas de fusión, lo que proporciona
-    información sobre la especificidad de la amplificación.
-  </p>
-  <p>
-    La electroforesis en gel de agarosa complementa este análisis
-    al permitir observar los productos de amplificación y estimar
-    su tamaño mediante comparación con un marcador molecular.
-  </p>
+<h2>4. Fundamento teórico</h2>
+<p>La PCR cuantitativa en tiempo real (qPCR) es una técnica que permite monitorear la amplificación de una secuencia específica de ADN durante cada ciclo de reacción. Para estudiar la expresión génica, primero se obtiene ADN complementario (cDNA) a partir de ARN mediante retrotranscripción.</p>
+<p>Durante la amplificación, la fluorescencia aumenta conforme se generan productos de ADN. El análisis de las curvas de amplificación permite evaluar el comportamiento de la reacción.</p>
+<p>La curva de disociación permite evaluar la presencia de productos con diferentes temperaturas de fusión, lo que proporciona información sobre la especificidad de la amplificación.</p>
+<p>La electroforesis en gel de agarosa complementa este análisis al permitir observar los productos de amplificación y estimar su tamaño mediante comparación con un marcador molecular.</p>
 </section>
 
 <section class="seccion" id="materiales">
-  <h2>5. Materiales y reactivos</h2>
-
-  <h3>Materiales</h3>
-  <ul>
-    <li>Microtubos para PCR.</li>
-    <li>Puntas para micropipeta con filtro.</li>
-    <li>Micropipetas.</li>
-    <li>Gradilla para microtubos.</li>
-    <li>Termociclador para PCR en tiempo real.</li>
-    <li>Equipo de electroforesis.</li>
-    <li>Fuente de poder.</li>
-    <li>Equipo de visualización de geles.</li>
-  </ul>
-
-  <h3>Reactivos</h3>
-  <ul>
-    <li>ADN complementario (cDNA).</li>
-    <li>Buffer o Master Mix para qPCR.</li>
-    <li>OligoMix a 2 µM.</li>
-    <li>Agua libre de nucleasas.</li>
-    <li>Marcador de peso molecular.</li>
-    <li>Agarosa.</li>
-    <li>Buffer de electroforesis.</li>
-    <li>Reactivo de tinción para ADN.</li>
-  </ul>
+<h2>5. Materiales y reactivos</h2>
+<h3>Materiales</h3>
+<ul>
+<li>Microtubos para PCR.</li>
+<li>Puntas para micropipeta con filtro.</li>
+<li>Micropipetas.</li>
+<li>Gradilla para microtubos.</li>
+<li>Termociclador para PCR en tiempo real.</li>
+<li>Equipo de electroforesis.</li>
+<li>Fuente de poder.</li>
+<li>Equipo de visualización de geles.</li>
+</ul>
+<h3>Reactivos</h3>
+<ul>
+<li>ADN complementario (cDNA).</li>
+<li>Buffer o Master Mix para qPCR.</li>
+<li>OligoMix a 2 µM.</li>
+<li>Agua libre de nucleasas.</li>
+<li>Marcador de peso molecular.</li>
+<li>Agarosa.</li>
+<li>Buffer de electroforesis.</li>
+<li>Reactivo de tinción para ADN.</li>
+</ul>
 </section>
 
 <section class="seccion" id="procedimiento">
-  <h2>6. Procedimiento experimental</h2>
+<h2>6. Procedimiento experimental</h2>
 
-  <div class="etapa">
-    <h3>Sesión 1. Preparación de RT-qPCR</h3>
-    <h3>6.1. Dilución del cDNA</h3>
-    <p>
-      Preparar una dilución del cDNA para obtener una concentración
-      de trabajo de 50 ng/µL.
-    </p>
-    <div class="formula">C₁ × V₁ = C₂ × V₂</div>
-    <ul>
-      <li><strong>C₁:</strong> Concentración inicial del cDNA.</li>
-      <li><strong>V₁:</strong> Volumen de cDNA necesario.</li>
-      <li><strong>C₂:</strong> Concentración final deseada (50 ng/µL).</li>
-      <li><strong>V₂:</strong> Volumen final de la dilución.</li>
-    </ul>
-    <div class="nota">
-      <strong>Nota:</strong> Calcular el volumen de cDNA y agua según
-      la concentración inicial de cada muestra. Homogeneizar cuidadosamente.
-    </div>
-  </div>
+<div class="etapa">
+<h3>Sesión 1. Preparación de RT-qPCR</h3>
+<h3>6.1. Dilución del cDNA</h3>
+<p>Preparar una dilución del cDNA para obtener una concentración de trabajo de 50 ng/µL.</p>
+<div class="formula">C₁ × V₁ = C₂ × V₂</div>
+<ul>
+<li><strong>C₁:</strong> Concentración inicial del cDNA.</li>
+<li><strong>V₁:</strong> Volumen de cDNA necesario.</li>
+<li><strong>C₂:</strong> Concentración final deseada (50 ng/µL).</li>
+<li><strong>V₂:</strong> Volumen final de la dilución.</li>
+</ul>
+<div class="nota"><strong>Nota:</strong> Calcular el volumen de cDNA y agua según la concentración inicial de cada muestra. Homogeneizar cuidadosamente.</div>
+</div>
 
-  <div class="etapa">
-    <h3>6.2. Preparación de la reacción de RT-qPCR</h3>
-    <p>Preparar la reacción utilizando los siguientes componentes:</p>
+<div class="etapa">
+<h3>6.2. Preparación de la reacción de RT-qPCR</h3>
+<p>Preparar la reacción utilizando los siguientes componentes:</p>
+<div class="tabla-contenedor">
+<table>
+<thead><tr><th>Reactivo</th><th>Volumen por reacción</th></tr></thead>
+<tbody>
+<tr><td>cDNA (50 ng/µL)</td><td>1 µL</td></tr>
+<tr><td>Buffer / Master Mix</td><td>5 µL</td></tr>
+<tr><td>OligoMix (2 µM)</td><td>1 µL</td></tr>
+<tr><td>Agua libre de nucleasas</td><td>3 µL</td></tr>
+<tr class="total"><td>Volumen final</td><td>10 µL</td></tr>
+</tbody>
+</table>
+</div>
+<ol class="procedimiento">
+<li>Descongelar los reactivos y mantenerlos en frío durante la preparación.</li>
+<li>Preparar la mezcla de reacción de acuerdo con los volúmenes indicados.</li>
+<li>Homogeneizar cuidadosamente y distribuir en los tubos correspondientes.</li>
+<li>Agregar 1 µL de cDNA a cada reacción.</li>
+<li>Cerrar los tubos y centrifugar brevemente.</li>
+<li>Colocar las reacciones en el equipo de PCR en tiempo real.</li>
+</ol>
+<div class="nota"><strong>Nota:</strong> Evitar la contaminación cruzada. Utilizar puntas nuevas para cada transferencia.</div>
+</div>
 
-    <div class="tabla-contenedor">
-      <table>
-        <thead>
-          <tr><th>Reactivo</th><th>Volumen por reacción</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>cDNA (50 ng/µL)</td><td>1 µL</td></tr>
-          <tr><td>Buffer / Master Mix</td><td>5 µL</td></tr>
-          <tr><td>OligoMix (2 µM)</td><td>1 µL</td></tr>
-          <tr><td>Agua libre de nucleasas</td><td>3 µL</td></tr>
-          <tr class="total"><td>Volumen final</td><td>10 µL</td></tr>
-        </tbody>
-      </table>
-    </div>
+<div class="etapa">
+<h3>6.3. Programa de amplificación</h3>
+<div class="tabla-contenedor">
+<table>
+<thead><tr><th>Etapa</th><th>Temperatura</th><th>Tiempo</th><th>Ciclos</th></tr></thead>
+<tbody>
+<tr><td>Desnaturalización inicial</td><td>95 °C</td><td>3 min</td><td>1</td></tr>
+<tr><td>Desnaturalización</td><td>95 °C</td><td>10 s</td><td>50</td></tr>
+<tr><td>Alineamiento</td><td>56 °C</td><td>26 s</td><td>50</td></tr>
+<tr><td>Extensión</td><td>72 °C</td><td>15 s</td><td>50</td></tr>
+</tbody>
+</table>
+</div>
+</div>
 
-    <ol class="procedimiento">
-      <li>Descongelar los reactivos y mantenerlos en frío durante la preparación.</li>
-      <li>Preparar la mezcla de reacción de acuerdo con los volúmenes indicados.</li>
-      <li>Homogeneizar cuidadosamente y distribuir en los tubos correspondientes.</li>
-      <li>Agregar 1 µL de cDNA a cada reacción.</li>
-      <li>Cerrar los tubos y centrifugar brevemente.</li>
-      <li>Colocar las reacciones en el equipo de PCR en tiempo real.</li>
-    </ol>
+<div class="etapa">
+<h3>6.4. Curva de disociación</h3>
+<p>Al finalizar la amplificación, realizar la curva de disociación.</p>
+<div class="tabla-contenedor">
+<table>
+<thead><tr><th>Parámetro</th><th>Condición</th></tr></thead>
+<tbody>
+<tr><td>Temperatura inicial</td><td>65 °C</td></tr>
+<tr><td>Temperatura final</td><td>95 °C</td></tr>
+<tr><td>Incremento</td><td>0.5 °C por ciclo</td></tr>
+<tr><td>Tiempo por incremento</td><td>5 s</td></tr>
+</tbody>
+</table>
+</div>
+<div class="nota"><strong>Nota:</strong> Guardar los archivos generados por el equipo para analizar las curvas en la segunda sesión.</div>
+</div>
 
-    <div class="nota">
-      <strong>Nota:</strong> Evitar la contaminación cruzada.
-      Utilizar puntas nuevas para cada transferencia.
-    </div>
-  </div>
+<div class="etapa">
+<h3>Sesión 2. Análisis de resultados</h3>
+<h3>6.5. Curvas de amplificación y disociación</h3>
+<ol class="procedimiento" start="7">
+<li>Identificar las curvas de amplificación obtenidas.</li>
+<li>Observar el comportamiento de la fluorescencia.</li>
+<li>Identificar la temperatura de disociación.</li>
+<li>Comparar los perfiles entre muestras.</li>
+<li>Registrar e interpretar los resultados.</li>
+</ol>
+</div>
 
-  <div class="etapa">
-    <h3>6.3. Programa de amplificación</h3>
-    <div class="tabla-contenedor">
-      <table>
-        <thead>
-          <tr>
-            <th>Etapa</th><th>Temperatura</th>
-            <th>Tiempo</th><th>Ciclos</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td>Desnaturalización inicial</td><td>95 °C</td><td>3 min</td><td>1</td></tr>
-          <tr><td>Desnaturalización</td><td>95 °C</td><td>10 s</td><td>50</td></tr>
-          <tr><td>Alineamiento</td><td>56 °C</td><td>26 s</td><td>50</td></tr>
-          <tr><td>Extensión</td><td>72 °C</td><td>15 s</td><td>50</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-
-  <div class="etapa">
-    <h3>6.4. Curva de disociación</h3>
-    <p>Al finalizar la amplificación, realizar la curva de disociación.</p>
-    <div class="tabla-contenedor">
-      <table>
-        <thead><tr><th>Parámetro</th><th>Condición</th></tr></thead>
-        <tbody>
-          <tr><td>Temperatura inicial</td><td>65 °C</td></tr>
-          <tr><td>Temperatura final</td><td>95 °C</td></tr>
-          <tr><td>Incremento</td><td>0.5 °C por ciclo</td></tr>
-          <tr><td>Tiempo por incremento</td><td>5 s</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="nota">
-      <strong>Nota:</strong> Guardar los archivos generados por el equipo
-      para analizar las curvas en la segunda sesión.
-    </div>
-  </div>
-
-  <div class="etapa">
-    <h3>Sesión 2. Análisis de resultados</h3>
-    <h3>6.5. Curvas de amplificación y disociación</h3>
-    <ol class="procedimiento" start="7">
-      <li>Identificar las curvas de amplificación obtenidas.</li>
-      <li>Observar el comportamiento de la fluorescencia.</li>
-      <li>Identificar la temperatura de disociación.</li>
-      <li>Comparar los perfiles entre muestras.</li>
-      <li>Registrar e interpretar los resultados.</li>
-    </ol>
-  </div>
-
-  <div class="etapa">
-    <h3>6.6. Electroforesis en gel de agarosa al 3 %</h3>
-    <p>
-      Preparar un único gel de agarosa al 3 % para todo el grupo,
-      con el propósito de analizar los productos obtenidos mediante RT-qPCR.
-    </p>
-    <ol class="procedimiento" start="12">
-      <li>Preparar el gel de agarosa al 3 %.</li>
-      <li>Colocar el gel en la cámara de electroforesis.</li>
-      <li>Preparar las muestras según las indicaciones del profesor.</li>
-      <li>Cargar las muestras y el marcador molecular.</li>
-      <li>Realizar la electroforesis.</li>
-      <li>Visualizar y documentar los resultados.</li>
-    </ol>
-    <div class="nota">
-      <strong>Importante:</strong> La electroforesis complementa el análisis
-      de la curva de disociación. Una banda del tamaño esperado no confirma
-      por sí sola la identidad de la secuencia.
-    </div>
-  </div>
+<div class="etapa">
+<h3>6.6. Electroforesis en gel de agarosa al 3 %</h3>
+<p>Preparar un único gel de agarosa al 3 % para todo el grupo, con el propósito de analizar los productos obtenidos mediante RT-qPCR.</p>
+<ol class="procedimiento" start="12">
+<li>Preparar el gel de agarosa al 3 %.</li>
+<li>Colocar el gel en la cámara de electroforesis.</li>
+<li>Preparar las muestras según las indicaciones del profesor.</li>
+<li>Cargar las muestras y el marcador molecular.</li>
+<li>Realizar la electroforesis.</li>
+<li>Visualizar y documentar los resultados.</li>
+</ol>
+<div class="nota"><strong>Importante:</strong> La electroforesis complementa el análisis de la curva de disociación. Una banda del tamaño esperado no confirma por sí sola la identidad de la secuencia.</div>
+</div>
 </section>
 
 <div class="recurso">
-  <h3>Recurso complementario</h3>
-  <p>
-    Consulta el protocolo de preparación de geles de agarosa
-    para analizar los productos de amplificación.
-  </p>
-  recursos/preparacion-geles.html
-    Consultar preparación de geles de agarosa →
-  </a>
+<h3>Recurso complementario</h3>
+<p>Consulta el protocolo de preparación de geles de agarosa para analizar los productos de amplificación.</p>
+recursos/preparacion-geles.htmlConsultar preparación de geles de agarosa →</a>
 </div>
 
 <section class="seccion" id="videos">
-  <h2>7. Recurso audiovisual: análisis de RT-qPCR</h2>
-  <p>
-    Revisa los siguientes videos para comprender la construcción
-    e interpretación de curvas de amplificación y disociación mediante R.
-  </p>
-
-  <div class="video-grid">
-    <div class="video-tarjeta">
-      <h3>Curvas de amplificación en R</h3>
-      <div class="video-container">
-        <iframe
-          src="https://www.youtube.com/embed/Ba5-qUjQLnE"
-          title="Construcción de curvas de amplificación en R"
-          loading="lazy"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          allowfullscreen>
-        </iframe>
-      </div>
-    </div>
-
-    <div class="video-tarjeta">
-      <h3>Curvas de disociación en R</h3>
-      <div class="video-container">
-        <iframe
-          src="https://www.youtube.com/embed/_DdwBloABOE"
-          title="Construcción de curvas de disociación en R"
-          loading="lazy"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          allowfullscreen>
-        </iframe>
-      </div>
-    </div>
-  </div>
+<h2>7. Recurso audiovisual: análisis de RT-qPCR</h2>
+<p>Revisa los siguientes videos para comprender la construcción e interpretación de curvas de amplificación y disociación mediante R.</p>
+<div class="video-grid">
+<div class="video-tarjeta">
+<h3>Curvas de amplificación en R</h3>
+<div class="video-container">
+<iframe
+  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+  allowfullscreen
+  loading="lazy"
+  referrerpolicy="strict-origin-when-cross-origin"
+  src="https://www.youtube.com/embed/Ba5-qUjQLnE"
+  title="Construcción de curvas de amplificación en R">
+</iframe>
+</div>
+</div>
+<div class="video-tarjeta">
+<h3>Curvas de disociación en R</h3>
+<div class="video-container">
+<iframe
+  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+  allowfullscreen
+  loading="lazy"
+  referrerpolicy="strict-origin-when-cross-origin"
+  src="https://www.youtube.com/embed/_DdwBloABOE"
+  title="Construcción de curvas de disociación en R">
+</iframe>
+</div>
+</div>
+</div>
 </section>
 
 <section class="seccion" id="resultados">
-  <h2>8. Resultados</h2>
+<h2>8. Resultados</h2>
+<p>Integrar los resultados de ambas sesiones en un reporte que incluya:</p>
+<ol>
+<li>Tabla con la composición de las reacciones de RT-qPCR.</li>
+<li>Programa de amplificación utilizado.</li>
+<li>Gráficas de las curvas de amplificación.</li>
+<li>Gráficas de las curvas de disociación.</li>
+<li>Imagen del gel de agarosa al 3 %.</li>
+<li>Descripción e interpretación de los resultados.</li>
+</ol>
 
-  <p>Integrar los resultados de ambas sesiones en un reporte que incluya:</p>
-  <ol>
-    <li>Tabla con la composición de las reacciones de RT-qPCR.</li>
-    <li>Programa de amplificación utilizado.</li>
-    <li>Gráficas de las curvas de amplificación.</li>
-    <li>Gráficas de las curvas de disociación.</li>
-    <li>Imagen del gel de agarosa al 3 %.</li>
-    <li>Descripción e interpretación de los resultados.</li>
-  </ol>
-
-  <div class="grafica-interactiva">
-    <h3>Curvas de disociación en 3D</h3>
-
-    <p>
-      Explora las curvas de disociación de RT-qPCR mediante una
-      visualización tridimensional. Puedes rotar y acercar la gráfica
-      con los controles disponibles. En dispositivos móviles,
-      utiliza los gestos táctiles que admita la gráfica.
-    </p>
-
-    <!-- El archivo se busca en metabolomica/recursos/ -->
-    melting_3D.html
-    </iframe>
-
-    <p id="estado-melting" class="estado-grafica" hidden
-       role="status" aria-live="polite"></p>
-  </div>
+<!-- GRÁFICA 3D INTERACTIVA -->
+<div class="grafica-3d">
+<h3>Curvas de disociación en 3D</h3>
+<p>
+Explora las curvas de disociación de RT-qPCR mediante una visualización tridimensional interactiva.
+Puedes rotar y acercar la gráfica utilizando el mouse o los controles táctiles disponibles.
+</p>
+./melting_3D.html
+</iframe>
+</div>
 </section>
 
 <section class="seccion" id="cuestionario">
-  <h2>9. Cuestionario</h2>
-  <ol class="cuestionario">
-    <li>¿Cuál es la función del ADN complementario (cDNA) en una reacción de RT-qPCR?</li>
-    <li>¿Qué información proporciona una curva de amplificación?</li>
-    <li>¿Qué es la temperatura de disociación (Tm)?</li>
-    <li>¿Por qué es importante analizar la curva de disociación después de la amplificación?</li>
-    <li>¿Qué puede indicar la presencia de más de un pico en una curva de disociación?</li>
-    <li>¿Qué información proporciona la electroforesis en gel de agarosa?</li>
-    <li>¿Por qué es conveniente complementar el análisis de la curva de disociación con electroforesis?</li>
-  </ol>
+<h2>9. Cuestionario</h2>
+<ol class="cuestionario">
+<li>¿Cuál es la función del ADN complementario (cDNA) en una reacción de RT-qPCR?</li>
+<li>¿Qué información proporciona una curva de amplificación?</li>
+<li>¿Qué es la temperatura de disociación (Tm)?</li>
+<li>¿Por qué es importante analizar la curva de disociación después de la amplificación?</li>
+<li>¿Qué puede indicar la presencia de más de un pico en una curva de disociación?</li>
+<li>¿Qué información proporciona la electroforesis en gel de agarosa?</li>
+<li>¿Por qué es conveniente complementar el análisis de la curva de disociación con electroforesis?</li>
+</ol>
 </section>
 
-<nav class="navegacion" aria-label="Navegación al finalizar">
-  ../index.html
-    ← Regresar al menú principal
-  </a>
-  #procedimiento
-    ↑ Volver al procedimiento
-  </a>
+<nav aria-label="Navegación al finalizar" class="navegacion">
+../index.html← Regresar al menú principal</a>
+#procedimiento↑ Volver al procedimiento</a>
 </nav>
-
 </main>
 
 <footer>
-  <strong>Universidad Anáhuac México</strong><br>
-  Facultad de Ciencias de la Salud<br>
-  Licenciatura en Biotecnología<br>
-  Ciencias Ómicas: Metabolómica<br>
-  Dr. Manuel Lara Lozano
+<strong>Universidad Anáhuac México</strong><br/>
+Facultad de Ciencias de la Salud<br/>
+Licenciatura en Biotecnología<br/>
+Ciencias Ómicas: Metabolómica<br/>
+Dr. Manuel Lara Lozano
 </footer>
-
-<script>
-/*
-  Comprueba si el archivo HTML de la gráfica existe.
-  Esto no verifica que Plotly o sus dependencias
-  internas se hayan cargado correctamente.
-*/
-(function () {
-  const ruta = "./recursos/melting_3D.html";
-  const aviso = document.getElementById("estado-melting");
-
-  if (!aviso) return;
-
-  fetch(ruta, { method: "GET" })
-    .then(function (respuesta) {
-      if (!respuesta.ok) {
-        throw new Error("HTTP " + respuesta.status);
-      }
-    })
-    .catch(function () {
-      aviso.hidden = false;
-      aviso.textContent =
-        "No se pudo comprobar el archivo de la gráfica. " +
-        "Verifica que melting_3D.html esté en la carpeta " +
-        "metabolomica/recursos/ y que GitHub Pages lo publique.";
-    });
-})();
-</script>
-
 </body>
 </html>
