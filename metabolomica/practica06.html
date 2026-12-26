@@ -1,1 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Plantilla editable de la práctica 06 del Manual de Ciencias Ómicas, Universidad Anáhuac México.">
+<title>Práctica 06 | Extracción de metabolitos anfipáticos de huevo (lecitina)</title>
+<style>
+:root{--naranja:#FF5900;--oscuro:#C74600;--cafe:#6B3F23;--fondo:#F7F7F7;--borde:#E8E1DA;--texto:#333}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font:16px/1.7 Arial,Helvetica,sans-serif;background:var(--fondo);color:var(--texto)}
+.hero{text-align:center;background:linear-gradient(135deg,#fff,#fff0e6);padding:40px 20px;border-bottom:5px solid var(--naranja)}.logo{display:block;max-width:260px;max-height:120px;width:auto;height:auto;object-fit:contain;margin:0 auto 25px}.etiqueta{display:inline-block;background:#ffe4d3;color:var(--cafe);padding:8px 18px;border-radius:30px;font-size:12px;font-weight:bold;letter-spacing:1px}.hero h1{font-size:clamp(26px,5vw,40px);color:var(--cafe);line-height:1.25;margin:20px auto 12px}.subtitulo{font-size:19px;font-weight:bold;color:var(--oscuro)}.institucion{color:var(--cafe)}
+.contenedor{max-width:1050px;margin:35px auto;padding:0 20px}.navegacion{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:25px 0}.boton{display:inline-block;padding:12px 22px;border-radius:8px;background:var(--cafe);color:#fff;text-decoration:none;font-weight:bold;text-align:center;font-size:14px}.boton:hover{background:var(--oscuro)}.boton-naranja{background:var(--oscuro)}.boton-naranja:hover{background:var(--cafe)}a:focus-visible{outline:3px solid var(--naranja);outline-offset:4px}
+.datos-generales{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:15px;margin:25px 0 35px}.dato{background:white;border:1px solid var(--borde);border-top:4px solid var(--naranja);border-radius:12px;padding:20px;box-shadow:0 3px 10px #0000000a}.dato span{display:block;color:#666;font-size:13px;margin-bottom:8px}.dato strong{color:var(--cafe)}
+.seccion{background:white;padding:30px;border:1px solid var(--borde);border-radius:12px;margin-bottom:25px;box-shadow:0 3px 12px #0000000a}.seccion h2{color:var(--cafe);border-bottom:3px solid var(--naranja);padding-bottom:12px;margin-top:0;font-size:23px}.seccion h3{color:var(--cafe);font-size:19px}.nota{background:#fff8e8;border-left:5px solid #d69e00;padding:16px 20px;border-radius:8px;margin:20px 0}.advertencia{background:#fff0f0;border-left:5px solid #c62828;padding:20px;border-radius:8px;margin:20px 0}.formula{background:#f3f4f6;border-left:4px solid var(--cafe);padding:20px;margin:20px 0;border-radius:8px;text-align:center;font-weight:bold;overflow-wrap:anywhere}
+.tabla-contenedor{overflow-x:auto;margin:20px 0}table{border-collapse:collapse;width:100%;min-width:400px}th{background:var(--cafe);color:white;text-align:left;padding:14px}td{padding:12px 14px;border-bottom:1px solid #ddd}tbody tr:nth-child(even){background:#fff8f4}
+.procedimiento{list-style:none;padding-left:0}.procedimiento>li{position:relative;padding:20px 20px 20px 70px;margin-bottom:15px;background:#fff8f3;border:1px solid var(--borde);border-left:4px solid var(--naranja);border-radius:10px}.procedimiento>li::before{content:counter(list-item);position:absolute;left:18px;top:18px;width:34px;height:34px;border-radius:50%;background:var(--naranja);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:bold;box-shadow:0 2px 6px #0000001f}.cuestionario{counter-reset:pregunta;list-style:none;padding:0}.cuestionario li{counter-increment:pregunta;background:#fff8f3;border-left:4px solid var(--naranja);padding:15px 18px;margin-bottom:12px;border-radius:7px}.cuestionario li::before{content:counter(pregunta) '. ';font-weight:bold;color:var(--oscuro)}
+.imagen-paso{max-width:650px;margin:20px auto;text-align:center}.imagen-paso img{display:block;width:100%;max-height:420px;object-fit:contain;border:1px solid var(--borde);border-radius:10px}.imagen-paso figcaption{font-size:13px;color:#666;margin-top:8px}.seguridad{background:#fff0f0;border-left:5px solid #c62828;padding:20px;border-radius:8px}footer{text-align:center;background:#fff;border-top:3px solid var(--naranja);padding:30px 20px;color:#666;font-size:14px}
+@media(max-width:600px){.hero{padding:30px 15px}.logo{max-width:200px;max-height:95px}.contenedor{margin:20px auto;padding:0 15px}.seccion{padding:20px}.datos-generales{grid-template-columns:1fr}.boton{width:100%}.procedimiento>li{padding:65px 15px 18px}.procedimiento>li::before{left:15px;top:15px}}
+@media print{body{background:white}.contenedor{max-width:100%;margin:0}.navegacion,footer{display:none}.seccion{box-shadow:none}.dato,.nota,.advertencia,.procedimiento>li{break-inside:avoid}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="hero">
+<!-- Ajustar ruta del logotipo si está en otra carpeta -->
+<img src="logo-anahuac.webp" alt="Logotipo Universidad Anáhuac México" class="logo">
+<span class="etiqueta">UNIVERSIDAD ANÁHUAC MÉXICO</span>
+<h1>Práctica 06<br>Extracción de metabolitos anfipáticos de huevo (lecitina)</h1>
+<p class="subtitulo">Metabolómica</p>
+<p class="institucion">Facultad de Ciencias de la Salud<br>Licenciatura en Biotecnología<br>Ciencias Ómicas: Metabolómica<br>Dr. Manuel Lara Lozano</p>
+</header>
+<main class="contenedor">
+<nav class="navegacion" aria-label="Navegación de la práctica">
+<a class="boton" href="../index.html">← Regresar al menú principal</a>
+<a class="boton boton-naranja" href="#procedimiento">Consultar procedimiento ↓</a>
+<a class="boton" href="#cuestionario">Ir al cuestionario ↓</a>
+</nav>
+<div class="datos-generales">
+<div class="dato"><span>Práctica</span><strong>06</strong></div>
+<div class="dato"><span>Duración</span><strong>[Indicar sesiones y duración]</strong></div>
+<div class="dato"><span>Modalidad</span><strong>[Indicar modalidad]</strong></div>
+<div class="dato"><span>Muestra</span><strong>[Indicar muestra]</strong></div>
+<div class="dato"><span>Producto esperado</span><strong>[Indicar producto]</strong></div>
+</div>
+<section class="seccion" id="objetivo"><h2>1. Objetivo</h2><p>[Redactar un objetivo medible: verbo observable, procedimiento y evidencia de aprendizaje.]</p></section>
+<section class="seccion" id="fundamento"><h2>2. Fundamento teórico</h2><p>[Explicar los principios científicos de la técnica, su fundamento químico o biológico y su aplicación.]</p><p>[Añadir referencias bibliográficas cuando se disponga de ellas.]</p></section>
+<section class="seccion" id="materiales"><h2>3. Materiales, equipo y reactivos</h2>
+<h3>3.1. Material y equipo por equipo</h3><div class="tabla-contenedor"><table><thead><tr><th>Cantidad</th><th>Descripción</th></tr></thead><tbody><tr><td>[Cantidad]</td><td>[Material o equipo]</td></tr><tr><td>[Cantidad]</td><td>[Material o equipo]</td></tr></tbody></table></div>
+<h3>3.2. Reactivos por equipo</h3><div class="tabla-contenedor"><table><thead><tr><th>Cantidad</th><th>Reactivo o solución</th></tr></thead><tbody><tr><td>[Cantidad]</td><td>[Reactivo y concentración]</td></tr><tr><td>[Cantidad]</td><td>[Reactivo y concentración]</td></tr></tbody></table></div>
+<h3>3.3. Material y equipo por grupo</h3><div class="tabla-contenedor"><table><thead><tr><th>Cantidad</th><th>Descripción</th></tr></thead><tbody><tr><td>[Cantidad]</td><td>[Equipo compartido]</td></tr></tbody></table></div>
+</section>
+<section class="seccion" id="procedimiento"><h2>4. Procedimiento experimental</h2>
+<div class="nota"><strong>Antes de comenzar:</strong> [Indicar preparación previa, controles, condiciones y verificaciones de seguridad.]</div>
+<!-- DUPLICAR O ELIMINAR LI SEGÚN LOS PASOS REALES. LOS NÚMEROS SE GENERAN AUTOMÁTICAMENTE. -->
+<ol class="procedimiento"><li>[Describir el paso 1 con cantidades, condiciones y tiempo, si corresponde.]</li><li>[Describir el paso 2.]</li><li>[Describir el paso 3.]</li></ol>
+<div class="nota"><strong>Nota experimental:</strong> [Agregar observaciones, puntos de pausa o criterios de calidad.]</div>
+<div class="advertencia"><strong>Precaución:</strong> [Incluir riesgos específicos de reactivos, equipos y residuos según fichas de seguridad.]</div>
+<!-- FIGURA OPCIONAL: descomentar y ajustar la ruta cuando exista la imagen.
+<figure class="imagen-paso"><img src="imagenes/ejemplo.png" alt="Descripción de la imagen" loading="lazy"><figcaption>Figura 1. [Descripción]</figcaption></figure>
+-->
+</section>
+<section class="seccion" id="resultados"><h2>5. Registro y análisis de resultados</h2><p>[Describir los datos que deben registrarse y el producto entregable.]</p>
+<div class="tabla-contenedor"><table><thead><tr><th>Variable o resultado</th><th>Valor</th><th>Unidad / observación</th></tr></thead><tbody><tr><td>[Dato 1]</td><td>[Registrar]</td><td>[Unidad]</td></tr><tr><td>[Dato 2]</td><td>[Registrar]</td><td>[Unidad]</td></tr></tbody></table></div>
+<div class="formula">[Insertar fórmula de cálculo, si corresponde]</div></section>
+<section class="seccion" id="cuestionario"><h2>6. Cuestionario</h2><ol class="cuestionario"><li>[Pregunta sobre el fundamento]</li><li>[Pregunta sobre la función de un reactivo o etapa]</li><li>[Pregunta de interpretación de resultados]</li></ol></section>
+<section class="seccion" id="seguridad"><h2>7. Seguridad y manejo de residuos</h2><div class="seguridad"><ul><li>Utilizar el equipo de protección personal indicado por el laboratorio.</li><li>[Incluir precauciones específicas para los reactivos y equipos de esta práctica.]</li><li>Disponer los residuos conforme a las indicaciones institucionales.</li></ul></div></section>
+<nav class="navegacion" aria-label="Navegación al finalizar"><a class="boton" href="../index.html">← Regresar al menú principal</a><a class="boton boton-naranja" href="#procedimiento">↑ Volver al procedimiento</a></nav>
+</main>
+<footer><strong>Universidad Anáhuac México</strong><br>Facultad de Ciencias de la Salud<br>Licenciatura en Biotecnología<br>Ciencias Ómicas: Metabolómica<br>Dr. Manuel Lara Lozano</footer>
+</body>
+</html>
 
