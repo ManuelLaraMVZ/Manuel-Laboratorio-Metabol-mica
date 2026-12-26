@@ -9,6 +9,7 @@
     <title>Práctica 05 - Extracción de metabolitos</title>
 
     <style>
+
         :root {
             --naranja: #FF5900;
             --cafe: #6B3F23;
@@ -29,6 +30,8 @@
             color: var(--texto);
             line-height: 1.6;
         }
+
+        /* ENCABEZADO INSTITUCIONAL */
 
         header {
             background: white;
@@ -71,6 +74,8 @@
             text-align: center;
         }
 
+        /* CONTENEDOR PRINCIPAL */
+
         .contenedor {
             max-width: 900px;
             margin: 30px auto;
@@ -105,36 +110,30 @@
             text-align: justify;
         }
 
-        .subtitulo {
-            text-align: center;
-            color: var(--gris);
-            font-size: 16px;
-            margin-bottom: 30px;
-        }
+        /* ELEMENTOS DE INFORMACIÓN */
 
         .objetivo {
             background-color: #FFF4ED;
             border-left: 5px solid var(--naranja);
             padding: 15px 20px;
             margin: 20px 0;
-            border-radius: 5px;
         }
 
         .nota {
             background-color: #FFF8E8;
             border-left: 5px solid #D69E00;
-            padding: 13px 18px;
-            margin: 18px 0;
-            border-radius: 5px;
+            padding: 15px 20px;
+            margin: 20px 0;
         }
 
         .advertencia {
             background-color: #FCEEEE;
             border-left: 5px solid #C62828;
-            padding: 13px 18px;
-            margin: 18px 0;
-            border-radius: 5px;
+            padding: 15px 20px;
+            margin: 20px 0;
         }
+
+        /* TABLAS */
 
         .tabla-contenedor {
             width: 100%;
@@ -146,105 +145,78 @@
             width: 100%;
             border-collapse: collapse;
             font-size: 14px;
-            min-width: 550px;
         }
 
         th {
             background-color: var(--cafe);
             color: white;
-            padding: 11px;
+            padding: 10px;
             text-align: center;
+            border: 1px solid var(--cafe);
         }
 
         td {
             border: 1px solid var(--borde);
-            padding: 10px;
-            vertical-align: top;
+            padding: 9px;
+            vertical-align: middle;
         }
 
         tr:nth-child(even) {
             background-color: #FAFAFA;
         }
 
-        .seccion-material {
-            background-color: #F8F4F1;
-            color: var(--cafe);
-            font-weight: bold;
-            text-align: center;
-        }
+        /* PROCEDIMIENTO */
 
         .procedimiento {
-            counter-reset: paso;
             list-style: none;
+            counter-reset: paso;
             padding-left: 0;
         }
 
         .procedimiento li {
             counter-increment: paso;
             position: relative;
-            padding: 12px 15px 12px 55px;
+            padding: 12px 15px 12px 50px;
             margin-bottom: 10px;
             background-color: #FAFAFA;
             border: 1px solid var(--borde);
-            border-radius: 6px;
+            border-radius: 5px;
             text-align: justify;
         }
 
         .procedimiento li::before {
             content: counter(paso);
             position: absolute;
-            left: 13px;
+            left: 12px;
             top: 12px;
-            width: 27px;
-            height: 27px;
             background-color: var(--naranja);
             color: white;
+            width: 26px;
+            height: 26px;
             border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            text-align: center;
+            line-height: 26px;
             font-weight: bold;
-            font-size: 14px;
         }
 
-        .video-container {
-            position: relative;
-            width: 100%;
-            padding-bottom: 56.25%;
-            height: 0;
-            overflow: hidden;
-            margin: 20px 0;
-            border-radius: 8px;
-        }
-
-        .video-container iframe {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            border: 0;
-        }
-
-        .cuestionario li {
-            margin-bottom: 12px;
-            text-align: justify;
-        }
+        /* BOTÓN DE REGRESO */
 
         .boton-menu {
             display: inline-block;
             background-color: var(--naranja);
             color: white;
             text-decoration: none;
-            padding: 10px 20px;
+            padding: 10px 18px;
             border-radius: 5px;
-            font-weight: bold;
             margin-bottom: 20px;
+            font-weight: bold;
         }
 
         .boton-menu:hover {
             background-color: var(--cafe);
         }
+
+        /* PIE DE PÁGINA */
 
         footer {
             text-align: center;
@@ -253,14 +225,17 @@
             font-size: 13px;
         }
 
+        /* DISPOSITIVOS MÓVILES */
+
         @media (max-width: 600px) {
+
             .contenedor {
                 margin: 15px;
                 padding: 20px;
             }
 
-            header {
-                padding: 20px 12px;
+            .logo {
+                max-width: 140px;
             }
 
             header h1 {
@@ -275,10 +250,6 @@
                 font-size: 15px;
             }
 
-            .logo {
-                max-width: 140px;
-            }
-
             h1 {
                 font-size: 22px;
             }
@@ -288,7 +259,10 @@
             }
         }
 
+        /* IMPRESIÓN */
+
         @media print {
+
             body {
                 background: white;
             }
@@ -300,17 +274,20 @@
             }
 
             .boton-menu,
-            .video-container,
             footer {
                 display: none;
             }
         }
+
     </style>
 </head>
 
 <body>
 
+    <!-- ENCABEZADO INSTITUCIONAL -->
+
     <header>
+
         <img src="logo-anahuac.webp"
              alt="Logotipo Universidad Anáhuac México"
              class="logo">
@@ -318,163 +295,70 @@
         <h1>Universidad Anáhuac México</h1>
         <h1>Facultad de Ciencias de la Salud</h1>
         <h1>Licenciatura en Biotecnología</h1>
+
         <h2>MANUAL DE PRÁCTICAS DE LABORATORIO</h2>
         <h2>Ciencias Ómicas: Metabolómica</h2>
+
         <h3>Dr. Manuel Lara Lozano</h3>
+
     </header>
 
     <main class="contenedor">
 
-        <a href="index.html" class="boton-menu">← Regresar al menú principal</a>
+        <a href="index.html" class="boton-menu">
+            ← Regresar al menú principal
+        </a>
 
         <h1>Práctica 05. Extracción de metabolitos de tejido vegetal</h1>
 
-        <p class="subtitulo">
-            Preparación y extracción de metabolitos mediante solventes orgánicos.
-        </p>
+        <!-- OBJETIVO -->
 
         <h2>1. Objetivo</h2>
 
         <div class="objetivo">
             <p>
                 Obtener una fracción de metabolitos a partir de tejido vegetal
-                mediante el uso de solventes orgánicos y la separación de fases,
-                como preparación para su posterior análisis.
+                mediante la extracción con solventes orgánicos y la separación
+                de fases.
             </p>
         </div>
+
+        <!-- FUNDAMENTO TEÓRICO -->
 
         <h2>2. Fundamento teórico</h2>
 
         <p>
-            Los tejidos vegetales contienen una gran diversidad de metabolitos,
-            moléculas pequeñas que participan en procesos esenciales como el
-            metabolismo, el crecimiento y la respuesta de las plantas a su
-            ambiente.
+            Los metabolitos son moléculas pequeñas que participan en diferentes
+            procesos celulares y fisiológicos. En los tejidos vegetales se
+            encuentran diversos tipos de metabolitos, los cuales pueden
+            extraerse utilizando solventes con diferentes propiedades
+            fisicoquímicas.
         </p>
 
         <p>
-            La extracción de metabolitos se basa en la capacidad de diferentes
-            solventes para disolver y recuperar compuestos de acuerdo con sus
-            propiedades fisicoquímicas. La combinación de solventes orgánicos
-            y agua permite obtener una separación de fases, facilitando la
-            recuperación de distintas fracciones de la muestra.
+            La extracción se basa en la capacidad de los solventes para
+            disolver y recuperar los compuestos presentes en el tejido.
+            La maceración facilita la ruptura del material vegetal y la
+            liberación de sus componentes celulares.
         </p>
 
         <p>
-            La maceración favorece la ruptura del tejido vegetal y facilita
-            la liberación de los compuestos celulares hacia el medio de
-            extracción. Posteriormente, la centrifugación permite separar
-            las fases de acuerdo con sus propiedades físicas.
+            Posteriormente, la combinación de solventes orgánicos y agua
+            permite generar diferentes fases. La centrifugación favorece
+            su separación, lo que permite recuperar la fracción de interés
+            para su posterior análisis.
         </p>
 
-        <h2>3. Materiales, equipo y reactivos</h2>
+        <!-- MATERIAL Y REACTIVOS -->
 
-        <h3>Material y equipo por equipo</h3>
+        <h2>3. Material, equipo y reactivos</h2>
 
-        <div class="tabla-contenedor">
-            <table>
-                <thead>
-                    <tr>
-                        <th colspan="3">Material y equipo</th>
-                    </tr>
-                    <tr>
-                        <th>Cantidad</th>
-                        <th colspan="2">Descripción</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>1</td>
-                        <td colspan="2">Mortero a temperatura ambiente</td>
-                    </tr>
-                    <tr>
-                        <td>1</td>
-                        <td colspan="2">Pistilo para mortero</td>
-                    </tr>
-                    <tr>
-                        <td>2</td>
-                        <td colspan="2">Tubos de 15 mL</td>
-                    </tr>
-                    <tr>
-                        <td>1</td>
-                        <td colspan="2">Frasco de tubos de 2 mL</td>
-                    </tr>
-                    <tr>
-                        <td>—</td>
-                        <td colspan="2">Puntas para micropipeta</td>
-                    </tr>
-                    <tr>
-                        <td>1</td>
-                        <td colspan="2">Juego de micropipetas con base</td>
-                    </tr>
-                    <tr>
-                        <td>1</td>
-                        <td colspan="2">Gradilla para tubos de 15 mL</td>
-                    </tr>
-                    <tr>
-                        <td>1</td>
-                        <td colspan="2">Embudo</td>
-                    </tr>
-                    <tr>
-                        <td>1</td>
-                        <td colspan="2">Vaso de precipitado de 100 mL</td>
-                    </tr>
-                    <tr>
-                        <td>1</td>
-                        <td colspan="2">Gradilla para tubos de 1.5 mL</td>
-                    </tr>
-                    <tr>
-                        <td>1</td>
-                        <td colspan="2">Charola para pesar</td>
-                    </tr>
-                    <tr>
-                        <td>1</td>
-                        <td colspan="2">Espátula metálica</td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
+        <h3>Por equipo</h3>
 
         <div class="tabla-contenedor">
-            <table>
-                <thead>
-                    <tr>
-                        <th colspan="2">Reactivos y/o soluciones</th>
-                    </tr>
-                    <tr>
-                        <th>Cantidad</th>
-                        <th>Descripción</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>4 mL</td>
-                        <td>Isopropanol (grado reactivo)</td>
-                    </tr>
-                    <tr>
-                        <td>10 mL</td>
-                        <td>Metanol (grado reactivo)</td>
-                    </tr>
-                    <tr>
-                        <td>10 mL</td>
-                        <td>Cloroformo (grado reactivo)</td>
-                    </tr>
-                    <tr>
-                        <td>1 mL</td>
-                        <td>Cloruro de potasio (KCl) 1 M</td>
-                    </tr>
-                    <tr>
-                        <td>1</td>
-                        <td>Piseta de etanol al 70%</td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
 
-        <h3>Material y equipo por grupo</h3>
-
-        <div class="tabla-contenedor">
             <table>
+
                 <thead>
                     <tr>
                         <th colspan="2">Material y equipo</th>
@@ -484,33 +368,30 @@
                         <th>Descripción</th>
                     </tr>
                 </thead>
+
                 <tbody>
-                    <tr>
-                        <td>1</td>
-                        <td>Baño María precalentado a 80 °C</td>
-                    </tr>
-                    <tr>
-                        <td>1</td>
-                        <td>Centrífuga para tubos de 15 y 50 mL</td>
-                    </tr>
-                    <tr>
-                        <td>1</td>
-                        <td>Centrífuga refrigerada de microtubos</td>
-                    </tr>
-                    <tr>
-                        <td>3</td>
-                        <td>Papel filtro</td>
-                    </tr>
-                    <tr>
-                        <td>1</td>
-                        <td>Balanza para nivelar tubos para la centrífuga</td>
-                    </tr>
+                    <tr><td>1</td><td>Mortero a temperatura ambiente</td></tr>
+                    <tr><td>1</td><td>Pistilo para mortero</td></tr>
+                    <tr><td>2</td><td>Tubos de 15 mL</td></tr>
+                    <tr><td>1</td><td>Frasco de tubos de 2 mL</td></tr>
+                    <tr><td>—</td><td>Puntas para micropipeta</td></tr>
+                    <tr><td>1</td><td>Juego de micropipetas con base</td></tr>
+                    <tr><td>1</td><td>Gradilla para tubos de 15 mL</td></tr>
+                    <tr><td>1</td><td>Embudo</td></tr>
+                    <tr><td>1</td><td>Vaso de precipitado de 100 mL</td></tr>
+                    <tr><td>1</td><td>Gradilla para tubos de 1.5 mL</td></tr>
+                    <tr><td>1</td><td>Charola para pesar</td></tr>
+                    <tr><td>1</td><td>Espátula metálica</td></tr>
                 </tbody>
+
             </table>
+
         </div>
 
         <div class="tabla-contenedor">
+
             <table>
+
                 <thead>
                     <tr>
                         <th colspan="2">Reactivos y/o soluciones</th>
@@ -520,18 +401,71 @@
                         <th>Descripción</th>
                     </tr>
                 </thead>
+
                 <tbody>
-                    <tr>
-                        <td>500 mL</td>
-                        <td>Agua destilada estéril</td>
-                    </tr>
-                    <tr>
-                        <td>1</td>
-                        <td>Piseta con agua para nivelar tubos</td>
-                    </tr>
+                    <tr><td>4 mL</td><td>Isopropanol (grado reactivo)</td></tr>
+                    <tr><td>10 mL</td><td>Metanol (grado reactivo)</td></tr>
+                    <tr><td>10 mL</td><td>Cloroformo (grado reactivo)</td></tr>
+                    <tr><td>1 mL</td><td>Cloruro de potasio (KCl) 1 M</td></tr>
+                    <tr><td>1</td><td>Piseta de etanol al 70%</td></tr>
                 </tbody>
+
             </table>
+
         </div>
+
+        <h3>Por grupo</h3>
+
+        <div class="tabla-contenedor">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th colspan="2">Material y equipo</th>
+                    </tr>
+                    <tr>
+                        <th>Cantidad</th>
+                        <th>Descripción</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr><td>1</td><td>Baño María precalentado a 80 °C</td></tr>
+                    <tr><td>1</td><td>Centrífuga para tubos de 15 y 50 mL</td></tr>
+                    <tr><td>1</td><td>Centrífuga refrigerada de microtubos</td></tr>
+                    <tr><td>3</td><td>Papel filtro</td></tr>
+                    <tr><td>1</td><td>Balanza para nivelar tubos para la centrífuga</td></tr>
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <div class="tabla-contenedor">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th colspan="2">Reactivos y/o soluciones</th>
+                    </tr>
+                    <tr>
+                        <th>Cantidad</th>
+                        <th>Descripción</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr><td>500 mL</td><td>Agua destilada estéril</td></tr>
+                    <tr><td>1</td><td>Piseta con agua para nivelar tubos</td></tr>
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <!-- PROCEDIMIENTO -->
 
         <h2>4. Procedimiento experimental</h2>
 
@@ -542,7 +476,8 @@
             </li>
 
             <li>
-                Adicionar isopropanol para cubrir la muestra (aproximadamente 2 mL).
+                Adicionar isopropanol para cubrir la muestra
+                (aproximadamente 2 mL).
             </li>
 
             <li>
@@ -593,7 +528,8 @@
             </li>
 
             <li>
-                Mezclar vigorosamente y centrifugar a 12,000 rpm durante 5 minutos.
+                Mezclar vigorosamente y centrifugar a 12,000 rpm durante
+                5 minutos.
             </li>
 
             <li>
@@ -611,49 +547,34 @@
 
         </ol>
 
-        <h2>5. Consideraciones de seguridad</h2>
+        <!-- NOTAS -->
 
-        <div class="advertencia">
+        <h2>5. Consideraciones importantes</h2>
+
+        <div class="nota">
             <p>
-                <strong>Precaución:</strong> El metanol, el isopropanol y el
-                cloroformo son sustancias químicas que requieren un manejo
-                cuidadoso. El cloroformo y el metanol deben manipularse en
-                campana de extracción.
+                Identificar correctamente los tubos durante todo el
+                procedimiento para evitar confusiones entre las muestras.
             </p>
         </div>
 
-        <ul>
-            <li>
-                Utilizar bata de laboratorio, guantes y lentes de seguridad
-                durante toda la práctica.
-            </li>
-            <li>
-                Evitar la inhalación directa de vapores de los solventes.
-            </li>
-            <li>
-                Mantener los solventes alejados de fuentes de calor y
-                flamas abiertas.
-            </li>
-            <li>
-                No pipetear con la boca.
-            </li>
-            <li>
-                Desechar los residuos orgánicos en los contenedores
-                correspondientes, de acuerdo con las indicaciones del
-                laboratorio.
-            </li>
-            <li>
-                Manipular cuidadosamente los tubos durante la centrifugación
-                y verificar que estén correctamente balanceados.
-            </li>
-        </ul>
+        <div class="advertencia">
+            <p>
+                <strong>Precaución:</strong> El metanol y el cloroformo
+                deben manipularse en campana de extracción. Utilizar
+                bata, guantes y lentes de seguridad durante el desarrollo
+                de la práctica.
+            </p>
+        </div>
+
+        <!-- CUESTIONARIO -->
 
         <h2>6. Cuestionario</h2>
 
-        <ol class="cuestionario">
+        <ol>
+
             <li>
-                ¿Qué se entiende por metabolito y cómo se clasifican los
-                metabolitos vegetales?
+                ¿Qué son los metabolitos y cómo se clasifican?
             </li>
 
             <li>
@@ -673,7 +594,7 @@
 
             <li>
                 ¿Qué diferencias existen entre la fase acuosa y la fase
-                orgánica obtenidas durante la extracción?
+                orgánica?
             </li>
 
             <li>
@@ -682,25 +603,50 @@
             </li>
 
             <li>
-                ¿Qué importancia tiene el secado final de la muestra
-                obtenida?
+                ¿Cuál es la finalidad del secado final de la muestra?
             </li>
+
         </ol>
 
-        <h2>7. Resultados y observaciones</h2>
+        <!-- SEGURIDAD -->
 
-        <p>
-            Registrar las observaciones realizadas durante el procedimiento,
-            incluyendo los cambios en la apariencia de la muestra, la
-            formación de fases y las características de la fracción
-            recuperada.
-        </p>
+        <h2>7. Seguridad y manejo de residuos</h2>
 
-        <p>
-            Describir las dificultades que se presentaron durante la
-            extracción y señalar las posibles fuentes de variación
-            experimental.
-        </p>
+        <ul>
+
+            <li>
+                Utilizar bata de laboratorio, guantes y lentes de seguridad.
+            </li>
+
+            <li>
+                Manipular metanol y cloroformo dentro de una campana
+                de extracción.
+            </li>
+
+            <li>
+                Evitar el contacto directo de los solventes con la piel
+                y los ojos.
+            </li>
+
+            <li>
+                No pipetear con la boca.
+            </li>
+
+            <li>
+                Mantener los solventes alejados de fuentes de ignición.
+            </li>
+
+            <li>
+                Depositar los residuos orgánicos en los contenedores
+                correspondientes.
+            </li>
+
+            <li>
+                Verificar el balance de los tubos antes de utilizar
+                la centrífuga.
+            </li>
+
+        </ul>
 
     </main>
 
