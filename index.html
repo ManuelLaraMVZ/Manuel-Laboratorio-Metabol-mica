@@ -1,172 +1,341 @@
-
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Manual de Laboratorio</title>
+
+<meta name="description"
+content="Manual de prácticas de laboratorio de Ciencias ómicas: Transcriptómica y Metabolómica, Licenciatura en Biotecnología, Universidad Anáhuac México.">
+
+<title>Manual de prácticas | Ciencias ómicas</title>
 
 <style>
+
+/* =========================================
+   COLORES INSTITUCIONALES
+========================================= */
+
 :root {
     --naranja: #FF5900;
+    --naranja-oscuro: #B93E00;
     --cafe: #6B3F23;
-    --fondo: #F7F7F7;
-    --texto: #333333;
+    --fondo: #F8F6F3;
+    --texto: #332E2A;
+    --borde: #E8DFD7;
+}
+
+/* =========================================
+   ESTILOS GENERALES
+========================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
 }
 
 body {
-    font-family: Arial, sans-serif;
     margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
     background: var(--fondo);
     color: var(--texto);
+    line-height: 1.6;
 }
 
-header {
-    background: white;
-    text-align: center;
-    padding: 30px 20px;
-    border-bottom: 5px solid var(--naranja);
+a {
+    color: var(--naranja-oscuro);
 }
+
+a:focus-visible {
+    outline: 3px solid var(--cafe);
+    outline-offset: 4px;
+    border-radius: 3px;
+}
+
+/* =========================================
+   ENCABEZADO INSTITUCIONAL
+========================================= */
+
+.encabezado {
+    background: white;
+    border-bottom: 5px solid var(--naranja);
+    text-align: center;
+    padding: 30px 20px 42px;
+}
+
+/* LOGOTIPO */
 
 .logo {
-    max-width: 280px;
+    display: block;
+    max-width: min(280px, 85%);
     max-height: 110px;
     width: auto;
     height: auto;
     object-fit: contain;
+    margin: 0 auto 22px;
 }
 
-header h1 {
+/* UNIVERSIDAD */
+
+.institucion {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.17em;
+    text-transform: uppercase;
     color: var(--cafe);
-    font-size: 26px;
-    margin-bottom: 8px;
+    margin: 0 0 15px;
 }
 
-header p {
+/* TÍTULO PRINCIPAL */
+
+h1 {
+    font-size: clamp(1.8rem, 5vw, 2.8rem);
+    line-height: 1.15;
     color: var(--cafe);
-    margin: 5px;
+    max-width: 760px;
+    margin: 0 auto 18px;
 }
+
+/* ASIGNATURA */
+
+.asignatura {
+    color: var(--naranja-oscuro);
+    font-size: clamp(1.05rem, 2.7vw, 1.35rem);
+    font-weight: 700;
+    margin: 0 auto 8px;
+}
+
+/* LICENCIATURA */
+
+.programa {
+    margin: 0 0 18px;
+    color: #5E5148;
+}
+
+/* DOCENTE */
+
+.docente {
+    display: inline-block;
+    background: #FFF0E5;
+    color: var(--cafe);
+    font-weight: 700;
+    padding: 9px 20px;
+    border-radius: 30px;
+    margin: 0;
+}
+
+/* =========================================
+   MENÚ DE NAVEGACIÓN
+========================================= */
+
+.navegacion {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 26px;
+}
+
+.navegacion a {
+    background: var(--cafe);
+    color: white;
+    text-decoration: none;
+    padding: 10px 17px;
+    border-radius: 8px;
+    font-weight: 700;
+    transition: background 0.2s;
+}
+
+.navegacion a:hover {
+    background: var(--naranja-oscuro);
+}
+
+/* =========================================
+   CONTENIDO PRINCIPAL
+========================================= */
 
 main {
-    max-width: 850px;
-    margin: 35px auto;
-    padding: 30px;
-    background: white;
-    border-radius: 10px;
-    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    max-width: 1050px;
+    margin: 32px auto;
+    padding: 0 20px;
 }
+
+/* =========================================
+   PRESENTACIÓN DEL MANUAL
+========================================= */
+
+.intro {
+    background: white;
+    border-left: 5px solid var(--naranja);
+    border-radius: 12px;
+    padding: 25px 30px;
+    box-shadow: 0 3px 14px rgba(0,0,0,0.04);
+}
+
+.intro h2 {
+    margin: 0 0 10px;
+}
+
+.intro p {
+    margin: 0 0 10px;
+}
+
+.intro p:last-child {
+    margin-bottom: 0;
+}
+
+/* =========================================
+   TÍTULOS DE LOS MÓDULOS
+========================================= */
 
 h2 {
     color: var(--cafe);
-    border-bottom: 2px solid var(--naranja);
-    padding-bottom: 10px;
+    font-size: 1.5rem;
+    line-height: 1.3;
 }
+
+.modulo {
+    margin-top: 36px;
+}
+
+.modulo > p {
+    color: #62564D;
+    margin-top: -5px;
+}
+
+/* =========================================
+   CONTENEDOR DE PRÁCTICAS
+========================================= */
+
+.tarjetas {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(245px, 1fr)
+    );
+    gap: 18px;
+}
+
+/* =========================================
+   TARJETAS INDIVIDUALES
+========================================= */
 
 .practica {
-    border: 1px solid #e5e5e5;
-    border-left: 5px solid var(--naranja);
-    padding: 20px;
-    margin: 20px 0;
-    border-radius: 6px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    background: white;
+
+    border: 1px solid var(--borde);
+    border-top: 4px solid var(--naranja);
+
+    border-radius: 12px;
+
+    padding: 22px;
+
+    box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+
+    transition:
+        transform 0.2s,
+        box-shadow 0.2s;
 }
 
-a {
-    color: var(--naranja);
-    font-weight: bold;
+.practica:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 7px 18px rgba(0,0,0,0.08);
+}
+
+/* NÚMERO DE PRÁCTICA */
+
+.numero {
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    color: var(--naranja-oscuro);
+    font-weight: 700;
+}
+
+/* TÍTULO DE PRÁCTICA */
+
+.practica h3 {
+    font-size: 1.07rem;
+    line-height: 1.4;
+    margin: 12px 0 22px;
+    flex: 1;
+}
+
+/* =========================================
+   BOTONES
+========================================= */
+
+.boton {
+    display: inline-block;
     text-decoration: none;
+    font-weight: 700;
+
+    color: white;
+    background: var(--naranja-oscuro);
+
+    padding: 10px 15px;
+
+    border-radius: 7px;
+
+    transition: background 0.2s;
 }
 
-a:hover {
-    text-decoration: underline;
+.boton:hover {
+    background: var(--cafe);
 }
+
+/* =========================================
+   PIE DE PÁGINA
+========================================= */
+
+footer {
+    text-align: center;
+    color: #675A50;
+
+    padding: 28px 20px 35px;
+
+    font-size: 0.88rem;
+
+    border-top: 1px solid var(--borde);
+
+    margin-top: 42px;
+}
+
+/* =========================================
+   DISEÑO PARA CELULARES
+========================================= */
 
 @media (max-width: 600px) {
-    main {
-        margin: 15px;
-        padding: 20px;
-    }
 
-    header h1 {
-        font-size: 21px;
+    .encabezado {
+        padding: 22px 16px 30px;
     }
 
     .logo {
         max-width: 220px;
     }
+
+    .intro {
+        padding: 20px;
+    }
+
+    .tarjetas {
+        grid-template-columns: 1fr;
+    }
+
+    .navegacion a {
+        flex: 1 1 140px;
+    }
+
 }
-</style>
 
-</head>
-
-<body>
-
-
-<header>
-
-<img src="logo-anahuac.png"
-     alt="Universidad Anáhuac"
-     class="logo">
-
-<h1>Manual de prácticas de laboratorio</h1>
-
-<p>Licenciatura en Biotecnología</p>
-
-<p>Universidad Anáhuac México</p>
-<p>Ciencias ómicas: Transcriptómica y Metabolómica</p>
-
-</header>
-    
-<p> Dr. Manuel Lara Lozano</p>
-
-<main>
-
-<h2>Prácticas disponibles</h2>
-
-<div class="practica">
-<h3>Práctica 01</h3>
-<p>Extracción de ARN total.</p>
-<a href="practica01.html">Consultar práctica →</a>
-</div>
-    
-<div class="practica">
-<h3>Práctica 02</h3>
-<p>Retrotranscripción.</p>
-<a href="practica02.html">Consultar práctica →</a>
-</div>
-
-<div class="practica">
-<h3>Práctica 03</h3>
-<p>RT-qPCR: Cuantificación relativa.</p>
-<a href="practica03.html">Consultar práctica →</a>
-</div>
-
-<div class="practica">
-<h3>Práctica 04</h3>
-<p>qPCR: Cuantificación absoluta.</p>
-<a href="practica04.html">Consultar práctica →</a>
-</div>
-    
-<div class="practica">
-<h3>Práctica 05</h3>
-<p>Extracción de metabolitos totales de tejido vegetal.</p>
-<a href="practica05.html">Consultar práctica →</a>
-</div>
-
-<div class="practica">
-<h3>Práctica 06</h3>
-<p>Extracción de metabolitos anfipáticos de huevo (lecitina).</p>
-<a href="practica06.html">Consultar práctica →</a>
-</div>
-
-<div class="practica">
-<h3>Práctica 07</h3>
-<p>Extracción, Separación y cuantificación de Metilxantinas.</p>
-<a href="practica07.html">Consultar práctica →</a>
-</div>
-
-
-
-</main>
-
-</body>
-</html>
+/* 
