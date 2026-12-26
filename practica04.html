@@ -9,6 +9,7 @@
     <title>Práctica 04 - Cuantificación absoluta por qPCR</title>
 
     <style>
+
         :root {
             --naranja: #FF5900;
             --cafe: #6B3F23;
@@ -23,77 +24,74 @@
         }
 
         body {
-            margin: 0;
-            padding: 0;
-            font-family: Arial, Helvetica, sans-serif;
-            background-color: var(--fondo);
+            font-family: Arial, sans-serif;
+            background: var(--fondo);
             color: var(--texto);
+            margin: 0;
             line-height: 1.6;
         }
 
-        header {
-            background-color: white;
-            border-bottom: 5px solid var(--naranja);
-            padding: 20px;
-            text-align: center;
-        }
+        /* ENCABEZADO INSTITUCIONAL */
 
-        .encabezado {
-            max-width: 1000px;
-            margin: auto;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 20px;
+        header {
+            background: white;
+            color: var(--cafe);
+            padding: 30px 20px;
+            text-align: center;
+            border-bottom: 5px solid var(--naranja);
         }
 
         .logo {
-            width: 95px;
+            display: block;
+            max-width: 180px;
+            max-height: 150px;
+            width: auto;
             height: auto;
+            margin: 0 auto 15px;
             object-fit: contain;
         }
 
-        .datos-institucionales {
-            text-align: left;
-        }
-
-        .datos-institucionales p {
-            margin: 2px 0;
-        }
-
-        .universidad {
+        header h1 {
             color: var(--cafe);
-            font-weight: bold;
-            font-size: 18px;
+            font-size: 24px;
+            margin: 10px 0;
+            text-align: center;
         }
 
-        .manual {
-            color: var(--naranja);
-            font-weight: bold;
-            font-size: 17px;
-            margin-top: 8px !important;
+        header h2 {
+            color: var(--cafe);
+            font-size: 19px;
+            border: none;
+            margin: 8px 0;
+            padding: 0;
+            text-align: center;
         }
 
-        .asignatura {
-            font-weight: bold;
-            font-size: 15px;
+        header h3 {
+            color: var(--cafe);
+            font-size: 16px;
+            margin: 8px 0;
+            text-align: center;
         }
 
-        .profesor {
-            color: var(--gris);
-            font-size: 14px;
+        header p {
+            margin: 4px;
         }
+
+        /* CONTENEDOR PRINCIPAL */
 
         .contenedor {
             max-width: 900px;
-            margin: 30px auto;
+            margin: 35px auto;
             padding: 35px;
-            background-color: white;
+            background: white;
             border-radius: 10px;
-            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
         }
 
-        h1 {
+        /* TÍTULOS */
+
+        main h1 {
             color: var(--cafe);
             text-align: center;
             font-size: 27px;
@@ -106,15 +104,16 @@
             margin-bottom: 30px;
         }
 
-        h2 {
+        main h2 {
             color: var(--naranja);
             font-size: 21px;
             border-bottom: 2px solid var(--naranja);
             padding-bottom: 6px;
             margin-top: 35px;
+            text-align: left;
         }
 
-        h3 {
+        main h3 {
             color: var(--cafe);
             font-size: 17px;
             margin-top: 25px;
@@ -132,32 +131,40 @@
             margin-bottom: 8px;
         }
 
+        /* INFORMACIÓN GENERAL */
+
         .informacion {
-            background-color: #FFF4ED;
+            background: #FFF3EB;
+            padding: 18px;
             border-left: 5px solid var(--naranja);
-            padding: 15px 20px;
-            margin: 20px 0;
-            border-radius: 5px;
+            margin: 25px 0;
+            border-radius: 4px;
         }
 
+        /* NOTAS */
+
         .nota {
-            background-color: #FFF8E8;
+            background: #FFF8E8;
             border-left: 5px solid #D69E00;
             padding: 12px 18px;
             margin: 18px 0;
             border-radius: 5px;
         }
 
+        /* ALERTAS Y SEGURIDAD */
+
         .alerta {
-            background-color: #FCEEEE;
+            background: #FCEEEE;
             border-left: 5px solid #B3261E;
             padding: 15px 20px;
             margin: 20px 0;
-            border-radius: 5px;
+            border-radius: 4px;
         }
 
+        /* FÓRMULAS */
+
         .formula {
-            background-color: #F5F5F5;
+            background: #F5F5F5;
             border: 1px solid var(--borde);
             padding: 15px;
             margin: 15px 0;
@@ -167,6 +174,8 @@
             overflow-wrap: anywhere;
         }
 
+        /* TABLAS */
+
         table {
             width: 100%;
             border-collapse: collapse;
@@ -175,7 +184,7 @@
         }
 
         th {
-            background-color: var(--cafe);
+            background: var(--cafe);
             color: white;
             padding: 11px;
             text-align: center;
@@ -188,24 +197,45 @@
         }
 
         tr:nth-child(even) {
-            background-color: #F8F8F8;
+            background: #F8F8F8;
+        }
+
+        /* BOTONES */
+
+        .boton-menu,
+        .btn-geles {
+            display: inline-block;
+            background: var(--naranja);
+            color: white;
+            text-decoration: none;
+            padding: 12px 22px;
+            border-radius: 5px;
+            font-size: 15px;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            transition: background 0.3s ease;
         }
 
         .boton-menu {
-            display: inline-block;
-            background-color: var(--naranja);
-            color: white;
-            text-decoration: none;
-            padding: 11px 20px;
-            border-radius: 6px;
-            font-weight: bold;
-            margin-bottom: 20px;
-            transition: background-color 0.2s;
+            background: var(--cafe);
+            margin-bottom: 25px;
         }
 
         .boton-menu:hover {
-            background-color: var(--cafe);
+            background: var(--naranja);
         }
+
+        .btn-geles {
+            background: var(--cafe);
+            margin: 12px 0;
+        }
+
+        .btn-geles:hover {
+            background: var(--naranja);
+        }
+
+        /* VIDEOS */
 
         .video-container {
             position: relative;
@@ -215,7 +245,7 @@
             overflow: hidden;
             border-radius: 10px;
             margin: 20px 0;
-            background-color: #000;
+            background: #000;
         }
 
         .video-container iframe {
@@ -227,39 +257,41 @@
             border: 0;
         }
 
-        .pie-pagina {
+        /* PIE DE PÁGINA INSTITUCIONAL */
+
+        footer {
             text-align: center;
-            color: var(--gris);
+            color: #777;
+            padding: 25px;
             font-size: 13px;
-            border-top: 1px solid var(--borde);
-            padding-top: 20px;
-            margin-top: 40px;
         }
 
+        /* ADAPTACIÓN A CELULARES */
+
         @media (max-width: 600px) {
+
             .contenedor {
                 margin: 15px;
                 padding: 20px;
             }
 
-            .encabezado {
-                flex-direction: column;
-                gap: 10px;
+            header h1 {
+                font-size: 20px;
             }
 
-            .datos-institucionales {
-                text-align: center;
+            header h2 {
+                font-size: 17px;
             }
 
             .logo {
-                width: 80px;
+                max-width: 140px;
             }
 
-            h1 {
+            main h1 {
                 font-size: 23px;
             }
 
-            h2 {
+            main h2 {
                 font-size: 19px;
             }
 
@@ -270,9 +302,19 @@
             th, td {
                 padding: 7px 5px;
             }
+
+            .boton-menu,
+            .btn-geles {
+                display: block;
+                text-align: center;
+            }
+
         }
 
+        /* IMPRESIÓN */
+
         @media print {
+
             body {
                 background: white;
             }
@@ -284,11 +326,16 @@
             }
 
             .boton-menu,
-            .video-container {
+            .btn-geles,
+            .video-container,
+            footer {
                 display: none;
             }
+
         }
+
     </style>
+
 </head>
 
 <body>
@@ -315,543 +362,555 @@
 
     </header>
 
-<main class="contenedor">
 
-    <a href="index.html" class="boton-menu">
-        ← Regresar al menú principal
-    </a>
+    <!-- CONTENIDO DE LA PRÁCTICA -->
 
-    <h1>Práctica 04. Cuantificación absoluta mediante qPCR</h1>
+    <main class="contenedor">
 
-    <p class="subtitulo">
-        Construcción de una curva estándar de ADN plasmídico y cuantificación
-        de una muestra problema
-    </p>
+        <a href="index.html" class="boton-menu">
+            ← Regresar al menú principal
+        </a>
 
-     <div class="informacion">
-        <strong>Duración:</strong> Dos sesiones de 1.5 horas.<br>
-         <strong>Sesión 1:</strong> Protocolo de RT-qPCR.<br>
-         <strong>Sesión 2:</strong> Electroforesis en gel de agarosa.<br>
-        <strong>Modalidad:</strong> Trabajo experimental y análisis de resultados.
-    </div>
+        <h1>Práctica 04. Cuantificación absoluta mediante qPCR</h1>
 
-    <h2>1. Objetivo</h2>
-
-    <p>
-        Realizar una cuantificación absoluta mediante PCR cuantitativa en
-        tiempo real (qPCR), utilizando ADN plasmídico como estándar para
-        construir una curva de calibración. A partir de los datos obtenidos,
-        determinar la cantidad de ADN presente en una muestra problema e
-        interpretar los resultados mediante el análisis de las curvas de
-        amplificación y disociación.
-    </p>
-
-    <h2>2. Fundamento teórico</h2>
-
-    <p>
-        La cuantificación absoluta mediante qPCR permite determinar la cantidad
-        de una secuencia específica de ADN presente en una muestra. Para ello,
-        se utiliza una curva estándar construida a partir de concentraciones
-        conocidas de ADN, que permite relacionar el ciclo de cuantificación
-        (Cq o Ct) con la cantidad inicial de material genético.
-    </p>
-
-    <p>
-        En esta práctica se utilizará ADN plasmídico (ADNp) como material de
-        referencia. A partir de una serie de diluciones conocidas se obtendrán
-        diferentes puntos de la curva estándar. Cada equipo será responsable
-        de preparar y analizar uno de los puntos asignados.
-    </p>
-
-    <p>
-        Al integrar los resultados de todos los equipos, se construirá una
-        curva de calibración que permitirá estimar la cantidad de ADN presente
-        en una muestra problema a partir de su valor de Ct.
-    </p>
-
-    <p>
-        La curva de disociación también permitirá comparar la temperatura de
-        fusión (Tm) del producto amplificado en esta práctica con la obtenida
-        en la Práctica 03. Esta comparación permitirá observar cómo la longitud
-        y la composición de nucleótidos de un amplicón pueden modificar sus
-        propiedades térmicas.
-    </p>
-
-    <h2>3. Materiales y reactivos</h2>
-
-    <h3>Materiales</h3>
-
-    <ul>
-        <li>Microtubos para PCR.</li>
-        <li>Puntas para micropipeta con filtro.</li>
-        <li>Micropipetas.</li>
-        <li>Gradilla para microtubos.</li>
-        <li>Termociclador para PCR en tiempo real.</li>
-        <li>Gradilla para tubos de reacción.</li>
-    </ul>
-
-    <h3>Reactivos</h3>
-
-    <ul>
-        <li>ADN plasmídico (ADNp) para la curva estándar.</li>
-        <li>Muestra problema.</li>
-        <li>Mix enzimático para qPCR.</li>
-        <li>Oligonucleótidos (primers).</li>
-        <li>Agua libre de nucleasas.</li>
-    </ul>
-
-    <h2>4. Procedimiento experimental</h2>
-
-    <h3>4.1. Preparación de la curva estándar de ADN plasmídico</h3>
-
-    <p>
-        Se utilizará ADN plasmídico como material de referencia para construir
-        una curva estándar de cuantificación absoluta. A partir de la
-        concentración inicial del ADNp, se preparará una serie de diluciones
-        que representarán diferentes cantidades conocidas de material genético.
-    </p>
-
-    <ol>
-        <li>
-            Identificar la concentración inicial del ADN plasmídico
-            proporcionado.
-        </li>
-        <li>
-            Revisar la serie de diluciones y los puntos de la curva estándar
-            asignados por el profesor.
-        </li>
-        <li>
-            Cada equipo preparará el punto de la curva estándar que le haya
-            sido asignado.
-        </li>
-        <li>
-            Registrar la concentración o cantidad de ADNp correspondiente
-            al punto preparado.
-        </li>
-        <li>
-            Mantener las diluciones en las condiciones indicadas durante
-            la sesión.
-        </li>
-    </ol>
-
-    <div class="nota">
-        <strong>Organización del trabajo:</strong> Cada equipo será responsable
-        de preparar un punto de la curva estándar. Posteriormente, los datos
-        obtenidos por todos los equipos se integrarán para construir una sola
-        curva de calibración grupal.
-    </div>
-
-    <div class="alerta">
-        <strong>Precaución durante la preparación de las diluciones:</strong>
-        Es indispensable verificar cuidadosamente que se estén tomando los
-        volúmenes correctos. Los volúmenes de ADN plasmídico que se utilizan
-        pueden ser muy pequeños y las soluciones pueden contener glicerol,
-        lo que modifica su viscosidad y dificulta la aspiración y dispensación.
-
-        <ul>
-            <li>Verificar el volumen seleccionado en la micropipeta antes de aspirar.</li>
-            <li>Utilizar una punta adecuada para el volumen requerido.</li>
-            <li>Aspirar y dispensar lentamente.</li>
-            <li>Comprobar que el volumen se haya transferido completamente.</li>
-            <li>Evitar la formación de burbujas y la pérdida de muestra en la punta.</li>
-            <li>Homogeneizar cuidadosamente cada dilución antes de utilizarla.</li>
-        </ul>
-
-        Una pequeña variación en el volumen transferido puede modificar
-        significativamente la concentración final del estándar.
-    </div>
-
-    <h3>4.2. Preparación de la reacción de qPCR</h3>
-
-    <p>
-        Preparar las reacciones de amplificación con un volumen final de
-        10 µL, utilizando los siguientes componentes:
-    </p>
-
-    <table>
-        <thead>
-            <tr>
-                <th>Reactivo</th>
-                <th>Volumen por reacción</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td>Mix enzimático</td>
-                <td>5 µL</td>
-            </tr>
-            <tr>
-                <td>Agua libre de nucleasas</td>
-                <td>2 µL</td>
-            </tr>
-            <tr>
-                <td>Oligonucleótidos (primers)</td>
-                <td>1 µL</td>
-            </tr>
-            <tr>
-                <td>ADNp o muestra problema</td>
-                <td>2 µL</td>
-            </tr>
-            <tr>
-                <th>Volumen total</th>
-                <th>10 µL</th>
-            </tr>
-        </tbody>
-    </table>
-
-    <ol>
-        <li>
-            Descongelar los reactivos y mantenerlos en frío durante la
-            preparación de las reacciones.
-        </li>
-        <li>
-            Preparar la mezcla de reacción considerando los volúmenes
-            indicados en la tabla.
-        </li>
-        <li>
-            Homogeneizar cuidadosamente la mezcla.
-        </li>
-        <li>
-            Distribuir la mezcla de reacción en los tubos correspondientes.
-        </li>
-        <li>
-            Agregar 2 µL del punto de ADNp asignado a cada equipo o 2 µL
-            de la muestra problema, según corresponda.
-        </li>
-        <li>
-            Cerrar los tubos y centrifugar brevemente para concentrar el
-            contenido en el fondo.
-        </li>
-        <li>
-            Colocar las reacciones en el equipo de PCR en tiempo real.
-        </li>
-    </ol>
-
-    <div class="nota">
-        <strong>Importante:</strong> Mantener identificadas las reacciones
-        correspondientes a los estándares y a la muestra problema. Registrar
-        el punto de la curva preparado por cada equipo para integrar
-        correctamente los resultados.
-    </div>
-
-    <h3>4.3. Programa de amplificación</h3>
-
-    <p>
-        Programar el termociclador con las siguientes condiciones:
-    </p>
-
-    <table>
-        <thead>
-            <tr>
-                <th>Etapa</th>
-                <th>Temperatura</th>
-                <th>Tiempo</th>
-                <th>Número de ciclos</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td>Desnaturalización inicial</td>
-                <td>95 °C</td>
-                <td>3 min</td>
-                <td>1</td>
-            </tr>
-            <tr>
-                <td>Desnaturalización</td>
-                <td>95 °C</td>
-                <td>10 s</td>
-                <td>50</td>
-            </tr>
-            <tr>
-                <td>Alineamiento</td>
-                <td>56 °C</td>
-                <td>26 s</td>
-                <td>50</td>
-            </tr>
-            <tr>
-                <td>Extensión</td>
-                <td>72 °C</td>
-                <td>15 s</td>
-                <td>50</td>
-            </tr>
-        </tbody>
-    </table>
-
-    <h3>4.4. Análisis de curva de disociación</h3>
-
-    <p>
-        Al finalizar la amplificación, realizar una curva de disociación
-        para evaluar la especificidad del producto amplificado.
-    </p>
-
-    <table>
-        <thead>
-            <tr>
-                <th>Parámetro</th>
-                <th>Condición</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td>Temperatura inicial</td>
-                <td>65 °C</td>
-            </tr>
-            <tr>
-                <td>Temperatura final</td>
-                <td>95 °C</td>
-            </tr>
-            <tr>
-                <td>Incremento</td>
-                <td>0.5 °C por ciclo</td>
-            </tr>
-            <tr>
-                <td>Lectura</td>
-                <td>En cada incremento</td>
-            </tr>
-        </tbody>
-    </table>
-
-    <div class="nota">
-        <strong>Nota:</strong> Guardar los archivos de resultados generados
-        por el equipo. Se utilizarán para construir la curva estándar y
-        determinar la cantidad de ADN presente en la muestra problema.
-    </div>
-
-    <h2>5. Análisis de resultados</h2>
-
-    <h3>5.1. Construcción de la curva estándar</h3>
-
-    <p>
-        Integrar los resultados de todos los equipos para construir una curva
-        estándar a partir de los valores de Ct obtenidos para cada punto
-        conocido de ADN plasmídico.
-    </p>
-
-    <p>
-        Para la construcción de la curva se deberá representar el valor de Ct
-        en función del logaritmo de la cantidad de ADN o del número de copias
-        correspondiente a cada estándar.
-    </p>
-
-    <div class="formula">
-        Ct = m (log₁₀ de la cantidad de ADN) + b
-    </div>
-
-    <p>Donde:</p>
-
-    <ul>
-        <li><strong>Ct:</strong> Ciclo de cuantificación de cada estándar.</li>
-        <li><strong>m:</strong> Pendiente de la curva estándar.</li>
-        <li><strong>b:</strong> Intersección con el eje Y.</li>
-        <li>
-            <strong>log₁₀ de la cantidad de ADN:</strong> Logaritmo de la
-            cantidad conocida de material genético.
-        </li>
-    </ul>
-
-    <p>
-        A partir de la ecuación de la recta y del valor de Ct de la muestra
-        problema, se podrá estimar la cantidad de ADN presente en dicha
-        muestra.
-    </p>
-
-    <div class="formula">
-        log₁₀ (cantidad de ADN) = (Ct de la muestra - b) / m
-    </div>
-
-    <p>
-        Finalmente, se deberá aplicar el antilogaritmo para obtener la
-        cantidad de ADN:
-    </p>
-
-    <div class="formula">
-        Cantidad de ADN = 10<sup>((Ct de la muestra - b) / m)</sup>
-    </div>
-
-    <div class="nota">
-        <strong>Consideración:</strong> La cantidad calculada corresponde a
-        la cantidad de ADN presente en la reacción, de acuerdo con las unidades
-        utilizadas para construir la curva estándar. Para expresar el resultado
-        como concentración de la muestra original, se deberá considerar el
-        volumen de muestra agregado a la reacción y cualquier factor de
-        dilución aplicado previamente.
-    </div>
-
-    <h3>5.2. Cuantificación de la muestra problema</h3>
-
-    <p>
-        Utilizar la ecuación de la curva estándar grupal para calcular la
-        cantidad de ADN presente en la muestra problema.
-    </p>
-
-    <ol>
-        <li>Identificar el valor de Ct de la muestra problema.</li>
-        <li>Utilizar la ecuación de regresión obtenida de la curva estándar.</li>
-        <li>Despejar el logaritmo de la cantidad de ADN.</li>
-        <li>Calcular el antilogaritmo para obtener la cantidad estimada.</li>
-        <li>
-            Considerar el volumen de muestra utilizado en la reacción y
-            aplicar el factor de dilución, cuando corresponda.
-        </li>
-        <li>Reportar el resultado con sus unidades correspondientes.</li>
-    </ol>
-
-    <h3>5.3. Comparación de las temperaturas de disociación (Tm)</h3>
-
-    <p>
-        Comparar la temperatura de disociación del amplicón obtenido en esta
-        práctica con la temperatura de disociación del amplicón analizado
-        durante la Práctica 03.
-    </p>
-
-    <p>
-        Considerar que la Tm de un fragmento de ADN depende de diferentes
-        características, entre ellas:
-    </p>
-
-    <ul>
-        <li>La longitud del fragmento amplificado.</li>
-        <li>La composición de nucleótidos.</li>
-        <li>El contenido de guanina y citosina (G+C).</li>
-        <li>Las condiciones químicas de la reacción.</li>
-    </ul>
-
-    <p>
-        Analizar si las diferencias observadas entre ambas temperaturas
-        pueden relacionarse con las características de los amplicones.
-    </p>
-
-    <div class="nota">
-        <strong>Importante:</strong> La comparación de Tm debe realizarse
-        considerando las condiciones experimentales utilizadas en ambas
-        prácticas. Las diferencias de temperatura pueden estar relacionadas
-        con la longitud y composición de los amplicones, pero también pueden
-        influir las condiciones de reacción y el comportamiento del sistema
-        de detección.
-    </div>
-
-    <h2>6. Recurso audiovisual</h2>
-
-    <p>
-        Revisa el siguiente video como apoyo para el análisis de los resultados
-        y el desarrollo de la cuantificación absoluta mediante qPCR.
-    </p>
-
-    <div class="video-container">
-        <iframe
-            src="https://www.youtube.com/embed/pmH5K3I13tg"
-            title="Recurso audiovisual de la Práctica 04"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            referrerpolicy="strict-origin-when-cross-origin"
-            allowfullscreen>
-        </iframe>
-    </div>
-
-    <div class="nota">
-        <strong>Nota:</strong> En la Práctica 03 se encuentran disponibles
-        los videos tutoriales para realizar la construcción de las curvas
-        de amplificación y de disociación. Consulta esos recursos si necesitas
-        repasar el procedimiento de análisis y representación gráfica de
-        los resultados.
-    </div>
-
-    <h2>7. Resultados</h2>
-
-    <p>
-        Elaborar un reporte que integre los resultados experimentales y los
-        cálculos realizados. El documento deberá incluir:
-    </p>
-
-    <ol>
-        <li>
-            Tabla con los puntos de la curva estándar preparados por cada
-            equipo y sus concentraciones o cantidades conocidas.
-        </li>
-        <li>Valores de Ct obtenidos para cada punto de la curva.</li>
-        <li>Gráfica de la curva estándar.</li>
-        <li>Ecuación de regresión y coeficiente de determinación (R²).</li>
-        <li>Cálculo de la cantidad de ADN de la muestra problema.</li>
-        <li>Resultado final de la cuantificación con sus unidades.</li>
-        <li>Gráfica de la curva de disociación.</li>
-        <li>
-            Comparación de la Tm del amplicón de esta práctica con la obtenida
-            en la Práctica 03.
-        </li>
-        <li>Interpretación y discusión de los resultados.</li>
-    </ol>
-
-    <h2>8. Cuestionario</h2>
-
-    <ol>
-        <li>
-            ¿Cuál es la diferencia entre cuantificación absoluta y
-            cuantificación relativa mediante qPCR?
-        </li>
-        <li>
-            ¿Por qué se utiliza ADN plasmídico para construir una curva
-            estándar?
-        </li>
-        <li>
-            ¿Qué información proporciona la pendiente de una curva estándar?
-        </li>
-        <li>
-            ¿Qué representa el coeficiente de determinación (R²) en la curva
-            estándar?
-        </li>
-        <li>
-            ¿Por qué es necesario utilizar concentraciones conocidas de ADN
-            para realizar una cuantificación absoluta?
-        </li>
-        <li>
-            ¿Cómo se calcula la cantidad de ADN de una muestra problema
-            utilizando la ecuación de regresión?
-        </li>
-        <li>
-            ¿Qué factores pueden modificar la temperatura de disociación
-            de un amplicón?
-        </li>
-        <li>
-            ¿Por qué dos amplicones diferentes pueden presentar distintas
-            temperaturas de disociación?
-        </li>
-        <li>
-            ¿Qué consecuencias puede tener un error al preparar las diluciones
-            de ADN plasmídico?
-        </li>
-    </ol>
-
-    <h2>9. Medidas de seguridad</h2>
-
-    <div class="alerta">
-        <ul>
-            <li>Utilizar bata de laboratorio durante toda la práctica.</li>
-            <li>Usar guantes al manipular muestras y reactivos.</li>
-            <li>Evitar la contaminación cruzada entre las diluciones.</li>
-            <li>
-                Mantener los reactivos en las condiciones de almacenamiento
-                indicadas.
-            </li>
-            <li>
-                Verificar cuidadosamente los volúmenes antes de realizar
-                cada transferencia.
-            </li>
-            <li>
-                Desechar puntas y tubos de acuerdo con las normas de
-                bioseguridad del laboratorio.
-            </li>
-        </ul>
-    </div>
-
-    <div class="pie-pagina">
-        <p>
-            Universidad Anáhuac México<br>
-            Licenciatura en Biotecnología<br>
-            Ciencias Ómicas: Metabolómica<br>
-            Dr. Manuel Lara Lozano
+        <p class="subtitulo">
+            Construcción de una curva estándar de ADN plasmídico y cuantificación
+            de una muestra problema
         </p>
-    </div>
 
-</main>
+        <div class="informacion">
+            <strong>Duración:</strong> Dos sesiones de 1.5 horas.<br>
+            <strong>Sesión 1:</strong> Protocolo de RT-qPCR.<br>
+            <strong>Sesión 2:</strong> Electroforesis en gel de agarosa.<br>
+            <strong>Modalidad:</strong> Trabajo experimental y análisis de resultados.
+        </div>
+
+        <h2>1. Objetivo</h2>
+
+        <p>
+            Realizar una cuantificación absoluta mediante PCR cuantitativa en
+            tiempo real (qPCR), utilizando ADN plasmídico como estándar para
+            construir una curva de calibración. A partir de los datos obtenidos,
+            determinar la cantidad de ADN presente en una muestra problema e
+            interpretar los resultados mediante el análisis de las curvas de
+            amplificación y disociación.
+        </p>
+
+        <h2>2. Fundamento teórico</h2>
+
+        <p>
+            La cuantificación absoluta mediante qPCR permite determinar la cantidad
+            de una secuencia específica de ADN presente en una muestra. Para ello,
+            se utiliza una curva estándar construida a partir de concentraciones
+            conocidas de ADN, que permite relacionar el ciclo de cuantificación
+            (Cq o Ct) con la cantidad inicial de material genético.
+        </p>
+
+        <p>
+            En esta práctica se utilizará ADN plasmídico (ADNp) como material de
+            referencia. A partir de una serie de diluciones conocidas se obtendrán
+            diferentes puntos de la curva estándar. Cada equipo será responsable
+            de preparar y analizar uno de los puntos asignados.
+        </p>
+
+        <p>
+            Al integrar los resultados de todos los equipos, se construirá una
+            curva de calibración que permitirá estimar la cantidad de ADN presente
+            en una muestra problema a partir de su valor de Ct.
+        </p>
+
+        <p>
+            La curva de disociación también permitirá comparar la temperatura de
+            fusión (Tm) del producto amplificado en esta práctica con la obtenida
+            en la Práctica 03. Esta comparación permitirá observar cómo la longitud
+            y la composición de nucleótidos de un amplicón pueden modificar sus
+            propiedades térmicas.
+        </p>
+
+        <h2>3. Materiales y reactivos</h2>
+
+        <h3>Materiales</h3>
+
+        <ul>
+            <li>Microtubos para PCR.</li>
+            <li>Puntas para micropipeta con filtro.</li>
+            <li>Micropipetas.</li>
+            <li>Gradilla para microtubos.</li>
+            <li>Termociclador para PCR en tiempo real.</li>
+            <li>Gradilla para tubos de reacción.</li>
+        </ul>
+
+        <h3>Reactivos</h3>
+
+        <ul>
+            <li>ADN plasmídico (ADNp) para la curva estándar.</li>
+            <li>Muestra problema.</li>
+            <li>Mix enzimático para qPCR.</li>
+            <li>Oligonucleótidos (primers).</li>
+            <li>Agua libre de nucleasas.</li>
+        </ul>
+
+        <h2>4. Procedimiento experimental</h2>
+
+        <h3>4.1. Preparación de la curva estándar de ADN plasmídico</h3>
+
+        <p>
+            Se utilizará ADN plasmídico como material de referencia para construir
+            una curva estándar de cuantificación absoluta. A partir de la
+            concentración inicial del ADNp, se preparará una serie de diluciones
+            que representarán diferentes cantidades conocidas de material genético.
+        </p>
+
+        <ol>
+            <li>
+                Identificar la concentración inicial del ADN plasmídico
+                proporcionado.
+            </li>
+            <li>
+                Revisar la serie de diluciones y los puntos de la curva estándar
+                asignados por el profesor.
+            </li>
+            <li>
+                Cada equipo preparará el punto de la curva estándar que le haya
+                sido asignado.
+            </li>
+            <li>
+                Registrar la concentración o cantidad de ADNp correspondiente
+                al punto preparado.
+            </li>
+            <li>
+                Mantener las diluciones en las condiciones indicadas durante
+                la sesión.
+            </li>
+        </ol>
+
+        <div class="nota">
+            <strong>Organización del trabajo:</strong> Cada equipo será responsable
+            de preparar un punto de la curva estándar. Posteriormente, los datos
+            obtenidos por todos los equipos se integrarán para construir una sola
+            curva de calibración grupal.
+        </div>
+
+        <div class="alerta">
+            <strong>Precaución durante la preparación de las diluciones:</strong>
+            Es indispensable verificar cuidadosamente que se estén tomando los
+            volúmenes correctos. Los volúmenes de ADN plasmídico que se utilizan
+            pueden ser muy pequeños y las soluciones pueden contener glicerol,
+            lo que modifica su viscosidad y dificulta la aspiración y dispensación.
+
+            <ul>
+                <li>Verificar el volumen seleccionado en la micropipeta antes de aspirar.</li>
+                <li>Utilizar una punta adecuada para el volumen requerido.</li>
+                <li>Aspirar y dispensar lentamente.</li>
+                <li>Comprobar que el volumen se haya transferido completamente.</li>
+                <li>Evitar la formación de burbujas y la pérdida de muestra en la punta.</li>
+                <li>Homogeneizar cuidadosamente cada dilución antes de utilizarla.</li>
+            </ul>
+
+            Una pequeña variación en el volumen transferido puede modificar
+            significativamente la concentración final del estándar.
+        </div>
+
+        <h3>4.2. Preparación de la reacción de qPCR</h3>
+
+        <p>
+            Preparar las reacciones de amplificación con un volumen final de
+            10 µL, utilizando los siguientes componentes:
+        </p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Reactivo</th>
+                    <th>Volumen por reacción</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Mix enzimático</td>
+                    <td>5 µL</td>
+                </tr>
+                <tr>
+                    <td>Agua libre de nucleasas</td>
+                    <td>2 µL</td>
+                </tr>
+                <tr>
+                    <td>Oligonucleótidos (primers)</td>
+                    <td>1 µL</td>
+                </tr>
+                <tr>
+                    <td>ADNp o muestra problema</td>
+                    <td>2 µL</td>
+                </tr>
+                <tr>
+                    <th>Volumen total</th>
+                    <th>10 µL</th>
+                </tr>
+            </tbody>
+        </table>
+
+        <ol>
+            <li>
+                Descongelar los reactivos y mantenerlos en frío durante la
+                preparación de las reacciones.
+            </li>
+            <li>
+                Preparar la mezcla de reacción considerando los volúmenes
+                indicados en la tabla.
+            </li>
+            <li>
+                Homogeneizar cuidadosamente la mezcla.
+            </li>
+            <li>
+                Distribuir la mezcla de reacción en los tubos correspondientes.
+            </li>
+            <li>
+                Agregar 2 µL del punto de ADNp asignado a cada equipo o 2 µL
+                de la muestra problema, según corresponda.
+            </li>
+            <li>
+                Cerrar los tubos y centrifugar brevemente para concentrar el
+                contenido en el fondo.
+            </li>
+            <li>
+                Colocar las reacciones en el equipo de PCR en tiempo real.
+            </li>
+        </ol>
+
+        <div class="nota">
+            <strong>Importante:</strong> Mantener identificadas las reacciones
+            correspondientes a los estándares y a la muestra problema. Registrar
+            el punto de la curva preparado por cada equipo para integrar
+            correctamente los resultados.
+        </div>
+
+        <h3>4.3. Programa de amplificación</h3>
+
+        <p>
+            Programar el termociclador con las siguientes condiciones:
+        </p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Etapa</th>
+                    <th>Temperatura</th>
+                    <th>Tiempo</th>
+                    <th>Número de ciclos</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Desnaturalización inicial</td>
+                    <td>95 °C</td>
+                    <td>3 min</td>
+                    <td>1</td>
+                </tr>
+                <tr>
+                    <td>Desnaturalización</td>
+                    <td>95 °C</td>
+                    <td>10 s</td>
+                    <td>50</td>
+                </tr>
+                <tr>
+                    <td>Alineamiento</td>
+                    <td>56 °C</td>
+                    <td>26 s</td>
+                    <td>50</td>
+                </tr>
+                <tr>
+                    <td>Extensión</td>
+                    <td>72 °C</td>
+                    <td>15 s</td>
+                    <td>50</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>4.4. Análisis de curva de disociación</h3>
+
+        <p>
+            Al finalizar la amplificación, realizar una curva de disociación
+            para evaluar la especificidad del producto amplificado.
+        </p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Parámetro</th>
+                    <th>Condición</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Temperatura inicial</td>
+                    <td>65 °C</td>
+                </tr>
+                <tr>
+                    <td>Temperatura final</td>
+                    <td>95 °C</td>
+                </tr>
+                <tr>
+                    <td>Incremento</td>
+                    <td>0.5 °C por ciclo</td>
+                </tr>
+                <tr>
+                    <td>Lectura</td>
+                    <td>En cada incremento</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="nota">
+            <strong>Nota:</strong> Guardar los archivos de resultados generados
+            por el equipo. Se utilizarán para construir la curva estándar y
+            determinar la cantidad de ADN presente en la muestra problema.
+        </div>
+
+        <h2>5. Análisis de resultados</h2>
+
+        <h3>5.1. Construcción de la curva estándar</h3>
+
+        <p>
+            Integrar los resultados de todos los equipos para construir una curva
+            estándar a partir de los valores de Ct obtenidos para cada punto
+            conocido de ADN plasmídico.
+        </p>
+
+        <p>
+            Para la construcción de la curva se deberá representar el valor de Ct
+            en función del logaritmo de la cantidad de ADN o del número de copias
+            correspondiente a cada estándar.
+        </p>
+
+        <div class="formula">
+            Ct = m (log₁₀ de la cantidad de ADN) + b
+        </div>
+
+        <p>Donde:</p>
+
+        <ul>
+            <li><strong>Ct:</strong> Ciclo de cuantificación de cada estándar.</li>
+            <li><strong>m:</strong> Pendiente de la curva estándar.</li>
+            <li><strong>b:</strong> Intersección con el eje Y.</li>
+            <li>
+                <strong>log₁₀ de la cantidad de ADN:</strong> Logaritmo de la
+                cantidad conocida de material genético.
+            </li>
+        </ul>
+
+        <p>
+            A partir de la ecuación de la recta y del valor de Ct de la muestra
+            problema, se podrá estimar la cantidad de ADN presente en dicha
+            muestra.
+        </p>
+
+        <div class="formula">
+            log₁₀ (cantidad de ADN) = (Ct de la muestra - b) / m
+        </div>
+
+        <p>
+            Finalmente, se deberá aplicar el antilogaritmo para obtener la
+            cantidad de ADN:
+        </p>
+
+        <div class="formula">
+            Cantidad de ADN = 10<sup>((Ct de la muestra - b) / m)</sup>
+        </div>
+
+        <div class="nota">
+            <strong>Consideración:</strong> La cantidad calculada corresponde a
+            la cantidad de ADN presente en la reacción, de acuerdo con las unidades
+            utilizadas para construir la curva estándar. Para expresar el resultado
+            como concentración de la muestra original, se deberá considerar el
+            volumen de muestra agregado a la reacción y cualquier factor de
+            dilución aplicado previamente.
+        </div>
+
+        <h3>5.2. Cuantificación de la muestra problema</h3>
+
+        <p>
+            Utilizar la ecuación de la curva estándar grupal para calcular la
+            cantidad de ADN presente en la muestra problema.
+        </p>
+
+        <ol>
+            <li>Identificar el valor de Ct de la muestra problema.</li>
+            <li>Utilizar la ecuación de regresión obtenida de la curva estándar.</li>
+            <li>Despejar el logaritmo de la cantidad de ADN.</li>
+            <li>Calcular el antilogaritmo para obtener la cantidad estimada.</li>
+            <li>
+                Considerar el volumen de muestra utilizado en la reacción y
+                aplicar el factor de dilución, cuando corresponda.
+            </li>
+            <li>Reportar el resultado con sus unidades correspondientes.</li>
+        </ol>
+
+        <h3>5.3. Comparación de las temperaturas de disociación (Tm)</h3>
+
+        <p>
+            Comparar la temperatura de disociación del amplicón obtenido en esta
+            práctica con la temperatura de disociación del amplicón analizado
+            durante la Práctica 03.
+        </p>
+
+        <p>
+            Considerar que la Tm de un fragmento de ADN depende de diferentes
+            características, entre ellas:
+        </p>
+
+        <ul>
+            <li>La longitud del fragmento amplificado.</li>
+            <li>La composición de nucleótidos.</li>
+            <li>El contenido de guanina y citosina (G+C).</li>
+            <li>Las condiciones químicas de la reacción.</li>
+        </ul>
+
+        <p>
+            Analizar si las diferencias observadas entre ambas temperaturas
+            pueden relacionarse con las características de los amplicones.
+        </p>
+
+        <div class="nota">
+            <strong>Importante:</strong> La comparación de Tm debe realizarse
+            considerando las condiciones experimentales utilizadas en ambas
+            prácticas. Las diferencias de temperatura pueden estar relacionadas
+            con la longitud y composición de los amplicones, pero también pueden
+            influir las condiciones de reacción y el comportamiento del sistema
+            de detección.
+        </div>
+
+        <h2>6. Recurso audiovisual</h2>
+
+        <p>
+            Revisa el siguiente video como apoyo para el análisis de los resultados
+            y el desarrollo de la cuantificación absoluta mediante qPCR.
+        </p>
+
+        <div class="video-container">
+            <iframe
+                src="https://www.youtube.com/embed/pmH5K3I13tg"
+                title="Recurso audiovisual de la Práctica 04"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen>
+            </iframe>
+        </div>
+
+        <div class="nota">
+            <strong>Nota:</strong> En la Práctica 03 se encuentran disponibles
+            los videos tutoriales para realizar la construcción de las curvas
+            de amplificación y de disociación. Consulta esos recursos si necesitas
+            repasar el procedimiento de análisis y representación gráfica de
+            los resultados.
+        </div>
+
+        <h2>7. Resultados</h2>
+
+        <p>
+            Elaborar un reporte que integre los resultados experimentales y los
+            cálculos realizados. El documento deberá incluir:
+        </p>
+
+        <ol>
+            <li>
+                Tabla con los puntos de la curva estándar preparados por cada
+                equipo y sus concentraciones o cantidades conocidas.
+            </li>
+            <li>Valores de Ct obtenidos para cada punto de la curva.</li>
+            <li>Gráfica de la curva estándar.</li>
+            <li>Ecuación de regresión y coeficiente de determinación (R²).</li>
+            <li>Cálculo de la cantidad de ADN de la muestra problema.</li>
+            <li>Resultado final de la cuantificación con sus unidades.</li>
+            <li>Gráfica de la curva de disociación.</li>
+            <li>
+                Comparación de la Tm del amplicón de esta práctica con la obtenida
+                en la Práctica 03.
+            </li>
+            <li>Interpretación y discusión de los resultados.</li>
+        </ol>
+
+        <h2>8. Cuestionario</h2>
+
+        <ol>
+            <li>
+                ¿Cuál es la diferencia entre cuantificación absoluta y
+                cuantificación relativa mediante qPCR?
+            </li>
+            <li>
+                ¿Por qué se utiliza ADN plasmídico para construir una curva
+                estándar?
+            </li>
+            <li>
+                ¿Qué información proporciona la pendiente de una curva estándar?
+            </li>
+            <li>
+                ¿Qué representa el coeficiente de determinación (R²) en la curva
+                estándar?
+            </li>
+            <li>
+                ¿Por qué es necesario utilizar concentraciones conocidas de ADN
+                para realizar una cuantificación absoluta?
+            </li>
+            <li>
+                ¿Cómo se calcula la cantidad de ADN de una muestra problema
+                utilizando la ecuación de regresión?
+            </li>
+            <li>
+                ¿Qué factores pueden modificar la temperatura de disociación
+                de un amplicón?
+            </li>
+            <li>
+                ¿Por qué dos amplicones diferentes pueden presentar distintas
+                temperaturas de disociación?
+            </li>
+            <li>
+                ¿Qué consecuencias puede tener un error al preparar las diluciones
+                de ADN plasmídico?
+            </li>
+        </ol>
+
+        <h2>9. Medidas de seguridad</h2>
+
+        <div class="alerta">
+            <ul>
+                <li>Utilizar bata de laboratorio durante toda la práctica.</li>
+                <li>Usar guantes al manipular muestras y reactivos.</li>
+                <li>Evitar la contaminación cruzada entre las diluciones.</li>
+                <li>
+                    Mantener los reactivos en las condiciones de almacenamiento
+                    indicadas.
+                </li>
+                <li>
+                    Verificar cuidadosamente los volúmenes antes de realizar
+                    cada transferencia.
+                </li>
+                <li>
+                    Desechar puntas y tubos de acuerdo con las normas de
+                    bioseguridad del laboratorio.
+                </li>
+            </ul>
+        </div>
+
+    </main>
+
+
+    <!-- PIE DE PÁGINA INSTITUCIONAL -->
+
+    <footer>
+
+        Universidad Anáhuac México
+
+        <br>
+
+        Facultad de Ciencias de la Salud
+
+        <br>
+
+        Licenciatura en Biotecnología | Laboratorio de Metabolómica
+
+    </footer>
 
 </body>
+
 </html>
