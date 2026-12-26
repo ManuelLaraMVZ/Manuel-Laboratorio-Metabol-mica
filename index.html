@@ -338,4 +338,362 @@ footer {
 
 }
 
-/* 
+/* ACCESIBILIDAD */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    .practica {
+        transition: none;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+<!-- =========================================
+     PORTADA INSTITUCIONAL
+========================================= -->
+
+<header class="encabezado">
+
+    <!-- LOGOTIPO -->
+
+    <img
+        src="logo-anahuac.png"
+        alt="Logotipo de Universidad Anáhuac México"
+        class="logo"
+    >
+
+    <!-- UNIVERSIDAD -->
+
+    <p class="institucion">
+        Universidad Anáhuac México
+    </p>
+
+    <!-- TÍTULO PRINCIPAL -->
+
+    <h1>
+        Manual de prácticas de laboratorio
+    </h1>
+
+    <!-- ASIGNATURA -->
+
+    <p class="asignatura">
+        Ciencias ómicas:
+        Transcriptómica y Metabolómica
+    </p>
+
+    <!-- LICENCIATURA -->
+
+    <p class="programa">
+        Licenciatura en Biotecnología
+    </p>
+
+    <!-- DOCENTE -->
+
+    <p class="docente">
+        Dr. Manuel Lara Lozano
+    </p>
+
+    <!-- NAVEGACIÓN -->
+
+    <nav
+        class="navegacion"
+        aria-label="Navegación por módulos"
+    >
+
+        <a href="#transcriptomica">
+            Transcriptómica
+        </a>
+
+        <a href="#metabolomica">
+            Metabolómica
+        </a>
+
+    </nav>
+
+</header>
+
+
+<!-- =========================================
+     CONTENIDO PRINCIPAL
+========================================= -->
+
+<main>
+
+
+<!-- =========================================
+     BIENVENIDA
+========================================= -->
+
+<section
+    class="intro"
+    aria-labelledby="bienvenida"
+>
+
+    <h2 id="bienvenida">
+        Bienvenido al manual de prácticas
+    </h2>
+
+    <p>
+        Este espacio reúne las prácticas experimentales
+        de la asignatura Ciencias ómicas:
+        Transcriptómica y Metabolómica.
+    </p>
+
+    <p>
+        A través de diferentes actividades,
+        los estudiantes podrán familiarizarse
+        con técnicas de extracción de ácidos nucleicos,
+        análisis de expresión génica,
+        cuantificación mediante PCR en tiempo real
+        y procedimientos de extracción y análisis
+        de metabolitos.
+    </p>
+
+</section>
+
+
+<!-- =========================================
+     MÓDULO I: TRANSCRIPTÓMICA
+========================================= -->
+
+<section
+    class="modulo"
+    id="transcriptomica"
+    aria-labelledby="titulo-transcriptomica"
+>
+
+    <h2 id="titulo-transcriptomica">
+        🧬 Módulo I. Transcriptómica
+    </h2>
+
+    <p>
+        Preparación y análisis de ácidos nucleicos
+        y expresión génica.
+    </p>
+
+    <div class="tarjetas">
+
+
+        <!-- PRÁCTICA 01 -->
+
+        <article class="practica">
+
+            <span class="numero">
+                PRÁCTICA 01
+            </span>
+
+            <h3>
+                Extracción de ARN total
+            </h3>
+
+            <a
+                class="boton"
+                href="practica01.html"
+            >
+                Consultar práctica →
+            </a>
+
+        </article>
+
+
+        <!-- PRÁCTICA 02 -->
+
+        <article class="practica">
+
+            <span class="numero">
+                PRÁCTICA 02
+            </span>
+
+            <h3>
+                Retrotranscripción
+            </h3>
+
+            <a
+                class="boton"
+                href="practica02.html"
+            >
+                Consultar práctica →
+            </a>
+
+        </article>
+
+
+        <!-- PRÁCTICA 03 -->
+
+        <article class="practica">
+
+            <span class="numero">
+                PRÁCTICA 03
+            </span>
+
+            <h3>
+                RT-qPCR: Cuantificación relativa
+            </h3>
+
+            <a
+                class="boton"
+                href="practica03.html"
+            >
+                Consultar práctica →
+            </a>
+
+        </article>
+
+
+        <!-- PRÁCTICA 04 -->
+
+        <article class="practica">
+
+            <span class="numero">
+                PRÁCTICA 04
+            </span>
+
+            <h3>
+                qPCR: Cuantificación absoluta
+            </h3>
+
+            <a
+                class="boton"
+                href="practica04.html"
+            >
+                Consultar práctica →
+            </a>
+
+        </article>
+
+
+    </div>
+
+</section>
+
+
+<!-- =========================================
+     MÓDULO II: METABOLÓMICA
+========================================= -->
+
+<section
+    class="modulo"
+    id="metabolomica"
+    aria-labelledby="titulo-metabolomica"
+>
+
+    <h2 id="titulo-metabolomica">
+        ⚗️ Módulo II. Metabolómica
+    </h2>
+
+    <p>
+        Extracción, separación y cuantificación
+        de metabolitos.
+    </p>
+
+    <div class="tarjetas">
+
+
+        <!-- PRÁCTICA 05 -->
+
+        <article class="practica">
+
+            <span class="numero">
+                PRÁCTICA 05
+            </span>
+
+            <h3>
+                Extracción de metabolitos totales
+                de tejido vegetal
+            </h3>
+
+            <a
+                class="boton"
+                href="practica05.html"
+            >
+                Consultar práctica →
+            </a>
+
+        </article>
+
+
+        <!-- PRÁCTICA 06 -->
+
+        <article class="practica">
+
+            <span class="numero">
+                PRÁCTICA 06
+            </span>
+
+            <h3>
+                Extracción de metabolitos
+                anfipáticos de huevo (lecitina)
+            </h3>
+
+            <a
+                class="boton"
+                href="practica06.html"
+            >
+                Consultar práctica →
+            </a>
+
+        </article>
+
+
+        <!-- PRÁCTICA 07 -->
+
+        <article class="practica">
+
+            <span class="numero">
+                PRÁCTICA 07
+            </span>
+
+            <h3>
+                Extracción, separación y
+                cuantificación de metilxantinas
+            </h3>
+
+            <a
+                class="boton"
+                href="practica07.html"
+            >
+                Consultar práctica →
+            </a>
+
+        </article>
+
+
+    </div>
+
+</section>
+
+
+</main>
+
+
+<!-- =========================================
+     PIE DE PÁGINA
+========================================= -->
+
+<footer>
+
+    Manual de prácticas de laboratorio
+    · Licenciatura en Biotecnología
+
+    <br>
+
+    Universidad Anáhuac México
+    · Dr. Manuel Lara Lozano
+
+</footer>
+
+
+</body>
+
+</html>
