@@ -522,6 +522,11 @@
                 características del material obtenido y las observaciones
                 del procedimiento.
             </p>
+            <p>
+                Tomar captura de la evidencia visual de la integridad del gel.
+                Pegar la imágen impresa en la bitácora. Asegurarse que la imágen tenga la calidad adecuada 
+                para su posterior edición.
+            </p>
 
 
             <!-- CUESTIONARIO -->
@@ -565,23 +570,6 @@
         <hr>
 
 
-        <!-- HERRAMIENTAS PARA EL SECRETARIO -->
-
-        <div class="herramientas">
-
-            <h3>Herramientas para el secretario</h3>
-
-            <p>
-                Utiliza el siguiente botón para copiar el contenido
-                de la práctica y pegarlo en un documento de Word.
-            </p>
-
-            <button onclick="copiarPractica()">
-                Copiar práctica
-            </button>
-
-        </div>
-
     </div>
 
 
@@ -605,34 +593,6 @@
 
     </footer>
 
-
-    <!-- FUNCIÓN PARA COPIAR -->
-
-    <script>
-
-        function copiarPractica() {
-
-            const contenido = document.getElementById("practica");
-
-            const rango = document.createRange();
-
-            const seleccion = window.getSelection();
-
-            rango.selectNodeContents(contenido);
-
-            seleccion.removeAllRanges();
-
-            seleccion.addRange(rango);
-
-            document.execCommand("copy");
-
-            seleccion.removeAllRanges();
-
-            alert("¡Práctica copiada! Ya puedes pegarla en Word.");
-
-        }
-
-    </script>
 
 </body>
 
