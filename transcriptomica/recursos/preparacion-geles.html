@@ -2,740 +2,253 @@
 <html lang="es">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Elaboración de geles de agarosa</title>
-
-    <style>
-
-        :root {
-            --naranja: #FF5900;
-            --naranja-oscuro: #D94B00;
-            --cafe: #6B3F23;
-            --gris: #555555;
-            --gris-claro: #F4F4F4;
-            --blanco: #FFFFFF;
-        }
-
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: Arial, Helvetica, sans-serif;
-            margin: 0;
-            background: #F5F6F8;
-            color: #333333;
-            line-height: 1.6;
-        }
-
-        /* ENCABEZADO */
-
-        header {
-            background: var(--blanco);
-            padding: 30px 20px;
-            border-bottom: 5px solid var(--naranja);
-            text-align: center;
-        }
-
-        header h1 {
-            color: var(--cafe);
-            margin: 0;
-            font-size: 27px;
-        }
-
-        header p {
-            color: var(--gris);
-            margin: 8px 0 0;
-        }
-
-        /* CONTENEDOR */
-
-        .contenedor {
-            max-width: 950px;
-            margin: 30px auto;
-            padding: 0 20px;
-        }
-
-        .contenido {
-            background: var(--blanco);
-            padding: 30px;
-            border-radius: 10px;
-            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
-            margin-bottom: 25px;
-        }
-
-        /* TÍTULOS */
-
-        h2 {
-            color: var(--cafe);
-            border-bottom: 2px solid var(--naranja);
-            padding-bottom: 8px;
-            margin-top: 0;
-        }
-
-        h3 {
-            color: var(--cafe);
-            margin-top: 22px;
-        }
-
-        /* NOTAS */
-
-        .nota {
-            background: #FFF3EB;
-            border-left: 5px solid var(--naranja);
-            padding: 15px;
-            margin: 20px 0;
-            border-radius: 4px;
-        }
-
-        .seguridad {
-            background: #FFF0F0;
-            border-left: 5px solid #C62828;
-            padding: 15px;
-            margin: 20px 0;
-            border-radius: 4px;
-        }
-
-        /* TABLAS */
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin: 20px 0;
-        }
-
-        th {
-            background: var(--naranja);
-            color: white;
-            padding: 12px;
-            text-align: left;
-        }
-
-        td {
-            padding: 12px;
-            border-bottom: 1px solid #DDDDDD;
-        }
-
-        tr:nth-child(even) {
-            background: #F8F8F8;
-        }
-
-        /* FÓRMULAS */
-
-        .formula {
-            background: var(--gris-claro);
-            padding: 18px;
-            border-radius: 6px;
-            text-align: center;
-            font-size: 18px;
-            font-weight: bold;
-            margin: 20px 0;
-        }
-
-        /* BOTONES */
-
-        .botones {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-            margin: 25px 0;
-        }
-
-        .boton {
-            display: inline-block;
-            background: var(--naranja);
-            color: white;
-            padding: 12px 20px;
-            text-decoration: none;
-            border-radius: 6px;
-            font-weight: bold;
-            border: none;
-            cursor: pointer;
-            font-size: 14px;
-            transition: background 0.3s ease;
-        }
-
-        .boton:hover {
-            background: var(--naranja-oscuro);
-        }
-
-        .boton-menu {
-            background: var(--cafe);
-        }
-
-        .boton-menu:hover {
-            background: var(--naranja);
-        }
-
-        /* IMÁGENES DE REFERENCIA */
-
-        .imagen-paso {
-            margin: 20px auto;
-            text-align: center;
-            max-width: 650px;
-        }
 
-        .imagen-paso img {
-            display: block;
-            width: 100%;
-            max-height: 400px;
-            object-fit: contain;
-            background: #F4F4F4;
-            border-radius: 8px;
-            border: 1px solid #DDDDDD;
-            padding: 5px;
-        }
-
-        .imagen-paso figcaption {
-            color: #666666;
-            font-size: 13px;
-            margin-top: 8px;
-            font-style: italic;
-        }
-
-        /* PIE DE PÁGINA */
-
-        footer {
-            text-align: center;
-            padding: 25px;
-            color: #777777;
-            font-size: 13px;
-        }
-
-        /* CELULARES */
-
-        @media (max-width: 600px) {
-
-            .contenido {
-                padding: 20px;
-            }
-
-            header h1 {
-                font-size: 23px;
-            }
-
-            table {
-                font-size: 13px;
-            }
-
-            .boton {
-                width: 100%;
-                text-align: center;
-            }
-
-        }
-
-        /* IMPRESIÓN */
-
-        @media print {
-
-            body {
-                background: white;
-            }
-
-            .contenedor {
-                margin: 0;
-                max-width: 100%;
-            }
-
-            .botones,
-            footer {
-                display: none;
-            }
-
-            .contenido {
-                box-shadow: none;
-                break-inside: avoid;
-            }
-
-        }
-
-    </style>
-
-</head>
-
-<body>
-
-<!-- ENCABEZADO -->
-
-<header>
-
-    <h1>Elaboración de geles de agarosa</h1>
-
-    <p>Recurso complementario | Laboratorio de Metabolómica</p>
-
-</header>
-
-
-<div class="contenedor">
-
-    <!-- Botones -->
-
-    <div class="botones">
-
-        <a href="../practica01.html" class="boton-menu">
-            ← Regresar a la práctica 1
-        </a>
-     </div>
-    <div class="botones">
-
-        <a href="../practica03.html" class="boton-menu">
-            ← Regresar a la práctica 2
-        </a>
-     </div>
-    <div class="botones">
-
-        <a href="../practica04.html" class="boton-menu">
-            ← Regresar a la práctica 3
-        </a>
-
-    </div>
-
-
-    <!-- 1. OBJETIVO -->
-
-    <section class="contenido">
-
-        <h2>1. Objetivo</h2>
-
-        <p>
-            Preparar geles de agarosa a diferentes concentraciones
-            para la separación y visualización de fragmentos de
-            ácidos nucleicos mediante electroforesis.
-        </p>
-
-    </section>
-
-
-    <!-- 2. FUNDAMENTO -->
-
-    <section class="contenido">
-
-        <h2>2. Fundamento teórico</h2>
-
-        <p>
-            La agarosa es un polisacárido que forma una matriz
-            porosa al solidificarse. Esta matriz permite separar
-            fragmentos de ADN de acuerdo con su tamaño cuando
-            se someten a un campo eléctrico.
-        </p>
-
-        <p>
-            Durante la electroforesis, los fragmentos de ADN,
-            debido a su carga negativa, migran hacia el electrodo
-            positivo. Los fragmentos pequeños atraviesan con mayor
-            facilidad los poros del gel, por lo que generalmente
-            migran más rápido que los fragmentos grandes.
-        </p>
-
-        <p>
-            La concentración de agarosa determina el tamaño de
-            los poros del gel y, por lo tanto, influye en la
-            resolución de los fragmentos de ADN.
-        </p>
-
-    </section>
-
-
-    <!-- 3. MATERIALES -->
-
-    <section class="contenido">
-
-        <h2>3. Materiales y reactivos</h2>
-
-        <h3>Materiales</h3>
-
-        <ul>
-            <li>Matraz Erlenmeyer o recipiente resistente al calor.</li>
-            <li>Balanza analítica.</li>
-            <li>Espátula y charola para pesar.</li>
-            <li>Probetas graduadas de 50 y 250 mL.</li>
-            <li>Micropipetas y puntas.</li>
-            <li>Cámara de electroforesis y formadores.</li>
-            <li>Charola y peine para gel.</li>
-            <li>Horno de microondas o sistema de calentamiento.</li>
-            <li>Gradillas de 1.5 mL y 200 µL.</li>
-            <li>Fuente de poder.</li>
-           
-        </ul>
-
-        <h3>Reactivos</h3>
-
-        <ul>
-            <li>Agarosa.</li>
-            <li>Buffer de electroforesis (TAE o TBE 1X).</li>
-            <li>Buffer de carga.</li>
-            <li>Gel Red 10,000 X.</li>
-            <li>Marcador de peso molecular.</li>
-            <li>Piseta de agua destilada.</li>
-            <li>Piseta de Etanol al 70 %.</li>
-            <li>Piseta de agua destilada.</li>
-        </ul>
-
-    </section>
-
-
-    <!-- 4. CONCENTRACIONES -->
-
-    <section class="contenido">
-
-        <h2>4. Concentraciones de agarosa</h2>
-
-        <p>
-            La concentración de agarosa se expresa como porcentaje
-            masa/volumen (% m/v), es decir, gramos de agarosa por
-            cada 100 mL de solución.
-        </p>
-
-        <table>
-
-            <thead>
-                <tr>
-                    <th>Concentración</th>
-                    <th>Agarosa</th>
-                    <th>Volumen de buffer</th>
-                </tr>
-            </thead>
-
-            <tbody>
-
-                <tr>
-                    <td>0.8 %</td>
-                    <td>0.40 g</td>
-                    <td>50 mL</td>
-                </tr>
-
-                <tr>
-                    <td>1.0 %</td>
-                    <td>0.50 g</td>
-                    <td>50 mL</td>
-                </tr>
-
-                <tr>
-                    <td>2.0 %</td>
-                    <td>1.00 g</td>
-                    <td>50 mL</td>
-                </tr>
-                
-                <tr>
-                    <td>3.0 %</td>
-                    <td>1.50 g</td>
-                    <td>50 mL</td>
-                </tr>
-
-            </tbody>
-
-        </table>
-
-        <div class="nota">
-
-            <strong>Nota:</strong> Las cantidades de la tabla son
-            ejemplos para preparar 50 mL de gel. La concentración
-            debe seleccionarse de acuerdo con el tamaño de los
-            fragmentos de ADN que se desean separar. Por ejemplo, 
-            para bandas > 2 kpb se utiliza un gel al 0.8 %; y para 
-            bandas de bajo peso molecular < 300 pb se utiliza un gel
-            al 3 % para una mejor resolución.
-
-        </div>
-
-    </section>
-
-
-    <!-- 5. CÁLCULO -->
-
-    <section class="contenido">
-
-        <h2>5. Cálculo de la concentración</h2>
-
-        <p>
-            Para calcular la cantidad de agarosa necesaria se
-            utiliza la siguiente relación:
-        </p>
-
-        <div class="formula">
-
-            Masa de agarosa (g) =
-            (% deseado × volumen en mL) / 100
-
-        </div>
-
-        <p><strong>Ejemplo:</strong></p>
-
-        <p>
-            Para preparar 50 mL de un gel al 1.5 %:
-        </p>
-
-        <div class="formula">
-
-            (1.5 × 50) / 100 = 0.75 g
-
-        </div>
-
-        <p>
-            Se requieren 0.75 g de agarosa para preparar
-            50 mL de solución al 1.5 %.
-        </p>
-
-    </section>
-
-
-    <!-- 6. PROCEDIMIENTO -->
-
-    <section class="contenido">
-
-        <h2>6. Procedimiento general</h2>
-
-        <ol>
-
-            <!-- PASO 1 -->
-
-            <li>
-                Realizar el cálculo para la concentración adecuada de la práctica.
-            </li>
-
-
-            <!-- PASO 2 -->
-
-            <li>
-                Colocar la agarosa en un matraz.
-            </li>
-
-
-            <!-- PASO 3 -->
-
-            <li>
-                Agregar el volumen correspondiente de TAE 1X
-                 <div class="nota">
-                        <strong>Nota:</strong> No colocar tapón de papel, el agua evaporada se queda en el papel.
-                    </div>
-            </li>
-
-
-            <li>
-                Pesar el matraz antes de calentar y anotar su peso.
-                
-                <figure class="imagen-paso">
-
-                    <img src="imagenes/Pesar.png"
-                         alt="Pesaje">
-
-                    <figcaption>
-                        Figura 1. Pesaje de matráz.
-                    </figcaption>
-
-                </figure>
-            </li>
-            
-            <li>
-                
-                Prepara el formador
-
-                <figure class="imagen-paso">
-
-                    <img src="imagenes/formador.png"
-                         alt="Formador">
-
-                    <figcaption>
-                        Figura 2. Armado del formador del gel de agarosa.
-                    </figcaption>
-
-                </figure>
-
-
-            </li>
-
-
-            <!-- PASO 4 -->
-
-            <li>
-                Calentar la mezcla en el microondas y calentar 3 ciclos de 
-                15 segundos, mezclando en cada ciclo. Evitar la ebullición
-                excesiva y vigilar continuamente el recipiente.
-                
-                <figure class="imagen-paso">
-
-                    <img src="imagenes/Calentar.png"
-                         alt="Formador">
-
-                    <figcaption>
-                        Figura 3. Calentar la muestra en microondas.
-                    </figcaption>
-
-                </figure>
-
-            </li>
-
-
-            <!-- PASO 5 -->
-
-            <li>
-                Volver a pesar el matráz y adicionar el volumen suficiente de Agua destilada 
-                para alcanzar el peso inicial (antes de calentar).
-            </li>
-
-
-            <!-- PASO 6 -->
-
-            <li>
-                Adicionar el volumen correspondiente de gel red para una concentración 1X
-                
-                 <div class="nota">
-                        <strong>Nota:</strong> Utilizar fórmula C1V1:C2V2.
-                </div>
-            </li>
-
-
-            <!-- PASO 7 -->
-
-            <li>
-                Verter cuidadosamente la solución de agarosa y permitir gelificación.
-
-                <figure class="imagen-paso">
-
-                    <img src="imagenes/Verter.png"
-                         alt="Formador">
-
-                    <figcaption>
-                        Figura 4. Verter la agarosa sobre el formador.
-                    </figcaption>
-
-                </figure>
-                 <div class="nota">
-                        <strong>Nota:</strong> El gel se torna un poco más opaco.
-                </div>
-                
-            </li>
-
-            <!-- PASO 9 -->
-
-            <li>
-                Sin retirar el peine, colocar el gel
-                en la cámara de electroforesis.
-            </li>
-
-
-            <!-- PASO 10 -->
-
-            <li>
-                Cubrir el gel con buffer TAE 1x, retirar el peine con cuidado
-                y proceder con la carga de las muestras, previamente preparadas.
-                <figure class="imagen-paso">
-
-                    <img src="imagenes/Cargar.png"
-                         alt="Formador">
-
-                    <figcaption>
-                        Figura 1. Muestras cargadas en los pozos
-                    </figcaption>
-
-                </figure>
-            </li>
-            
-            <li>
-                Realizar el corrimiento electroforético por 120 V durante 30 - 40 min, 
-                o hasta que alcance la mitad de la cámara.
-            </li>
-
-        </ol>
-
-        <div class="nota">
-
-            <strong>Importante:</strong> Utilizar el mismo tipo
-            de buffer para preparar el gel y para realizar la
-            electroforesis. Seguir las condiciones establecidas
-            en el protocolo experimental.
-
-        </div>
-
-    </section>
-
-
-    <!-- 7. SEGURIDAD -->
-
-    <section class="contenido">
-
-        <h2>7. Consideraciones de seguridad</h2>
-
-        <div class="seguridad">
-
-            <ul>
-
-                <li>
-                    Utilizar bata, guantes y lentes de seguridad.
-                </li>
-
-                <li>
-                    Manipular con precaución la solución caliente
-                    de agarosa para evitar quemaduras.
-                </li>
-
-                <li>
-                    No cerrar herméticamente los recipientes
-                    durante el calentamiento.
-                </li>
-
-                <li>
-                    No manipular la cámara de electroforesis
-                    mientras se encuentre conectada a la fuente
-                    de poder.
-                </li>
-
-                <li>
-                    Disponer los residuos de acuerdo con las
-                    indicaciones institucionales.
-                </li>
-
-            </ul>
-
-        </div>
-
-    </section>
-
-
-    <!-- BOTÓN FINAL -->
-
-
-    <div class="botones">
-
-        <a href="../practica01.html" class="boton-menu">
-            ← Regresar a la práctica 1
-        </a>
-     </div>
-    <div class="botones">
-
-        <a href="../practica03.html" class="boton-menu">
-            ← Regresar a la práctica 2
-        </a>
-     </div>
-    <div class="botones">
-
-        <a href="../practica04.html" class="boton-menu">
-            ← Regresar a la práctica 3
-        </a>
-
-    </div>
-
-</div>
-
-
-<!-- PIE DE PÁGINA -->
-
-<footer>
-
-    Universidad Anáhuac México
-
-    <br>
-
-    Facultad de Ciencias de la Salud
-
-    <br>
-
-    Licenciatura en Biotecnología | Laboratorio de Metabolómica 
-
-</footer>
-
-</body>
-</html>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="description"
+content="Protocolo de elaboración de geles de agarosa para electroforesis de ácidos nucleicos. Universidad Anáhuac México.">
+
+<title>Elaboración de geles de agarosa</title>
+
+<style>
+
+/* =========================================
+   COLORES INSTITUCIONALES
+========================================= */
+
+:root {
+    --naranja: #FF5900;
+    --naranja-oscuro: #C74600;
+    --cafe: #6B3F23;
+    --gris: #555555;
+    --gris-claro: #F4F4F4;
+    --blanco: #FFFFFF;
+    --fondo: #F5F6F8;
+    --borde: #E5E7EB;
+}
+
+/* =========================================
+   ESTILOS GENERALES
+========================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0;
+    background: var(--fondo);
+    color: #333333;
+    line-height: 1.7;
+}
+
+a:focus-visible {
+    outline: 3px solid var(--naranja);
+    outline-offset: 4px;
+}
+
+/* =========================================
+   ENCABEZADO
+========================================= */
+
+header {
+    background: linear-gradient(
+        135deg,
+        #FFFFFF 0%,
+        #FFF4EB 100%
+    );
+
+    padding: 45px 20px;
+    border-bottom: 5px solid var(--naranja);
+    text-align: center;
+}
+
+header h1 {
+    color: var(--cafe);
+    margin: 0;
+    font-size: clamp(26px, 5vw, 38px);
+}
+
+header p {
+    color: var(--gris);
+    margin: 12px 0 0;
+    font-size: 16px;
+}
+
+/* =========================================
+   CONTENEDOR PRINCIPAL
+========================================= */
+
+.contenedor {
+    max-width: 1050px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+.contenido {
+    background: var(--blanco);
+    padding: 30px;
+    border-radius: 12px;
+    border: 1px solid var(--borde);
+
+    box-shadow:
+        0 3px 12px rgba(0,0,0,0.05);
+
+    margin-bottom: 25px;
+}
+
+/* =========================================
+   TÍTULOS
+========================================= */
+
+h2 {
+    color: var(--cafe);
+    border-bottom: 3px solid var(--naranja);
+    padding-bottom: 10px;
+    margin-top: 0;
+}
+
+h3 {
+    color: var(--cafe);
+    margin-top: 22px;
+}
+
+/* =========================================
+   NOTAS
+========================================= */
+
+.nota {
+    background: #FFF3EB;
+    border-left: 5px solid var(--naranja);
+    padding: 16px;
+    margin: 20px 0;
+    border-radius: 6px;
+}
+
+.seguridad {
+    background: #FFF0F0;
+    border-left: 5px solid #C62828;
+    padding: 18px;
+    margin: 20px 0;
+    border-radius: 6px;
+}
+
+/* =========================================
+   TABLAS
+========================================= */
+
+.tabla-scroll {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+}
+
+th {
+    background: var(--cafe);
+    color: white;
+    padding: 12px;
+    text-align: left;
+}
+
+td {
+    padding: 12px;
+    border-bottom: 1px solid #DDDDDD;
+}
+
+tr:nth-child(even) {
+    background: #F8F8F8;
+}
+
+/* =========================================
+   FÓRMULAS
+========================================= */
+
+.formula {
+    background: var(--gris-claro);
+    padding: 18px;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 18px;
+    font-weight: bold;
+    margin: 20px 0;
+}
+
+/* =========================================
+   NAVEGACIÓN ENTRE PRÁCTICAS
+========================================= */
+
+.navegacion-practicas {
+    background: #FFF7F1;
+    border: 1px solid #F2D9C7;
+    border-radius: 14px;
+    padding: 25px;
+    margin: 25px 0 30px;
+}
+
+.navegacion-practicas h3 {
+    color: var(--cafe);
+    margin: 0 0 8px;
+    font-size: 19px;
+}
+
+.navegacion-practicas p {
+    color: var(--gris);
+    margin: 0 0 20px;
+    font-size: 14px;
+}
+
+.botones {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.boton-menu {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 75px;
+    padding: 15px;
+
+    background: var(--cafe);
+    color: white;
+
+    text-decoration: none;
+    text-align: center;
+
+    border-radius: 10px;
+
+    font-size: 14px;
+    font-weight: bold;
+    line-height: 1.5;
+
+    box-shadow: 0 3px 10px rgba(0,0,0,0.12);
+
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.boton-menu:hover {
+    background: var(--naranja-oscuro);
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 6px 15px rgba(0,0,0,0.16);
+}
+
+/* =========================================
+   BOTÓN PRINCIPAL
+===========
