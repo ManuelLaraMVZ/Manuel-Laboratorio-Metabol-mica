@@ -9,12 +9,13 @@
     <title>Práctica 03 - RT-qPCR</title>
 
     <style>
-
         :root {
             --naranja: #FF5900;
             --cafe: #6B3F23;
             --fondo: #F7F7F7;
             --texto: #333333;
+            --gris: #666666;
+            --borde: #E5E5E5;
         }
 
         * {
@@ -22,265 +23,270 @@
         }
 
         body {
-            font-family: Arial, sans-serif;
-            background: var(--fondo);
-            color: var(--texto);
             margin: 0;
+            padding: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: var(--fondo);
+            color: var(--texto);
             line-height: 1.6;
         }
 
-        /* ENCABEZADO INSTITUCIONAL */
-
         header {
-            background: white;
-            color: var(--cafe);
-            padding: 30px 20px;
-            text-align: center;
+            background-color: white;
             border-bottom: 5px solid var(--naranja);
+            padding: 20px;
+            text-align: center;
+        }
+
+        .encabezado {
+            max-width: 1000px;
+            margin: auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
         }
 
         .logo {
-            display: block;
-            max-width: 180px;
-            max-height: 150px;
-            width: auto;
+            width: 95px;
             height: auto;
-            margin: 0 auto 15px;
             object-fit: contain;
         }
 
-        header h1 {
+        .datos-institucionales {
+            text-align: left;
+        }
+
+        .datos-institucionales p {
+            margin: 2px 0;
+        }
+
+        .universidad {
             color: var(--cafe);
-            font-size: 24px;
-            margin: 10px 0;
+            font-weight: bold;
+            font-size: 18px;
         }
 
-        header h2 {
-            color: var(--cafe);
-            font-size: 19px;
-            border: none;
-            margin: 8px 0;
-            padding: 0;
+        .manual {
+            color: var(--naranja);
+            font-weight: bold;
+            font-size: 17px;
+            margin-top: 8px !important;
         }
 
-        header h3 {
-            color: var(--cafe);
-            font-size: 16px;
-            margin: 8px 0;
+        .asignatura {
+            font-weight: bold;
+            font-size: 15px;
         }
 
-        header p {
-            margin: 4px;
+        .profesor {
+            color: var(--gris);
+            font-size: 14px;
         }
-
-        /* CONTENEDOR PRINCIPAL */
 
         .contenedor {
             max-width: 900px;
-            margin: 35px auto;
+            margin: 30px auto;
             padding: 35px;
-            background: white;
+            background-color: white;
             border-radius: 10px;
-            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
         }
 
-        /* TÍTULOS */
+        h1 {
+            color: var(--cafe);
+            text-align: center;
+            font-size: 27px;
+            margin-bottom: 8px;
+        }
+
+        .subtitulo {
+            text-align: center;
+            color: var(--gris);
+            margin-bottom: 30px;
+        }
 
         h2 {
-            color: var(--cafe);
+            color: var(--naranja);
+            font-size: 21px;
             border-bottom: 2px solid var(--naranja);
-            padding-bottom: 8px;
-            margin-top: 30px;
+            padding-bottom: 6px;
+            margin-top: 35px;
         }
 
         h3 {
             color: var(--cafe);
+            font-size: 17px;
+            margin-top: 25px;
         }
 
-        /* INFORMACIÓN GENERAL */
+        p {
+            text-align: justify;
+        }
+
+        ul, ol {
+            padding-left: 25px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
 
         .informacion {
-            background: #FFF3EB;
-            padding: 18px;
-            border-left: 5px solid var(--naranja);
-            margin: 25px 0;
-            border-radius: 4px;
-        }
-
-        /* NOTAS */
-
-        .nota {
-            background: #FFF3EB;
-            border-left: 5px solid var(--naranja);
-            padding: 12px 16px;
-            margin: 12px 0;
-            border-radius: 4px;
-        }
-
-        /* SEGURIDAD */
-
-        .seguridad {
-            background: #FFF3EB;
+            background-color: #FFF4ED;
             border-left: 5px solid var(--naranja);
             padding: 15px 20px;
             margin: 20px 0;
-            border-radius: 4px;
+            border-radius: 5px;
         }
 
-        /* FÓRMULAS */
+        .nota {
+            background-color: #FFF8E8;
+            border-left: 5px solid #D69E00;
+            padding: 12px 18px;
+            margin: 18px 0;
+            border-radius: 5px;
+        }
+
+        .seguridad {
+            background-color: #FCEEEE;
+            border-left: 5px solid #B3261E;
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
 
         .formula {
-            background: #F7F7F7;
-            border-left: 4px solid var(--cafe);
+            background-color: #F5F5F5;
+            border: 1px solid var(--borde);
             padding: 15px;
             margin: 15px 0;
             text-align: center;
             font-weight: bold;
-            overflow-wrap: break-word;
-        }
-
-        /* TABLAS */
-
-        .tabla-contenedor {
-            width: 100%;
-            overflow-x: auto;
-            margin: 18px 0;
+            border-radius: 5px;
         }
 
         table {
             width: 100%;
             border-collapse: collapse;
-            min-width: 400px;
+            margin: 20px 0;
+            font-size: 14px;
         }
 
         th {
-            background: var(--cafe);
+            background-color: var(--cafe);
             color: white;
-            padding: 12px;
-            text-align: left;
+            padding: 11px;
+            text-align: center;
         }
 
         td {
-            border: 1px solid #ddd;
-            padding: 11px;
+            border: 1px solid #DDDDDD;
+            padding: 10px;
+            text-align: center;
         }
 
         tr:nth-child(even) {
-            background: #FFF8F4;
+            background-color: #F8F8F8;
         }
 
-        /* VIDEO */
+        .boton-menu {
+            display: inline-block;
+            background-color: var(--naranja);
+            color: white;
+            text-decoration: none;
+            padding: 11px 20px;
+            border-radius: 6px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            transition: background-color 0.2s;
+        }
 
-        .video-contenedor {
+        .boton-menu:hover {
+            background-color: var(--cafe);
+        }
+
+        .btn-geles {
+            display: inline-block;
+            background-color: var(--cafe);
+            color: white;
+            text-decoration: none;
+            padding: 12px 18px;
+            border-radius: 6px;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .btn-geles:hover {
+            background-color: var(--naranja);
+        }
+
+        .video-container {
             position: relative;
             width: 100%;
             padding-bottom: 56.25%;
             height: 0;
             overflow: hidden;
+            border-radius: 10px;
             margin: 20px 0;
-            border-radius: 8px;
-            background: #F2F2F2;
+            background-color: #000;
         }
 
-        .video-contenedor iframe {
+        .video-container iframe {
             position: absolute;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
-            border: none;
+            border: 0;
         }
 
-        .video-pendiente {
-            background: #F7F7F7;
-            border: 2px dashed #C8C8C8;
-            border-radius: 8px;
-            padding: 35px 20px;
+        .pie-pagina {
             text-align: center;
-            color: #666;
-            margin: 20px 0;
-        }
-
-        /* LISTAS */
-
-        li {
-            margin-bottom: 10px;
-        }
-
-        /* BOTONES */
-
-        .boton-menu,
-        .btn-geles,
-        button {
-            display: inline-block;
-            background: var(--naranja);
-            color: white;
-            text-decoration: none;
-            padding: 12px 22px;
-            border-radius: 5px;
-            font-size: 15px;
-            font-weight: bold;
-            border: none;
-            cursor: pointer;
-            transition: background 0.3s ease;
-        }
-
-        .boton-menu {
-            background: var(--cafe);
-            margin-bottom: 25px;
-        }
-
-        .boton-menu:hover {
-            background: var(--naranja);
-        }
-
-        .btn-geles {
-            margin: 12px 0;
-        }
-
-        .btn-geles:hover,
-        button:hover {
-            background: #D94D00;
-        }
-
-        /* PIE DE PÁGINA */
-
-        footer {
-            text-align: center;
-            color: #777;
-            padding: 25px;
+            color: var(--gris);
             font-size: 13px;
+            border-top: 1px solid var(--borde);
+            padding-top: 20px;
+            margin-top: 40px;
         }
-
-        /* ADAPTACIÓN A CELULARES */
 
         @media (max-width: 600px) {
-
             .contenedor {
                 margin: 15px;
                 padding: 20px;
             }
 
-            header h1 {
-                font-size: 20px;
+            .encabezado {
+                flex-direction: column;
+                gap: 10px;
             }
 
-            .logo {
-                max-width: 140px;
-            }
-
-            .boton-menu,
-            .btn-geles {
-                display: block;
+            .datos-institucionales {
                 text-align: center;
             }
 
+            .logo {
+                width: 80px;
+            }
+
+            h1 {
+                font-size: 23px;
+            }
+
+            h2 {
+                font-size: 19px;
+            }
+
+            table {
+                font-size: 12px;
+            }
+
+            th, td {
+                padding: 7px 5px;
+            }
         }
 
-        /* IMPRESIÓN */
-
         @media print {
-
             body {
                 background: white;
             }
@@ -291,788 +297,443 @@
                 max-width: 100%;
             }
 
-            button,
             .boton-menu,
             .btn-geles,
-            footer {
+            .video-container {
                 display: none;
             }
-
         }
-
     </style>
-
 </head>
 
 <body>
 
-    <!-- ENCABEZADO INSTITUCIONAL -->
-
-    <header>
+<header>
+    <div class="encabezado">
 
         <img src="logo-anahuac.webp"
-             alt="Logotipo Universidad Anáhuac México"
+             alt="Logo Universidad Anáhuac México"
              class="logo">
 
-        <h1>Universidad Anáhuac México</h1>
-
-        <h1>Facultad de Ciencias de la Salud</h1>
-
-        <h1>Licenciatura en Biotecnología</h1>
-
-        <h2>MANUAL DE PRÁCTICAS DE LABORATORIO</h2>
-
-        <h2>Ciencias Ómicas: Metabolómica</h2>
-
-        <h3>Dr. Manuel Lara Lozano</h3>
-
-    </header>
-
-
-    <!-- CONTENIDO DE LA PRÁCTICA -->
-
-    <div class="contenedor">
-
-        <a href="index.html" class="boton-menu">
-            ← Regresar al menú principal
-        </a>
-
-        <div id="practica">
-
-            <h2>Práctica 03</h2>
-
-            <h2>RT-qPCR: amplificación y análisis de productos de ADN</h2>
-
-
-            <!-- INFORMACIÓN GENERAL -->
-
-            <div class="informacion">
-
-                <strong>Duración total:</strong> Dos sesiones<br>
-                <strong>Sesión 1:</strong> Preparación de reacciones y amplificación por RT-qPCR<br>
-                <strong>Sesión 2:</strong> Análisis de curvas y electroforesis en gel de agarosa<br>
-                <strong>Tipo de práctica:</strong> Experimental y análisis bioinformático<br>
-                <strong>Muestra:</strong> ADN complementario (cDNA) obtenido en la Práctica 02<br>
-                <strong>Producto esperado:</strong> Productos de amplificación de ADN
-
-            </div>
-
-
-            <!-- OBJETIVO -->
-
-            <h2>1. Objetivo</h2>
-
-            <p>
-                Evaluar la amplificación de secuencias específicas de ADN
-                mediante PCR cuantitativa en tiempo real (RT-qPCR), utilizando
-                cDNA como material de partida, y analizar las curvas de
-                amplificación y disociación para evaluar el comportamiento
-                y la especificidad de los productos obtenidos.
-            </p>
-
-
-            <!-- FUNDAMENTO -->
-
-            <h2>2. Fundamento teórico</h2>
-
-            <p>
-                La PCR cuantitativa en tiempo real (qPCR) es una técnica
-                molecular que permite monitorear la amplificación de
-                fragmentos específicos de ADN mediante la detección
-                de fluorescencia durante los ciclos de reacción.
-            </p>
-
-            <p>
-                Cuando se utiliza ADN complementario (cDNA) obtenido
-                mediante retrotranscripción como molde, el procedimiento
-                se denomina RT-qPCR.
-            </p>
-
-            <p>
-                Durante la amplificación, la señal fluorescente aumenta
-                conforme se generan nuevos productos de ADN. Estos datos
-                permiten construir curvas de amplificación y determinar
-                parámetros como el ciclo de cuantificación (Cq).
-            </p>
-
-            <p>
-                Al finalizar la amplificación, puede realizarse una curva
-                de disociación o melting, que permite evaluar las
-                características térmicas de los productos amplificados.
-                La presencia de un pico definido puede ser compatible
-                con la formación de un producto predominante, mientras
-                que múltiples picos pueden sugerir productos adicionales.
-            </p>
-
-            <p>
-                Finalmente, la electroforesis en gel de agarosa permite
-                observar los productos amplificados y evaluar su tamaño
-                aproximado mediante comparación con un marcador molecular.
-            </p>
-
-
-            <!-- MATERIALES -->
-
-            <h2>3. Materiales y reactivos</h2>
-
-            <h3>Material biológico</h3>
-
-            <ul>
-                <li>ADN complementario (cDNA) obtenido en la Práctica 02.</li>
-            </ul>
-
-            <h3>Reactivos para RT-qPCR</h3>
-
-            <ul>
-                <li>cDNA diluido a 50 ng/µL.</li>
-                <li>Buffer / Master Mix para qPCR.</li>
-                <li>OligoMix a 2 µM.</li>
-                <li>Agua grado biología molecular (GBM).</li>
-            </ul>
-
-            <h3>Material y equipo para RT-qPCR</h3>
-
-            <ul>
-                <li>Tubos o placas compatibles con el equipo de qPCR.</li>
-                <li>Micropipetas y puntas con filtro.</li>
-                <li>Gradilla para microtubos.</li>
-                <li>Centrífuga para microtubos o placas.</li>
-                <li>Equipo de PCR cuantitativa en tiempo real.</li>
-                <li>Equipo de protección personal.</li>
-            </ul>
-
-            <h3>Material para electroforesis</h3>
-
-            <ul>
-                <li>Agarosa.</li>
-                <li>Buffer TAE o TBE.</li>
-                <li>Marcador de peso molecular adecuado.</li>
-                <li>Buffer de carga.</li>
-                <li>Colorante para visualización de ADN.</li>
-                <li>Cámara de electroforesis.</li>
-                <li>Fuente de poder.</li>
-                <li>Sistema de documentación de geles.</li>
-            </ul>
-
-
-            <!-- SESIÓN 1 -->
-
-            <h2>4. Procedimiento</h2>
-
-            <h3>Sesión 1. Preparación de reacciones y amplificación por RT-qPCR</h3>
-
-
-            <!-- PREPARACIÓN DE CDNA -->
-
-            <h3>4.1. Preparación de la dilución de cDNA</h3>
-
-            <ol>
-
-                <li>
-                    Recuperar el cDNA obtenido durante la Práctica 02.
-                </li>
-
-                <li>
-                    Preparar una dilución para obtener una concentración
-                    de trabajo de 50 ng/µL.
-                </li>
-
-                <li>
-                    Realizar los cálculos correspondientes para determinar
-                    los volúmenes de cDNA y agua GBM necesarios.
-                </li>
-
-                <li>
-                    Homogeneizar suavemente e identificar el tubo.
-                </li>
-
-            </ol>
-
-            <div class="formula">
-
-                C1 × V1 = C2 × V2
-
-            </div>
-
-            <div class="nota">
-
-                <strong>Nota:</strong> La concentración inicial del cDNA
-                debe conocerse para realizar correctamente el cálculo
-                de dilución.
-
-            </div>
-
-
-            <!-- PREPARACIÓN DE REACCIÓN -->
-
-            <h3>4.2. Preparación de la reacción de RT-qPCR</h3>
-
-            <ol>
-
-                <li>
-                    Identificar los tubos o pozos correspondientes
-                    a cada muestra.
-                </li>
-
-                <li>
-                    Preparar las reacciones de acuerdo con la composición
-                    indicada en la siguiente tabla.
-                </li>
-
-                <li>
-                    Homogeneizar cuidadosamente las reacciones,
-                    evitando la formación de burbujas.
-                </li>
-
-                <li>
-                    Colocar las reacciones en el equipo de RT-qPCR
-                    de acuerdo con las indicaciones del responsable
-                    del laboratorio.
-                </li>
-
-            </ol>
-
-
-            <h3>Composición de la reacción</h3>
-
-            <div class="tabla-contenedor">
-
-                <table>
-
-                    <tr>
-                        <th>Reactivo</th>
-                        <th>Volumen por reacción</th>
-                    </tr>
-
-                    <tr>
-                        <td>cDNA (50 ng/µL)</td>
-                        <td>1 µL</td>
-                    </tr>
-
-                    <tr>
-                        <td>Buffer / Master Mix</td>
-                        <td>5 µL</td>
-                    </tr>
-
-                    <tr>
-                        <td>OligoMix (2 µM)</td>
-                        <td>1 µL</td>
-                    </tr>
-
-                    <tr>
-                        <td>Agua GBM</td>
-                        <td>3 µL</td>
-                    </tr>
-
-                    <tr>
-                        <td><strong>Volumen final</strong></td>
-                        <td><strong>10 µL</strong></td>
-                    </tr>
-
-                </table>
-
-            </div>
-
-            <div class="nota">
-
-                <strong>Nota:</strong> Cada reacción tendrá un volumen
-                final de 10 µL. El volumen de cDNA utilizado corresponde
-                a 50 ng de material genético por reacción.
-
-            </div>
-
-
-            <!-- TERMOCICLADOR -->
-
-            <h3>4.3. Programa de amplificación en termociclador</h3>
-
-            <p>
-                Programar el equipo de RT-qPCR con las siguientes
-                condiciones de amplificación:
-            </p>
-
-            <div class="tabla-contenedor">
-
-                <table>
-
-                    <tr>
-                        <th>Etapa</th>
-                        <th>Temperatura</th>
-                        <th>Tiempo</th>
-                        <th>Ciclos</th>
-                    </tr>
-
-                    <tr>
-                        <td>Desnaturalización inicial</td>
-                        <td>95 °C</td>
-                        <td>3 minutos</td>
-                        <td>1</td>
-                    </tr>
-
-                    <tr>
-                        <td>Desnaturalización</td>
-                        <td>95 °C</td>
-                        <td>10 segundos</td>
-                        <td>50</td>
-                    </tr>
-
-                    <tr>
-                        <td>Alineamiento</td>
-                        <td>56 °C</td>
-                        <td>26 segundos</td>
-                        <td>50</td>
-                    </tr>
-
-                    <tr>
-                        <td>Extensión</td>
-                        <td>72 °C</td>
-                        <td>15 segundos</td>
-                        <td>50</td>
-                    </tr>
-
-                </table>
-
-            </div>
-
-            <div class="nota">
-
-                <strong>Nota:</strong> Las etapas de desnaturalización,
-                alineamiento y extensión se repiten durante 50 ciclos.
-
-            </div>
-
-
-            <!-- CURVA DE DISOCIACIÓN -->
-
-            <h3>4.4. Curva de disociación (Melting curve)</h3>
-
-            <p>
-                Después de finalizar la amplificación, realizar
-                la curva de disociación para evaluar las características
-                térmicas de los productos obtenidos.
-            </p>
-
-            <div class="tabla-contenedor">
-
-                <table>
-
-                    <tr>
-                        <th>Parámetro</th>
-                        <th>Condición</th>
-                    </tr>
-
-                    <tr>
-                        <td>Temperatura inicial</td>
-                        <td>65 °C</td>
-                    </tr>
-
-                    <tr>
-                        <td>Temperatura final</td>
-                        <td>95 °C</td>
-                    </tr>
-
-                    <tr>
-                        <td>Incremento de temperatura</td>
-                        <td>0.5 °C por ciclo</td>
-                    </tr>
-
-                    <tr>
-                        <td>Tiempo por incremento</td>
-                        <td>5 segundos</td>
-                    </tr>
-
-                </table>
-
-            </div>
-
-            <div class="nota">
-
-                <strong>Nota:</strong> Registrar los datos de fluorescencia
-                obtenidos durante la amplificación y la curva de disociación
-                para su posterior análisis en R.
-
-            </div>
-
-
-            <!-- SESIÓN 2 -->
-
-            <h2>5. Sesión 2. Análisis de resultados y electroforesis</h2>
-
-
-            <!-- ANÁLISIS EN R -->
-
-            <h3>5.1. Construcción de curvas de amplificación y disociación en R</h3>
-
-            <p>
-                Utilizar los datos obtenidos durante la sesión anterior
-                para construir las curvas de amplificación y disociación
-                mediante el programa R.
-            </p>
-
-            <p>
-                El análisis permitirá visualizar el comportamiento
-                de la fluorescencia durante la amplificación y evaluar
-                los perfiles de disociación de los productos obtenidos.
-            </p>
-
-            <h3>Actividades de análisis</h3>
-
-            <ol>
-
-                <li>
-                    Importar los datos de RT-qPCR al entorno de R.
-                </li>
-
-                <li>
-                    Organizar los datos de fluorescencia correspondientes
-                    a cada muestra.
-                </li>
-
-                <li>
-                    Construir las curvas de amplificación.
-                </li>
-
-                <li>
-                    Identificar las características generales de las
-                    curvas obtenidas.
-                </li>
-
-                <li>
-                    Construir las curvas de disociación.
-                </li>
-
-                <li>
-                    Identificar los picos de temperatura de fusión (Tm).
-                </li>
-
-                <li>
-                    Comparar los perfiles obtenidos entre las muestras.
-                </li>
-
-            </ol>
-
-
-            <!-- VIDEO DE YOUTUBE -->
-
-            <h3>Video complementario: análisis de RT-qPCR en R</h3>
-
-            <p>
-                Revisar el siguiente recurso audiovisual para conocer
-                el procedimiento de construcción de curvas de amplificación
-                y disociación utilizando R.
-            </p>
-
-            <!--
-            Para insertar el video:
-            Sustituir VIDEO_ID por el identificador del video de YouTube.
-
-            Ejemplo:
-            https://www.youtube.com/embed/VIDEO_ID
-            -->
-
-            <div class="video-pendiente">
-
-                <strong>Video tutorial de análisis en R</strong>
-
-                <p>
-                    Espacio reservado para insertar el video de YouTube.
-                </p>
-
-                <p>
-                    Cuando tengas el enlace, sustituye este apartado
-                    por el reproductor de video.
-                </p>
-
-            </div>
-
-            <!-- EJEMPLO PARA INSERTAR EL VIDEO:
-
-            <div class="video-contenedor">
-
-                <iframe
-                    src="https://www.youtube.com/embed/VIDEO_ID"
-                    title="Construcción de curvas de RT-qPCR en R"
-                    allowfullscreen>
-                </iframe>
-
-            </div>
-
-            -->
-
-
-            <!-- ELECTROFORESIS -->
-
-            <h3>5.2. Validación de productos mediante electroforesis en gel de agarosa al 3 %</h3>
-
-            <p>
-                Realizar una electroforesis en gel de agarosa al 3 %
-                para observar los productos de amplificación obtenidos
-                durante la RT-qPCR.
-            </p>
-
-            <div class="nota">
-
-                <strong>Importante:</strong> Para todo el grupo se
-                preparará un único gel de agarosa al 3 %. Las muestras
-                de los diferentes equipos se cargarán en el mismo gel,
-                de acuerdo con la distribución de pozos establecida
-                por el responsable del laboratorio.
-
-            </div>
-
-            <ol>
-
-                <li>
-                    Preparar un único gel de agarosa al 3 % para todo
-                    el grupo.
-                </li>
-
-                <li>
-                    Consultar el protocolo complementario de preparación
-                    de geles de agarosa.
-                </li>
-
-                <li>
-                    Identificar las muestras de productos de RT-qPCR
-                    correspondientes a cada equipo.
-                </li>
-
-                <li>
-                    Preparar las muestras con buffer de carga, según
-                    las indicaciones del responsable del laboratorio.
-                </li>
-
-                <li>
-                    Colocar el marcador de peso molecular en el pozo
-                    correspondiente.
-                </li>
-
-                <li>
-                    Cargar las muestras en los pozos asignados.
-                </li>
-
-                <li>
-                    Realizar la electroforesis bajo las condiciones
-                    establecidas para el sistema utilizado.
-                </li>
-
-                <li>
-                    Visualizar y documentar los productos de amplificación
-                    mediante el sistema de documentación de geles.
-                </li>
-
-            </ol>
-
-
-            <!-- BOTÓN A PREPARACIÓN DE GELES -->
-
-            <a href="recursos/preparacion-geles.html" class="btn-geles">
-
-                Protocolo de elaboración de geles de agarosa →
-
-            </a>
-
-
-            <div class="nota">
-
-                <strong>Nota:</strong> El gel al 3 % será compartido
-                por todos los equipos. Es importante organizar previamente
-                la identificación y distribución de las muestras para
-                evitar confusiones durante la carga.
-
-            </div>
-
-
-            <!-- RESULTADOS -->
-
-            <h2>6. Registro de resultados</h2>
-
-            <p>
-                Registrar y documentar los resultados obtenidos
-                durante las dos sesiones de la práctica.
-            </p>
-
-            <h3>Resultados de RT-qPCR</h3>
-
-            <ul>
-
-                <li>Identificación de las muestras analizadas.</li>
-
-                <li>Concentración de cDNA utilizada.</li>
-
-                <li>Volumen de reacción empleado.</li>
-
-                <li>Curvas de amplificación obtenidas.</li>
-
-                <li>Valores de Cq, cuando estén disponibles.</li>
-
-                <li>Curvas de disociación.</li>
-
-                <li>Temperaturas de fusión (Tm) observadas.</li>
-
-            </ul>
-
-            <h3>Resultados de electroforesis</h3>
-
-            <ul>
-
-                <li>Imagen del gel de agarosa al 3 %.</li>
-
-                <li>Identificación de los carriles correspondientes a cada equipo.</li>
-
-                <li>Presencia o ausencia de bandas.</li>
-
-                <li>Tamaño aproximado de los productos amplificados.</li>
-
-                <li>Observaciones sobre la calidad de las bandas obtenidas.</li>
-
-            </ul>
-
-            <div class="nota">
-
-                <strong>Nota:</strong> Tomar una fotografía de buena
-                calidad del gel para incorporarla a la bitácora.
-                Asegurarse de identificar correctamente los carriles
-                y el marcador de peso molecular.
-
-            </div>
-
-
-            <!-- CUESTIONARIO -->
-
-            <h2>7. Cuestionario</h2>
-
-            <ol>
-
-                <li>
-                    ¿Cuál es la diferencia entre PCR convencional
-                    y PCR cuantitativa en tiempo real?
-                </li>
-
-                <li>
-                    ¿Qué función tiene el cDNA como molde en la reacción
-                    de RT-qPCR?
-                </li>
-
-                <li>
-                    ¿Qué representa el valor de Cq en una reacción
-                    de qPCR?
-                </li>
-
-                <li>
-                    ¿Qué información proporciona una curva de amplificación?
-                </li>
-
-                <li>
-                    ¿Cuál es la finalidad de realizar una curva
-                    de disociación?
-                </li>
-
-                <li>
-                    ¿Qué puede indicar la presencia de más de un pico
-                    en una curva de disociación?
-                </li>
-
-                <li>
-                    ¿Por qué es importante analizar los productos
-                    de amplificación mediante electroforesis?
-                </li>
-
-                <li>
-                    ¿Qué información proporciona el marcador de peso
-                    molecular durante la electroforesis?
-                </li>
-
-                <li>
-                    ¿Por qué se utiliza una concentración de agarosa
-                    del 3 % para esta práctica?
-                </li>
-
-                <li>
-                    ¿Por qué es importante complementar el análisis
-                    de las curvas de disociación con la electroforesis?
-                </li>
-
-            </ol>
-
-
-            <!-- SEGURIDAD -->
-
-            <h2>8. Consideraciones de seguridad</h2>
-
-            <div class="seguridad">
-
-                <ul>
-
-                    <li>
-                        Utilizar bata, guantes y lentes de seguridad
-                        durante todo el procedimiento.
-                    </li>
-
-                    <li>
-                        Mantener las condiciones de trabajo libres
-                        de contaminación cruzada.
-                    </li>
-
-                    <li>
-                        Utilizar puntas con filtro para la preparación
-                        de las reacciones.
-                    </li>
-
-                    <li>
-                        Manipular cuidadosamente los reactivos de qPCR
-                        y conservarlos de acuerdo con las indicaciones
-                        del fabricante.
-                    </li>
-
-                    <li>
-                        Evitar la exposición innecesaria de los productos
-                        de amplificación al ambiente para reducir
-                        el riesgo de contaminación.
-                    </li>
-
-                    <li>
-                        Manipular los colorantes de ADN de acuerdo
-                        con sus fichas de seguridad.
-                    </li>
-
-                    <li>
-                        Tener precaución con los equipos de electroforesis
-                        y las fuentes de alimentación eléctrica.
-                    </li>
-
-                    <li>
-                        Disponer los residuos biológicos y químicos
-                        de acuerdo con las indicaciones institucionales.
-                    </li>
-
-                </ul>
-
-            </div>
-
+        <div class="datos-institucionales">
+            <p class="universidad">Universidad Anáhuac México</p>
+            <p>Facultad de Ciencias de la Salud</p>
+            <p>Licenciatura en Biotecnología</p>
+            <p class="manual">MANUAL DE PRÁCTICAS DE LABORATORIO</p>
+            <p class="asignatura">Ciencias Ómicas: Metabolómica</p>
+            <p class="profesor">Dr. Manuel Lara Lozano</p>
         </div>
 
-        <hr>
+    </div>
+</header>
 
+<main class="contenedor">
+
+    <a href="index.html" class="boton-menu">
+        ← Regresar al menú principal
+    </a>
+
+    <h1>Práctica 03. RT-qPCR: amplificación y análisis de productos de ADN</h1>
+
+    <p class="subtitulo">
+        Análisis de expresión génica mediante PCR cuantitativa en tiempo real
+    </p>
+
+    <div class="informacion">
+        <strong>Duración:</strong> 2 sesiones de laboratorio.<br>
+        <strong>Modalidad:</strong> Trabajo experimental y análisis de resultados.
     </div>
 
+    <h2>1. Objetivo</h2>
 
-    <!-- PIE DE PÁGINA -->
+    <p>
+        Realizar una reacción de PCR cuantitativa en tiempo real (RT-qPCR)
+        utilizando ADN complementario (cDNA), analizar las curvas de
+        amplificación y disociación, e identificar características de los
+        productos obtenidos mediante electroforesis en gel de agarosa.
+    </p>
 
-    <footer>
+    <h2>2. Fundamento teórico</h2>
 
-        Universidad Anáhuac México
+    <p>
+        La PCR cuantitativa en tiempo real (qPCR) es una técnica que permite
+        monitorear la amplificación de una secuencia específica de ADN durante
+        cada ciclo de reacción. Para estudiar la expresión génica, primero se
+        obtiene ADN complementario (cDNA) a partir de ARN mediante
+        retrotranscripción.
+    </p>
 
-        <br>
+    <p>
+        Durante la amplificación, la fluorescencia aumenta conforme se generan
+        productos de ADN. El análisis de las curvas de amplificación permite
+        evaluar el comportamiento de la reacción. Por otra parte, la curva de
+        disociación permite evaluar la presencia de productos con diferentes
+        temperaturas de fusión, lo que proporciona información sobre la
+        especificidad de la amplificación.
+    </p>
 
-        Facultad de Ciencias de la Salud
+    <p>
+        La electroforesis en gel de agarosa complementa este análisis al
+        permitir observar los productos de amplificación y estimar su tamaño
+        mediante comparación con un marcador molecular.
+    </p>
 
-        <br>
+    <h2>3. Materiales y reactivos</h2>
 
-        Licenciatura en Biotecnología | Laboratorio de Metabolómica
+    <h3>Materiales</h3>
 
-    </footer>
+    <ul>
+        <li>Microtubos para PCR.</li>
+        <li>Puntas para micropipeta con filtro.</li>
+        <li>Micropipetas.</li>
+        <li>Gradilla para microtubos.</li>
+        <li>Termociclador para PCR en tiempo real.</li>
+        <li>Equipo de electroforesis.</li>
+        <li>Fuente de poder.</li>
+        <li>Equipo de visualización de geles.</li>
+    </ul>
+
+    <h3>Reactivos</h3>
+
+    <ul>
+        <li>ADN complementario (cDNA).</li>
+        <li>Buffer o Master Mix para qPCR.</li>
+        <li>OligoMix a 2 µM.</li>
+        <li>Agua libre de nucleasas.</li>
+        <li>Marcador de peso molecular.</li>
+        <li>Agarosa.</li>
+        <li>Buffer de electroforesis.</li>
+        <li>Reactivo de tinción para ADN.</li>
+    </ul>
+
+    <h2>4. Procedimiento experimental</h2>
+
+    <h3>Sesión 1. Preparación de la reacción de RT-qPCR</h3>
+
+    <h3>4.1. Preparación de la dilución de cDNA</h3>
+
+    <p>
+        Preparar una dilución del cDNA para obtener una concentración de
+        trabajo de 50 ng/µL.
+    </p>
+
+    <div class="formula">
+        C₁ × V₁ = C₂ × V₂
+    </div>
+
+    <p>Donde:</p>
+
+    <ul>
+        <li><strong>C₁:</strong> Concentración inicial del cDNA.</li>
+        <li><strong>V₁:</strong> Volumen de cDNA necesario.</li>
+        <li><strong>C₂:</strong> Concentración final deseada (50 ng/µL).</li>
+        <li><strong>V₂:</strong> Volumen final de la dilución.</li>
+    </ul>
+
+    <div class="nota">
+        <strong>Nota:</strong> Calcular el volumen de cDNA y de agua necesario
+        de acuerdo con la concentración inicial de cada muestra. Homogeneizar
+        cuidadosamente.
+    </div>
+
+    <h3>4.2. Preparación de la reacción de RT-qPCR</h3>
+
+    <p>
+        Preparar la reacción de amplificación de acuerdo con los siguientes
+        componentes:
+    </p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Reactivo</th>
+                <th>Volumen por reacción</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>cDNA (50 ng/µL)</td>
+                <td>1 µL</td>
+            </tr>
+            <tr>
+                <td>Buffer / Master Mix</td>
+                <td>5 µL</td>
+            </tr>
+            <tr>
+                <td>OligoMix (2 µM)</td>
+                <td>1 µL</td>
+            </tr>
+            <tr>
+                <td>Agua libre de nucleasas</td>
+                <td>3 µL</td>
+            </tr>
+            <tr>
+                <th>Volumen final</th>
+                <th>10 µL</th>
+            </tr>
+        </tbody>
+    </table>
+
+    <ol>
+        <li>
+            Descongelar los reactivos y mantenerlos en frío durante la
+            preparación de las reacciones.
+        </li>
+        <li>
+            Preparar la mezcla de reacción de acuerdo con los volúmenes
+            indicados.
+        </li>
+        <li>
+            Homogeneizar cuidadosamente y distribuir en los tubos
+            correspondientes.
+        </li>
+        <li>
+            Agregar 1 µL de cDNA a cada reacción.
+        </li>
+        <li>
+            Cerrar los tubos y centrifugar brevemente para concentrar el
+            contenido en el fondo.
+        </li>
+        <li>
+            Colocar las reacciones en el equipo de PCR en tiempo real.
+        </li>
+    </ol>
+
+    <div class="nota">
+        <strong>Nota:</strong> Evitar la contaminación cruzada entre muestras.
+        Utilizar puntas nuevas para cada transferencia y mantener los reactivos
+        en condiciones adecuadas durante la preparación.
+    </div>
+
+    <h3>4.3. Programa de amplificación</h3>
+
+    <p>
+        Programar el equipo de PCR en tiempo real con las siguientes
+        condiciones:
+    </p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Etapa</th>
+                <th>Temperatura</th>
+                <th>Tiempo</th>
+                <th>Número de ciclos</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Desnaturalización inicial</td>
+                <td>95 °C</td>
+                <td>3 min</td>
+                <td>1</td>
+            </tr>
+            <tr>
+                <td>Desnaturalización</td>
+                <td>95 °C</td>
+                <td>10 s</td>
+                <td>50</td>
+            </tr>
+            <tr>
+                <td>Alineamiento</td>
+                <td>56 °C</td>
+                <td>26 s</td>
+                <td>50</td>
+            </tr>
+            <tr>
+                <td>Extensión</td>
+                <td>72 °C</td>
+                <td>15 s</td>
+                <td>50</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>4.4. Curva de disociación</h3>
+
+    <p>
+        Al finalizar la amplificación, realizar la curva de disociación para
+        evaluar el comportamiento térmico de los productos obtenidos.
+    </p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Parámetro</th>
+                <th>Condición</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Temperatura inicial</td>
+                <td>65 °C</td>
+            </tr>
+            <tr>
+                <td>Temperatura final</td>
+                <td>95 °C</td>
+            </tr>
+            <tr>
+                <td>Incremento</td>
+                <td>0.5 °C por ciclo</td>
+            </tr>
+            <tr>
+                <td>Tiempo por incremento</td>
+                <td>5 s</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="nota">
+        <strong>Nota:</strong> Guardar los archivos de resultados generados
+        por el equipo. Estos serán utilizados para el análisis de las curvas
+        de amplificación y disociación durante la segunda sesión.
+    </div>
+
+    <h3>Sesión 2. Análisis de resultados y electroforesis</h3>
+
+    <h3>4.5. Análisis de las curvas de amplificación y disociación</h3>
+
+    <p>
+        Analizar los resultados obtenidos durante la sesión anterior,
+        identificando las características principales de las curvas de
+        amplificación y disociación.
+    </p>
+
+    <ol>
+        <li>Identificar las curvas de amplificación obtenidas.</li>
+        <li>Observar el comportamiento de la fluorescencia durante los ciclos.</li>
+        <li>Identificar la temperatura de disociación de los productos.</li>
+        <li>Comparar los perfiles de disociación entre las muestras.</li>
+        <li>Registrar e interpretar los resultados.</li>
+    </ol>
+
+    <h3>4.6. Electroforesis en gel de agarosa al 3 %</h3>
+
+    <p>
+        Preparar un único gel de agarosa al 3 % para todo el grupo, con el
+        propósito de analizar los productos obtenidos mediante RT-qPCR y
+        complementar la interpretación de las curvas de disociación.
+    </p>
+
+    <p>
+        La preparación del gel se realizará siguiendo el protocolo disponible
+        en el siguiente recurso:
+    </p>
+
+    <a href="recursos/preparacion-geles.html" class="btn-geles"
+       target="_blank">
+        Consultar protocolo de preparación de geles de agarosa →
+    </a>
+
+    <ol>
+        <li>Preparar el gel de agarosa al 3 %.</li>
+        <li>Colocar el gel en la cámara de electroforesis.</li>
+        <li>Preparar las muestras de acuerdo con las indicaciones del profesor.</li>
+        <li>Cargar las muestras y el marcador de peso molecular.</li>
+        <li>Realizar la electroforesis bajo las condiciones indicadas por el profesor.</li>
+        <li>Visualizar y documentar los resultados obtenidos.</li>
+    </ol>
+
+    <div class="nota">
+        <strong>Importante:</strong> La electroforesis se utilizará como
+        complemento del análisis de la curva de disociación. La observación
+        de una banda del tamaño esperado no confirma por sí sola la identidad
+        de la secuencia amplificada.
+    </div>
+
+    <h2>5. Recurso audiovisual: análisis de curvas de RT-qPCR</h2>
+
+    <p>
+        Revisa el siguiente video como apoyo para comprender la construcción
+        e interpretación de las curvas de amplificación y disociación
+        mediante R.
+    </p>
+
+    <div class="video-container">
+        <iframe
+            src="https://www.youtube.com/embed/Ba5-qUjQLnE"
+            title="Construcción de curvas de amplificación y disociación en R"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen>
+        </iframe>
+    </div>
+
+    <h2>6. Resultados</h2>
+
+    <p>
+        Integrar los resultados obtenidos durante ambas sesiones en un
+        reporte que incluya:
+    </p>
+
+    <ol>
+        <li>Tabla con la composición de las reacciones de RT-qPCR.</li>
+        <li>Programa de amplificación utilizado.</li>
+        <li>Gráficas de las curvas de amplificación.</li>
+        <li>Gráficas de las curvas de disociación.</li>
+        <li>Imagen del gel de agarosa al 3 %.</li>
+        <li>Descripción e interpretación de los resultados.</li>
+    </ol>
+
+    <h2>7. Cuestionario</h2>
+
+    <ol>
+        <li>
+            ¿Cuál es la función del ADN complementario (cDNA) en una reacción
+            de RT-qPCR?
+        </li>
+        <li>
+            ¿Qué información proporciona una curva de amplificación?
+        </li>
+        <li>
+            ¿Qué es la temperatura de disociación (Tm)?
+        </li>
+        <li>
+            ¿Por qué es importante analizar la curva de disociación después
+            de la amplificación?
+        </li>
+        <li>
+            ¿Qué puede indicar la presencia de más de un pico en una curva
+            de disociación?
+        </li>
+        <li>
+            ¿Qué información proporciona la electroforesis en gel de agarosa?
+        </li>
+        <li>
+            ¿Por qué es conveniente complementar el análisis de la curva de
+            disociación con la electroforesis?
+        </li>
+    </ol>
+
+    <h2>8. Medidas de seguridad</h2>
+
+    <div class="seguridad">
+        <ul>
+            <li>Utilizar bata de laboratorio durante toda la práctica.</li>
+            <li>Usar guantes al manipular muestras y reactivos.</li>
+            <li>Evitar la contaminación de las muestras y reactivos.</li>
+            <li>Manipular los reactivos de acuerdo con sus fichas de seguridad.</li>
+            <li>
+                Seguir las indicaciones del profesor para el manejo del equipo
+                de electroforesis y visualización de geles.
+            </li>
+            <li>
+                No observar directamente fuentes de luz UV; utilizar el equipo
+                de protección correspondiente cuando aplique.
+            </li>
+        </ul>
+    </div>
+
+    <div class="pie-pagina">
+        <p>
+            Universidad Anáhuac México<br>
+            Licenciatura en Biotecnología<br>
+            Ciencias Ómicas: Metabolómica<br>
+            Dr. Manuel Lara Lozano
+        </p>
+    </div>
+
+</main>
 
 </body>
-
 </html>
