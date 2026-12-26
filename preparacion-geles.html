@@ -1,0 +1,493 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Elaboración de geles de agarosa</title>
+
+    <style>
+
+        :root {
+            --naranja: #FF5900;
+            --naranja-oscuro: #D94B00;
+            --gris: #555555;
+            --gris-claro: #F4F4F4;
+            --blanco: #FFFFFF;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            margin: 0;
+            background: #F5F6F8;
+            color: #333333;
+            line-height: 1.6;
+        }
+
+        header {
+            background: var(--blanco);
+            padding: 25px 20px;
+            border-bottom: 5px solid var(--naranja);
+            text-align: center;
+        }
+
+        header h1 {
+            color: var(--naranja);
+            margin: 0;
+            font-size: 28px;
+        }
+
+        header p {
+            color: var(--gris);
+            margin: 8px 0 0;
+        }
+
+        .contenedor {
+            max-width: 950px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .contenido {
+            background: var(--blanco);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+            margin-bottom: 25px;
+        }
+
+        h2 {
+            color: var(--naranja);
+            border-bottom: 2px solid #EEEEEE;
+            padding-bottom: 8px;
+            margin-top: 0;
+        }
+
+        h3 {
+            color: #444444;
+            margin-top: 22px;
+        }
+
+        .nota {
+            background: #FFF3EB;
+            border-left: 5px solid var(--naranja);
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+
+        .seguridad {
+            background: #FFF0F0;
+            border-left: 5px solid #C62828;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th {
+            background: var(--naranja);
+            color: white;
+            padding: 12px;
+            text-align: left;
+        }
+
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #DDDDDD;
+        }
+
+        tr:nth-child(even) {
+            background: #F8F8F8;
+        }
+
+        .formula {
+            background: var(--gris-claro);
+            padding: 18px;
+            border-radius: 6px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+
+        .botones {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 25px 0;
+        }
+
+        .boton {
+            display: inline-block;
+            background: var(--naranja);
+            color: white;
+            padding: 12px 20px;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .boton:hover {
+            background: var(--naranja-oscuro);
+        }
+
+        .boton-secundario {
+            background: #555555;
+        }
+
+        .boton-secundario:hover {
+            background: #333333;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #777777;
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            .contenido {
+                padding: 20px;
+            }
+
+            header h1 {
+                font-size: 23px;
+            }
+
+            table {
+                font-size: 13px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Elaboración de geles de agarosa</h1>
+    <p>Recurso complementario | Laboratorio de Biotecnología</p>
+</header>
+
+<div class="contenedor">
+
+    <div class="botones">
+        <a href="../practica-02.html" class="boton boton-secundario">
+            ← Regresar a la práctica
+        </a>
+    </div>
+
+    <!-- OBJETIVO -->
+
+    <section class="contenido">
+
+        <h2>1. Objetivo</h2>
+
+        <p>
+            Preparar geles de agarosa a diferentes concentraciones
+            para la separación y visualización de fragmentos de
+            ácidos nucleicos mediante electroforesis.
+        </p>
+
+    </section>
+
+    <!-- FUNDAMENTO -->
+
+    <section class="contenido">
+
+        <h2>2. Fundamento teórico</h2>
+
+        <p>
+            La agarosa es un polisacárido que forma una matriz
+            porosa al solidificarse. Esta matriz permite separar
+            fragmentos de ADN de acuerdo con su tamaño cuando
+            se someten a un campo eléctrico.
+        </p>
+
+        <p>
+            Durante la electroforesis, los fragmentos de ADN,
+            debido a su carga negativa, migran hacia el electrodo
+            positivo. Los fragmentos pequeños atraviesan con mayor
+            facilidad los poros del gel, por lo que generalmente
+            migran más rápido que los fragmentos grandes.
+        </p>
+
+        <p>
+            La concentración de agarosa determina el tamaño de
+            los poros del gel y, por lo tanto, influye en la
+            resolución de los fragmentos de ADN.
+        </p>
+
+    </section>
+
+    <!-- MATERIALES -->
+
+    <section class="contenido">
+
+        <h2>3. Materiales y reactivos</h2>
+
+        <h3>Materiales</h3>
+
+        <ul>
+            <li>Matraz Erlenmeyer o recipiente resistente al calor.</li>
+            <li>Balanza analítica.</li>
+            <li>Espátula.</li>
+            <li>Probeta graduada.</li>
+            <li>Micropipetas y puntas.</li>
+            <li>Cámara de electroforesis.</li>
+            <li>Charola y peine para gel.</li>
+            <li>Horno de microondas o sistema de calentamiento.</li>
+        </ul>
+
+        <h3>Reactivos</h3>
+
+        <ul>
+            <li>Agarosa.</li>
+            <li>Buffer de electroforesis (TAE o TBE).</li>
+            <li>Agua destilada, cuando corresponda a la preparación del buffer.</li>
+            <li>Colorante para ácidos nucleicos, según el protocolo de trabajo.</li>
+        </ul>
+
+    </section>
+
+    <!-- CONCENTRACIONES -->
+
+    <section class="contenido">
+
+        <h2>4. Concentraciones de agarosa</h2>
+
+        <p>
+            La concentración de agarosa se expresa como porcentaje
+            masa/volumen (% m/v), es decir, gramos de agarosa por
+            cada 100 mL de solución.
+        </p>
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Concentración</th>
+                    <th>Agarosa</th>
+                    <th>Volumen de buffer</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    <td>0.8 %</td>
+                    <td>0.40 g</td>
+                    <td>50 mL</td>
+                </tr>
+
+                <tr>
+                    <td>1.0 %</td>
+                    <td>0.50 g</td>
+                    <td>50 mL</td>
+                </tr>
+
+                <tr>
+                    <td>1.5 %</td>
+                    <td>0.75 g</td>
+                    <td>50 mL</td>
+                </tr>
+
+                <tr>
+                    <td>2.0 %</td>
+                    <td>1.00 g</td>
+                    <td>50 mL</td>
+                </tr>
+            </tbody>
+
+        </table>
+
+        <div class="nota">
+            <strong>Nota:</strong> Las cantidades de la tabla son
+            ejemplos para preparar 50 mL de gel. La concentración
+            debe seleccionarse de acuerdo con el tamaño de los
+            fragmentos de ADN que se desean separar.
+        </div>
+
+    </section>
+
+    <!-- CALCULO -->
+
+    <section class="contenido">
+
+        <h2>5. Cálculo de la concentración</h2>
+
+        <p>
+            Para calcular la cantidad de agarosa necesaria se
+            utiliza la siguiente relación:
+        </p>
+
+        <div class="formula">
+            Masa de agarosa (g) =
+            (% deseado × volumen en mL) / 100
+        </div>
+
+        <p><strong>Ejemplo:</strong></p>
+
+        <p>
+            Para preparar 50 mL de un gel al 1.5 %:
+        </p>
+
+        <div class="formula">
+            (1.5 × 50) / 100 = 0.75 g
+        </div>
+
+        <p>
+            Se requieren 0.75 g de agarosa para preparar
+            50 mL de solución al 1.5 %.
+        </p>
+
+    </section>
+
+    <!-- PROCEDIMIENTO -->
+
+    <section class="contenido">
+
+        <h2>6. Procedimiento general</h2>
+
+        <ol>
+
+            <li>
+                Pesar la cantidad de agarosa correspondiente
+                a la concentración deseada.
+            </li>
+
+            <li>
+                Colocar la agarosa en un matraz o recipiente
+                resistente al calor.
+            </li>
+
+            <li>
+                Agregar el volumen correspondiente de buffer
+                de electroforesis (TAE o TBE).
+            </li>
+
+            <li>
+                Calentar la mezcla utilizando un sistema de
+                calentamiento apropiado hasta disolver
+                completamente la agarosa. Evitar la ebullición
+                excesiva y vigilar continuamente el recipiente.
+            </li>
+
+            <li>
+                Dejar enfriar la solución hasta una temperatura
+                adecuada para su manipulación y vertido.
+            </li>
+
+            <li>
+                Agregar el colorante para ácidos nucleicos,
+                cuando corresponda, siguiendo las instrucciones
+                del fabricante.
+            </li>
+
+            <li>
+                Colocar el peine en la charola de electroforesis
+                y verter cuidadosamente la solución de agarosa.
+            </li>
+
+            <li>
+                Permitir que el gel solidifique completamente.
+            </li>
+
+            <li>
+                Retirar cuidadosamente el peine y colocar el gel
+                en la cámara de electroforesis.
+            </li>
+
+            <li>
+                Cubrir el gel con buffer de electroforesis
+                y proceder con la carga de las muestras.
+            </li>
+
+        </ol>
+
+        <div class="nota">
+            <strong>Importante:</strong> Utilizar el mismo tipo
+            de buffer para preparar el gel y para realizar la
+            electroforesis. Seguir las condiciones establecidas
+            en el protocolo experimental.
+        </div>
+
+    </section>
+
+    <!-- SEGURIDAD -->
+
+    <section class="contenido">
+
+        <h2>7. Consideraciones de seguridad</h2>
+
+        <div class="seguridad">
+
+            <ul>
+                <li>
+                    Utilizar bata, guantes y lentes de seguridad.
+                </li>
+
+                <li>
+                    Manipular con precaución la solución caliente
+                    de agarosa para evitar quemaduras.
+                </li>
+
+                <li>
+                    No cerrar herméticamente los recipientes
+                    durante el calentamiento.
+                </li>
+
+                <li>
+                    Consultar la ficha de seguridad del colorante
+                    utilizado.
+                </li>
+
+                <li>
+                    No manipular la cámara de electroforesis
+                    mientras se encuentre conectada a la fuente
+                    de poder.
+                </li>
+
+                <li>
+                    Disponer los residuos de acuerdo con las
+                    indicaciones institucionales.
+                </li>
+            </ul>
+
+        </div>
+
+    </section>
+
+    <!-- NAVEGACION -->
+
+    <div class="botones">
+
+        <a href="../practica-02.html" class="boton">
+            ← Regresar a la práctica de electroforesis
+        </a>
+
+    </div>
+
+</div>
+
+<footer>
+    Laboratorio de Biotecnología | Universidad Anáhuac México
+</footer>
+
+</body>
+</html>
