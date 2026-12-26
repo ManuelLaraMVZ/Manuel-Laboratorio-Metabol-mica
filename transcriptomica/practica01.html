@@ -1,693 +1,1174 @@
-
 <!DOCTYPE html>
 <html lang="es">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Práctica 01 - Extracción de ARN total</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <style>
+<meta name="description"
+content="Práctica 01. Extracción de ARN total. Manual de laboratorio de Ciencias Ómicas. Universidad Anáhuac México.">
 
-        :root {
-            --naranja: #FF5900;
-            --cafe: #6B3F23;
-            --fondo: #F7F7F7;
-            --texto: #333333;
-        }
+<title>Práctica 01 | Extracción de ARN total</title>
 
-        * {
-            box-sizing: border-box;
-        }
+<style>
 
-        body {
-            font-family: Arial, sans-serif;
-            background: var(--fondo);
-            color: var(--texto);
-            margin: 0;
-            line-height: 1.6;
-        }
+/* =========================================
+   COLORES INSTITUCIONALES
+========================================= */
 
-        /* ENCABEZADO INSTITUCIONAL */
+:root {
+    --naranja: #FF5900;
+    --naranja-oscuro: #C74600;
+    --cafe: #6B3F23;
+    --fondo: #F7F7F7;
+    --blanco: #FFFFFF;
+    --texto: #333333;
+    --gris: #666666;
+    --borde: #E8E1DA;
+}
 
-        header {
-            background: white;
-            color: var(--cafe);
-            padding: 30px 20px;
-            text-align: center;
-            border-bottom: 5px solid var(--naranja);
-        }
+/* =========================================
+   ESTILOS GENERALES
+========================================= */
 
-        .logo {
-            display: block;
-            max-width: 180px;
-            max-height: 150px;
-            width: auto;
-            height: auto;
-            margin: 0 auto 15px;
-            object-fit: contain;
-        }
+* {
+    box-sizing: border-box;
+}
 
-        header h1 {
-            color: var(--cafe);
-            font-size: 24px;
-            margin: 10px 0;
-        }
+html {
+    scroll-behavior: smooth;
+}
 
-        header h2 {
-            color: var(--cafe);
-            font-size: 19px;
-            border: none;
-            margin: 8px 0;
-            padding: 0;
-        }
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--fondo);
+    color: var(--texto);
+    line-height: 1.7;
+}
 
-        header h3 {
-            color: var(--cafe);
-            font-size: 16px;
-            margin: 8px 0;
-        }
+h1, h2, h3 {
+    line-height: 1.3;
+}
 
-        header p {
-            margin: 4px;
-        }
+a:focus-visible {
+    outline: 3px solid var(--naranja);
+    outline-offset: 4px;
+}
 
-        /* CONTENEDOR PRINCIPAL */
+/* =========================================
+   PORTADA INSTITUCIONAL
+========================================= */
 
-        .contenedor {
-            max-width: 900px;
-            margin: 35px auto;
-            padding: 35px;
-            background: white;
-            border-radius: 10px;
-            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
-        }
+.hero {
+    background: linear-gradient(
+        135deg,
+        #FFFFFF 0%,
+        #FFF0E6 100%
+    );
 
-        /* TÍTULOS */
+    padding: 40px 20px;
+    border-bottom: 5px solid var(--naranja);
+    text-align: center;
+}
 
-        h2 {
-            color: var(--cafe);
-            border-bottom: 2px solid var(--naranja);
-            padding-bottom: 8px;
-            margin-top: 30px;
-        }
+/* LOGOTIPO */
 
-        h3 {
-            color: var(--cafe);
-        }
+.logo-universidad {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 260px;
+    max-height: 120px;
+    object-fit: contain;
+    margin: 0 auto 25px;
+}
 
-        /* INFORMACIÓN GENERAL */
+/* ETIQUETA INSTITUCIONAL */
 
-        .informacion {
-            background: #FFF3EB;
-            padding: 18px;
-            border-left: 5px solid var(--naranja);
-            margin: 25px 0;
-            border-radius: 4px;
-        }
+.etiqueta {
+    display: inline-block;
+    background: #FFE4D3;
+    color: var(--cafe);
+    padding: 8px 18px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
 
-        /* NOTAS DEL PROCEDIMIENTO */
+/* TÍTULO */
 
-        .nota {
-            background: #FFF3EB;
-            border-left: 5px solid var(--naranja);
-            padding: 12px 16px;
-            margin: 12px 0;
-            border-radius: 4px;
-        }
+.hero h1 {
+    color: var(--cafe);
+    font-size: clamp(26px, 5vw, 40px);
+    margin: 20px auto 12px;
+    max-width: 850px;
+}
 
-        /* IMÁGENES DEL PROCEDIMIENTO */
+.hero .subtitulo {
+    color: var(--naranja-oscuro);
+    font-size: 19px;
+    font-weight: bold;
+    margin: 12px 0;
+}
 
-        .imagen-paso {
-            text-align: center;
-            margin: 15px auto;
-        }
+.hero .institucion {
+    color: var(--cafe);
+    font-size: 15px;
+    margin-top: 20px;
+}
 
-        .imagen-paso img {
-            display: block;
-            width: 100%;
-            max-width: 350px;
-            height: 175px;
-            object-fit: contain;
-            margin: 0 auto;
-            border-radius: 6px;
-        }
+/* =========================================
+   CONTENEDOR PRINCIPAL
+========================================= */
 
-        .imagen-paso figcaption {
-            font-size: 13px;
-            color: #666;
-            margin-top: 6px;
-        }
+.contenedor {
+    max-width: 1050px;
+    margin: 35px auto;
+    padding: 0 20px;
+}
 
-        /* FÓRMULAS */
+/* =========================================
+   NAVEGACIÓN
+========================================= */
 
-        .formula {
-            background: #F7F7F7;
-            border-left: 4px solid var(--cafe);
-            padding: 15px;
-            margin: 15px 0;
-            text-align: center;
-            font-weight: bold;
-        }
+.navegacion {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 25px 0;
+}
 
-        /* SEGURIDAD */
+.boton {
+    display: inline-block;
+    background: var(--cafe);
+    color: white;
+    text-decoration: none;
+    padding: 12px 22px;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 14px;
+    text-align: center;
+    transition: background 0.2s ease;
+}
 
-        .seguridad {
-            background: #FFF3EB;
-            border-left: 5px solid var(--naranja);
-            padding: 15px 20px;
-            margin: 20px 0;
-            border-radius: 4px;
-        }
+.boton:hover {
+    background: var(--naranja-oscuro);
+}
 
-        /* LISTAS */
+.boton-naranja {
+    background: var(--naranja-oscuro);
+}
 
-        li {
-            margin-bottom: 10px;
-        }
+.boton-naranja:hover {
+    background: var(--cafe);
+}
 
-        /* BOTONES */
+/* =========================================
+   INFORMACIÓN GENERAL
+========================================= */
 
-        .boton-menu,
-        .btn-geles,
-        button {
-            display: inline-block;
-            background: var(--naranja);
-            color: white;
-            text-decoration: none;
-            padding: 12px 22px;
-            border-radius: 5px;
-            font-size: 15px;
-            font-weight: bold;
-            border: none;
-            cursor: pointer;
-            transition: background 0.3s ease;
-        }
+.datos-generales {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(190px, 1fr)
+    );
+    gap: 15px;
+    margin: 25px 0 35px;
+}
 
-        .boton-menu {
-            background: var(--cafe);
-            margin-bottom: 25px;
-        }
+.dato {
+    background: white;
+    padding: 20px;
+    border: 1px solid var(--borde);
+    border-top: 4px solid var(--naranja);
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.04);
+}
 
-        .boton-menu:hover {
-            background: var(--naranja);
-        }
+.dato span {
+    display: block;
+    color: var(--gris);
+    font-size: 13px;
+    margin-bottom: 8px;
+}
 
-        .btn-geles {
-            margin: 12px 0;
-        }
+.dato strong {
+    color: var(--cafe);
+    font-size: 16px;
+}
 
-        .btn-geles:hover,
-        button:hover {
-            background: #D94D00;
-        }
+/* =========================================
+   SECCIONES
+========================================= */
 
-        /* PIE DE PÁGINA */
+.seccion {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    border: 1px solid var(--borde);
+    margin-bottom: 25px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+}
 
-        footer {
-            text-align: center;
-            color: #777;
-            padding: 25px;
-            font-size: 13px;
-        }
+.seccion h2 {
+    color: var(--cafe);
+    border-bottom: 3px solid var(--naranja);
+    padding-bottom: 12px;
+    margin-top: 0;
+    font-size: 23px;
+}
 
-        /* ADAPTACIÓN A CELULARES */
+.seccion h3 {
+    color: var(--cafe);
+    margin-top: 25px;
+    font-size: 19px;
+}
 
-        @media (max-width: 600px) {
+/* =========================================
+   PROCEDIMIENTO
+========================================= */
 
-            .contenedor {
-                margin: 15px;
-                padding: 20px;
-            }
+.etapa {
+    background: #FFF8F3;
+    border-left: 5px solid var(--naranja);
+    padding: 20px;
+    border-radius: 8px;
+    margin: 25px 0;
+}
 
-            header h1 {
-                font-size: 20px;
-            }
+.etapa h3 {
+    margin-top: 0;
+}
 
-            .logo {
-                max-width: 140px;
-            }
+.etapa ol {
+    padding-left: 25px;
+}
 
-            .boton-menu,
-            .btn-geles {
-                display: block;
-                text-align: center;
-            }
+.etapa li {
+    margin-bottom: 15px;
+}
 
-        }
+/* =========================================
+   NOTAS
+========================================= */
 
-        /* IMPRESIÓN */
+.nota {
+    background: #FFF3EB;
+    border-left: 5px solid var(--naranja);
+    padding: 16px 20px;
+    border-radius: 6px;
+    margin: 20px 0;
+}
 
-        @media print {
+.nota strong {
+    color: var(--cafe);
+}
 
-            body {
-                background: white;
-            }
+/* =========================================
+   FÓRMULAS
+========================================= */
 
-            .contenedor {
-                box-shadow: none;
-                margin: 0;
-                max-width: 100%;
-            }
+.formula {
+    background: #F3F4F6;
+    border-left: 4px solid var(--cafe);
+    padding: 20px;
+    margin: 20px 0;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 18px;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
 
-            button,
-            .boton-menu,
-            .btn-geles,
-            footer {
-                display: none;
-            }
+/* =========================================
+   IMÁGENES
+========================================= */
 
-        }
+.imagen-paso {
+    margin: 25px auto;
+    max-width: 650px;
+    text-align: center;
+}
 
-    </style>
+.imagen-paso img {
+    display: block;
+    width: 100%;
+    max-height: 420px;
+    object-fit: contain;
+    background: #F8F8F8;
+    border: 1px solid var(--borde);
+    border-radius: 10px;
+    padding: 8px;
+}
+
+.imagen-paso figcaption {
+    color: var(--gris);
+    font-size: 13px;
+    font-style: italic;
+    margin-top: 10px;
+}
+
+/* =========================================
+   RECURSO COMPLEMENTARIO
+========================================= */
+
+.recurso {
+    background: #FFF3EB;
+    border: 1px solid #FFD8C2;
+    border-radius: 12px;
+    padding: 25px;
+    margin: 30px 0;
+    text-align: center;
+}
+
+.recurso h3 {
+    color: var(--cafe);
+    margin-top: 0;
+}
+
+.recurso p {
+    margin-bottom: 20px;
+}
+
+/* =========================================
+   CUESTIONARIO
+========================================= */
+
+.cuestionario {
+    counter-reset: pregunta;
+    list-style: none;
+    padding: 0;
+}
+
+.cuestionario li {
+    counter-increment: pregunta;
+    background: #FFF8F3;
+    border-left: 4px solid var(--naranja);
+    border-radius: 7px;
+    padding: 15px 18px;
+    margin-bottom: 12px;
+}
+
+.cuestionario li::before {
+    content: counter(pregunta) ". ";
+    color: var(--naranja-oscuro);
+    font-weight: bold;
+}
+
+/* =========================================
+   SEGURIDAD
+========================================= */
+
+.seguridad {
+    background: #FFF0F0;
+    border-left: 5px solid #C62828;
+    padding: 20px;
+    border-radius: 8px;
+}
+
+.seguridad li {
+    margin-bottom: 10px;
+}
+
+/* =========================================
+   PIE DE PÁGINA
+========================================= */
+
+footer {
+    background: white;
+    text-align: center;
+    padding: 30px 20px;
+    color: var(--gris);
+    font-size: 14px;
+    border-top: 3px solid var(--naranja);
+}
+
+/* =========================================
+   DISEÑO RESPONSIVO
+========================================= */
+
+@media (max-width: 600px) {
+
+    .hero {
+        padding: 30px 15px;
+    }
+
+    .logo-universidad {
+        max-width: 200px;
+        max-height: 95px;
+    }
+
+    .contenedor {
+        margin: 20px auto;
+        padding: 0 15px;
+    }
+
+    .seccion {
+        padding: 20px;
+    }
+
+    .datos-generales {
+        grid-template-columns: 1fr;
+    }
+
+    .boton {
+        width: 100%;
+    }
+
+    .etapa {
+        padding: 15px;
+    }
+
+}
+
+/* =========================================
+   IMPRESIÓN
+========================================= */
+
+@media print {
+
+    body {
+        background: white;
+    }
+
+    .contenedor {
+        max-width: 100%;
+        margin: 0;
+    }
+
+    .navegacion,
+    footer {
+        display: none;
+    }
+
+    .seccion {
+        box-shadow: none;
+        break-inside: auto;
+    }
+
+    .dato,
+    .nota,
+    .formula,
+    .imagen-paso {
+        break-inside: avoid;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    .boton {
+        transition: none;
+    }
+
+}
+
+</style>
 
 </head>
 
+
 <body>
 
-    <!-- ENCABEZADO INSTITUCIONAL -->
+<!-- =========================================
+     PORTADA INSTITUCIONAL
+========================================= -->
 
-    <header>
+<header class="hero">
 
-        <img src="logo-anahuac.png"
-             alt="Logotipo Universidad Anáhuac México"
-             class="logo">
+<img
+    src="logo-anahuac.png"
+    alt="Logotipo Universidad Anáhuac México"
+    class="logo-universidad"
+>
 
-        <h1>Universidad Anáhuac México</h1>
+<span class="etiqueta">
+    UNIVERSIDAD ANÁHUAC MÉXICO
+</span>
 
-        <h1>Facultad de Ciencias de la Salud</h1>
+<h1>
+    Práctica 01
+    <br>
+    Extracción de ARN total
+</h1>
 
-        <h1>Licenciatura en Biotecnología</h1>
+<p class="subtitulo">
+    Transcriptómica
+</p>
 
-        <h2>MANUAL DE PRÁCTICAS DE LABORATORIO</h2>
+<p class="institucion">
+    Facultad de Ciencias de la Salud
+    <br>
+    Licenciatura en Biotecnología
+    <br>
+    Ciencias Ómicas: Metabolómica
+    <br>
+    Dr. Manuel Lara Lozano
+</p>
 
-        <h2>Ciencias Ómicas: Metabolómica</h2>
+</header>
 
-        <h3>Dr. Manuel Lara Lozano</h3>
 
-    </header>
+<main class="contenedor">
 
+<!-- =========================================
+     NAVEGACIÓN SUPERIOR
+========================================= -->
 
-    <!-- CONTENIDO DE LA PRÁCTICA -->
+<nav class="navegacion" aria-label="Navegación de la práctica">
 
-    <div class="contenedor">
+<a href="../index.html" class="boton">
+    ← Regresar al menú principal
+</a>
 
-        <a href="../index.html" class="boton-menu">
-            ← Regresar al menú principal
-        </a>
+<a href="#procedimiento" class="boton boton-naranja">
+    Consultar procedimiento ↓
+</a>
 
-        <div id="practica">
+<a href="#resultados" class="boton">
+    Registro de resultados ↓
+</a>
 
-            <h2>Práctica 01</h2>
+</nav>
 
-            <h2>Extracción de ARN total</h2>
 
+<!-- =========================================
+     INFORMACIÓN GENERAL
+========================================= -->
 
-            <!-- INFORMACIÓN GENERAL -->
+<div class="datos-generales">
 
-            <div class="informacion">
+<div class="dato">
+<span>Duración total</span>
+<strong>2 sesiones de 1.5 horas</strong>
+</div>
 
-                <strong>Duración total:</strong> Dos sesiones de 1.5 horas<br>
-                <strong>Sesión 1:</strong> Extracción de ARN total<br>
-                <strong>Sesión 2:</strong> Cuantificación e integridad <br>
-                <strong>Tipo de práctica:</strong> Experimental<br>
-                <strong>Muestra:</strong> Tejido de rata
+<div class="dato">
+<span>Sesión 1</span>
+<strong>Extracción de ARN total</strong>
+</div>
 
-            </div>
+<div class="dato">
+<span>Sesión 2</span>
+<strong>Cuantificación e integridad</strong>
+</div>
 
+<div class="dato">
+<span>Tipo de práctica</span>
+<strong>Experimental</strong>
+</div>
 
-            <!-- OBJETIVO -->
+<div class="dato">
+<span>Muestra</span>
+<strong>Tejido de rata</strong>
+</div>
 
-            <h2>1. Objetivo</h2>
+</div>
 
-            <p>
-                Obtener ARN total a partir de una muestra de tejido biológico
-                mediante un procedimiento de extracción y purificación, con la
-                finalidad de recuperar material genético de calidad e integridad
-                adecuadas para su posterior análisis molecular.
-            </p>
 
+<!-- =========================================
+     1. OBJETIVO
+========================================= -->
 
-            <!-- FUNDAMENTO -->
+<section class="seccion" id="objetivo">
 
-            <h2>2. Fundamento teórico</h2>
+<h2>1. Objetivo</h2>
 
-            <p>
-                La extracción de ARN total es un procedimiento que permite obtener
-                las diferentes moléculas de ARN presentes en una muestra biológica.
-                Para ello, se realiza la ruptura de las células y la liberación de
-                su contenido, seguida de la separación y purificación del ARN mediante
-                reactivos específicos.
-            </p>
+<p>
+Obtener ARN total a partir de una muestra de tejido biológico
+mediante un procedimiento de extracción y purificación, con la
+finalidad de recuperar material genético de calidad e integridad
+adecuadas para su posterior análisis molecular.
+</p>
 
+</section>
 
-            <!-- MATERIALES -->
 
-            <h2>3. Materiales y reactivos</h2>
+<!-- =========================================
+     2. FUNDAMENTO TEÓRICO
+========================================= -->
 
-            <h3>Material biológico</h3>
+<section class="seccion" id="fundamento">
 
-            <ul>
-                <li>Tejido de rata.</li>
-            </ul>
+<h2>2. Fundamento teórico</h2>
 
-            <h3>Reactivos</h3>
+<p>
+La extracción de ARN total es un procedimiento que permite obtener
+las diferentes moléculas de ARN presentes en una muestra biológica.
+Para ello, se realiza la ruptura de las células y la liberación
+de su contenido, seguida de la separación y purificación del ARN
+mediante reactivos específicos.
+</p>
 
-            <ul>
-                <li>TRIzol.</li>
-                <li>Cloroformo.</li>
-                <li>Isopropanol.</li>
-                <li>Etanol al 70–75 % grado biología molecular.</li>
-                <li>Agua grado biología molecular (GBM).</li>
-            </ul>
+</section>
 
-            <h3>Material y equipo</h3>
 
-            <ul>
-                <li>Tubos de microcentrífuga de 1.5 mL y 200 µL.</li>
-                <li>Micropipetas y puntas.</li>
-                <li>Pistilo para disgregación de tejidos.</li>
-                <li>Mortero previamente congelado.</li>
-                <li>Vórtex.</li>
-                <li>Centrífuga refrigerada.</li>
-                <li>Espectrofotómetro digital.</li>
-                <li>Equipo para electroforesis en gel de agarosa.</li>
-                <li>Equipo de protección personal.</li>
-            </ul>
-
-
-            <!-- PROCEDIMIENTO -->
-
-            <h2>4. Procedimiento</h2>
-
-            <ol>
-
-                <li>
-                    Anotar qué tejido les tocó: __________.
-                </li>
-
-                <li>
-                    Encender la centrífuga con refrigeración, cerrarla y programar
-                    que esté a 4 °C.
-                </li>
-
-                <li>
-                    Si el tejido es suave y viene en TRIzol, disgregar con un pistilo.
-                    Si el tejido es fibroso, utilizar un mortero previamente congelado.
-                </li>
-
-                <li>
-                    Adicionar 800 µL de TRIzol.
-                </li>
-
-                <li>
-                    Homogeneizar por pipeteo o mediante vórtex.
-                </li>
-
-                <li>
-                    Centrifugar a 8,000 rpm por 2 min y recuperar el sobrenadante
-                    en un tubo nuevo de 1.5 mL.
-                </li>
-
-                <li>
-                    Adicionar TRIzol suficiente para llevar a un volumen final de 1 mL.
-                </li>
-
-                <li>
-                    Adicionar 200 µL de cloroformo y homogenizar vigorosamente
-                    con la mano.
-                </li>
-
-                <li>
-                    Incubar 3 min a temperatura ambiente.
-
-                    <div class="nota">
-                        <strong>Nota:</strong> La última muestra pone el tiempo.
-                    </div>
-                </li>
-
-                <li>
-                    Centrifugar a 12,000 rpm por 12 min a 4 °C.
-
-                    <div class="nota">
-                        <strong>Nota:</strong> Mientras se centrifuga la muestra,
-                        rotular un tubo nuevo de 1.5 mL con el siguiente código:
-                        en la parte superior Rno_TEJIDO_ARNt; y en la parte lateral:
-                        Rno_TEJIDO_ARNt y Mtb-P1-INICIALES DEL EQUIPO.
-                        Sellar la parte lateral con cinta adhesiva.
-                    </div>
-                </li>
-
-                <li>
-                    Recuperar la fase acuosa en el tubo nuevo (fase superior clara).
-
-                    <figure class="imagen-paso">
-
-                        <img src="Fases ARNt.png"
-                             alt="Fases de extracción de ARN">
-
-                        <figcaption>
-                            Figura 1. Fases acuosa, interfase y fase orgánica
-                            (de arriba hacia abajo).
-                        </figcaption>
-
-                    </figure>
-                </li>
-
-                <li>
-                    Adicionar 500 µL de isopropanol y mezclar de 6 a 8 veces
-                    por inversión suave.
-
-                    <div class="nota">
-                        <strong>Nota:</strong> Durante las primeras tres inversiones,
-                        se pueden observar unos hilos formados por el ARN y las sales.
-                    </div>
-                </li>
-
-                <li>
-                    Colocar la muestra en la centrífuga fría por 4 min.
-                </li>
-
-                <li>
-                    Centrifugar a 12,000 rpm por 8 min a 4 °C.
-
-                    <div class="nota">
-                        <strong>Nota:</strong> Verificar si se formó el pellet.
-                    </div>
-                </li>
-
-                <li>
-                    Descartar el sobrenadante por decantación, procurando no perder
-                    de vista el pellet.
-                </li>
-
-                <li>
-                    Adicionar 1 mL de etanol al 70–75 % GBM (grado biología molecular).
-
-                    <div class="nota">
-                        <strong>Nota:</strong> Es un punto de pausa. Se puede almacenar
-                        la muestra en congelación a -20 o -80 °C, dependiendo del
-                        tiempo de almacenamiento.
-                    </div>
-                </li>
-
-                <li>
-                    Dar un golpe de vórtex para desprender el pellet.
-
-                    <div class="nota">
-                        <strong>Nota:</strong> Procurar no excederse para evitar
-                        que se disgregue el pellet.
-                    </div>
-                </li>
-
-                <li>
-                    Centrifugar a 7,500 rpm por 5 min; puede ser a temperatura ambiente.
-                </li>
-
-                <li>
-                    Descartar el sobrenadante por decantación.
-
-                    <div class="nota">
-                        <strong>Nota:</strong> En este punto, no perder de vista
-                        el pellet porque puede desprenderse y eliminarse por error.
-                    </div>
-                </li>
-
-                <li>
-                    Adicionar agua GBM, resuspender suavemente por pipeteo y,
-                    si no se utiliza, almacenar a -80 °C hasta su uso.
-
-                    <div class="nota">
-                        <strong>Nota:</strong> La cantidad de agua GBM dependerá
-                        del tamaño del pellet.
-                    </div>
-                </li>
-
-                <li>
-                    En un tubo de 200 µL, realizar una dilución 1:10 en un volumen
-                    final de 30 µL y etiquetarlo con las iniciales del equipo.
-                </li>
+<!-- =========================================
+     3. MATERIALES Y REACTIVOS
+========================================= -->
 
-                <li>
-                    Realizar la lectura de la concentración y pureza del material
-                    genético obtenido mediante espectrofotometría digital.
+<section class="seccion" id="materiales">
 
-                    <div class="nota">
-                        <strong>Nota:</strong> Asegurarse de seleccionar el modo
-                        de lectura para ARN (factor de conversión 40).
-                    </div>
-                </li>
+<h2>3. Materiales y reactivos</h2>
 
-                <li>
-                    Realizar los cálculos para las concentraciones de 500, 1000 y 2000 ng
-                    y realizar el corrimiento electroforético en un gel de agarosa al 1 %.
+<h3>Material biológico</h3>
 
-                    <div class="formula">
-                        Concentración deseada (ng) / Concentración de la muestra (ng/µL)
-                        = Volumen a tomar (µL)
-                    </div>
+<ul>
+<li>Tejido de rata.</li>
+</ul>
 
-                    <div class="nota">
-                        <strong>Nota:</strong> Preparar las muestras para cargar en el gel
-                        colocando el volumen necesario, aproximadamente 2 µL de buffer
-                        de carga y llevar a un volumen de 20 µL con TAE de la cámara
-                        de electroforesis.
-                    </div>
+<h3>Reactivos</h3>
 
-                    <div class="nota">
-                        <strong>Nota:</strong> En una gradilla para tubos de 200 µL,
-                        colocar Parafilm (la mitad de un cuadro) y presionar sobre
-                        los agujeros para formar pozos donde preparar la muestra.
-                    </div>
-                </li>
+<ul>
+<li>TRIzol.</li>
+<li>Cloroformo.</li>
+<li>Isopropanol.</li>
+<li>Etanol al 70–75 % grado biología molecular.</li>
+<li>Agua grado biología molecular (GBM).</li>
+</ul>
 
-            </ol>
+<h3>Material y equipo</h3>
 
+<ul>
+<li>Tubos de microcentrífuga de 1.5 mL y 200 µL.</li>
+<li>Micropipetas y puntas.</li>
+<li>Pistilo para disgregación de tejidos.</li>
+<li>Mortero previamente congelado.</li>
+<li>Vórtex.</li>
+<li>Centrífuga refrigerada.</li>
+<li>Espectrofotómetro digital.</li>
+<li>Equipo para electroforesis en gel de agarosa.</li>
+<li>Equipo de protección personal.</li>
+</ul>
 
-            <!-- BOTÓN AL RECURSO COMPLEMENTARIO -->
+</section>
 
-            <a href="recursos/preparacion-geles.html" class="btn-geles">
-                Protocolo de elaboración de geles de agarosa →
-            </a>
 
+<!-- =========================================
+     4. PROCEDIMIENTO
+========================================= -->
 
-            <!-- RESULTADOS -->
+<section class="seccion" id="procedimiento">
 
-            <h2>5. Registro de resultados</h2>
+<h2>4. Procedimiento experimental</h2>
 
-            <p>
-                Registrar el volumen obtenido, la concentración de ARN,
-                los valores de pureza (A260/A280 y A260/A230), las
-                características del material obtenido y las observaciones
-                del procedimiento.
-            </p>
 
-            <p>
-                Tomar captura de la evidencia visual de la integridad del gel.
-                Pegar la imagen impresa en la bitácora. Asegurarse de que la imagen
-                tenga la calidad adecuada para su posterior edición.
-            </p>
+<!-- ETAPA 1 -->
 
+<div class="etapa">
 
-            <!-- CUESTIONARIO -->
+<h3>4.1. Preparación y homogeneización de la muestra</h3>
 
-            <h2>6. Cuestionario</h2>
+<ol>
 
-            <ol>
+<li>
+Anotar qué tejido les tocó: __________.
+</li>
 
-                <li>
-                    ¿Cuál es la función del TRIzol durante la extracción de ARN?
-                </li>
+<li>
+Encender la centrífuga con refrigeración,
+cerrarla y programar que esté a 4 °C.
+</li>
 
-                <li>
-                    ¿Cuál es la función del cloroformo en el proceso de separación
-                    de las fases?
-                </li>
+<li>
+Si el tejido es suave y viene en TRIzol,
+disgregar con un pistilo.
+Si el tejido es fibroso, utilizar un mortero
+previamente congelado.
+</li>
 
-                <li>
-                    ¿Por qué se utiliza isopropanol durante la extracción de ARN?
-                </li>
+<li>
+Adicionar 800 µL de TRIzol.
+</li>
 
-                <li>
-                    ¿Qué indican los valores de absorbancia A260/A280 y A260/A230?
-                </li>
+<li>
+Homogeneizar por pipeteo o mediante vórtex.
+</li>
 
-                <li>
-                    ¿Por qué es importante evitar la degradación del ARN durante
-                    el procedimiento?
-                </li>
+<li>
+Centrifugar a 8,000 rpm por 2 min
+y recuperar el sobrenadante
+en un tubo nuevo de 1.5 mL.
+</li>
 
-                <li>
-                    ¿Cuál es la utilidad de realizar una electroforesis en gel
-                    de agarosa para evaluar el ARN obtenido?
-                </li>
+<li>
+Adicionar TRIzol suficiente para llevar
+a un volumen final de 1 mL.
+</li>
 
-            </ol>
+</ol>
 
+</div>
 
-            <!-- SEGURIDAD -->
 
-            <h2>7. Consideraciones de seguridad</h2>
+<!-- ETAPA 2 -->
 
-            <div class="seguridad">
+<div class="etapa">
 
-                <ul>
+<h3>4.2. Separación de fases</h3>
 
-                    <li>
-                        Utilizar bata, guantes y lentes de seguridad durante
-                        todo el procedimiento.
-                    </li>
+<ol start="8">
 
-                    <li>
-                        Evitar hablar durante la manipulación de la muestra.
-                    </li>
+<li>
+Adicionar 200 µL de cloroformo
+y homogenizar vigorosamente con la mano.
+</li>
 
-                    <li>
-                        Manipular cuidadosamente los solventes para evitar
-                        salpicaduras y derrames.
-                    </li>
+<li>
+Incubar 3 min a temperatura ambiente.
 
-                    <li>
-                        Manejar el TRIzol y el cloroformo de acuerdo con sus
-                        fichas de datos de seguridad y las indicaciones
-                        institucionales, utilizando las condiciones de
-                        ventilación y protección adecuadas.
-                    </li>
+<div class="nota">
+<strong>Nota:</strong>
+La última muestra pone el tiempo.
+</div>
 
-                    <li>
-                        Disponer los residuos químicos y biológicos de acuerdo
-                        con las indicaciones institucionales.
-                    </li>
+</li>
 
-                </ul>
+<li>
+Centrifugar a 12,000 rpm por 12 min a 4 °C.
 
-            </div>
+<div class="nota">
+<strong>Nota:</strong>
+Mientras se centrifuga la muestra,
+rotular un tubo nuevo de 1.5 mL
+con el siguiente código:
 
-        </div>
+<br><br>
 
-        <hr>
+Parte superior:
+<strong>Rno_TEJIDO_ARNt</strong>
 
-    </div>
+<br>
 
+Parte lateral:
+<strong>Rno_TEJIDO_ARNt</strong>
 
-<!-- PIE DE PÁGINA -->
+<br>
+
+<strong>Mtb-P1-INICIALES DEL EQUIPO</strong>
+
+<br><br>
+
+Sellar la parte lateral con cinta adhesiva.
+</div>
+
+</li>
+
+<li>
+Recuperar la fase acuosa
+en el tubo nuevo (fase superior clara).
+
+<figure class="imagen-paso">
+
+<img
+    src="Fases ARNt.png"
+    alt="Fases de extracción de ARN"
+    loading="lazy"
+>
+
+<figcaption>
+Figura 1. Fase acuosa, interfase
+y fase orgánica, de arriba hacia abajo.
+</figcaption>
+
+</figure>
+
+</li>
+
+</ol>
+
+</div>
+
+
+<!-- ETAPA 3 -->
+
+<div class="etapa">
+
+<h3>4.3. Precipitación y lavado del ARN</h3>
+
+<ol start="12">
+
+<li>
+Adicionar 500 µL de isopropanol
+y mezclar de 6 a 8 veces
+por inversión suave.
+
+<div class="nota">
+<strong>Nota:</strong>
+Durante las primeras tres inversiones,
+se pueden observar unos hilos
+formados por el ARN y las sales.
+</div>
+
+</li>
+
+<li>
+Colocar la muestra en la centrífuga fría por 4 min.
+</li>
+
+<li>
+Centrifugar a 12,000 rpm por 8 min a 4 °C.
+
+<div class="nota">
+<strong>Nota:</strong>
+Verificar si se formó el pellet.
+</div>
+
+</li>
+
+<li>
+Descartar el sobrenadante por decantación,
+procurando no perder de vista el pellet.
+</li>
+
+<li>
+Adicionar 1 mL de etanol al 70–75 %
+grado biología molecular.
+
+<div class="nota">
+<strong>Nota:</strong>
+Es un punto de pausa.
+Se puede almacenar la muestra
+en congelación a -20 o -80 °C,
+dependiendo del tiempo de almacenamiento.
+</div>
+
+</li>
+
+<li>
+Dar un golpe de vórtex
+para desprender el pellet.
+
+<div class="nota">
+<strong>Nota:</strong>
+Procurar no excederse para evitar
+que se disgregue el pellet.
+</div>
+
+</li>
+
+<li>
+Centrifugar a 7,500 rpm por 5 min;
+puede ser a temperatura ambiente.
+</li>
+
+<li>
+Descartar el sobrenadante por decantación.
+
+<div class="nota">
+<strong>Nota:</strong>
+No perder de vista el pellet,
+porque puede desprenderse
+y eliminarse por error.
+</div>
+
+</li>
+
+<li>
+Adicionar agua GBM,
+resuspender suavemente por pipeteo
+y, si no se utiliza,
+almacenar a -80 °C hasta su uso.
+
+<div class="nota">
+<strong>Nota:</strong>
+La cantidad de agua GBM dependerá
+del tamaño del pellet.
+</div>
+
+</li>
+
+</ol>
+
+</div>
+
+
+<!-- ETAPA 4 -->
+
+<div class="etapa">
+
+<h3>4.4. Cuantificación e integridad del ARN</h3>
+
+<ol start="21">
+
+<li>
+En un tubo de 200 µL,
+realizar una dilución 1:10
+en un volumen final de 30 µL
+y etiquetarlo con las iniciales del equipo.
+</li>
+
+<li>
+Realizar la lectura de la concentración
+y pureza del material genético obtenido
+mediante espectrofotometría digital.
+
+<div class="nota">
+<strong>Nota:</strong>
+Seleccionar el modo de lectura para ARN
+(factor de conversión 40).
+</div>
+
+</li>
+
+<li>
+Realizar los cálculos para preparar
+500, 1000 y 2000 ng de ARN
+y realizar el corrimiento electroforético
+en un gel de agarosa al 1 %.
+
+<div class="formula">
+
+Volumen (µL) =
+Masa deseada (ng) /
+Concentración de ARN (ng/µL)
+
+</div>
+
+<div class="nota">
+
+<strong>Nota:</strong>
+
+Preparar las muestras para cargar
+en el gel colocando el volumen necesario,
+aproximadamente 2 µL de buffer de carga
+y completar hasta 20 µL con TAE
+de la cámara de electroforesis.
+
+</div>
+
+<div class="nota">
+
+<strong>Nota:</strong>
+
+En una gradilla para tubos de 200 µL,
+colocar Parafilm (la mitad de un cuadro)
+y presionar sobre los agujeros
+para formar pozos donde preparar la muestra.
+
+</div>
+
+</li>
+
+</ol>
+
+</div>
+
+</section>
+
+
+<!-- =========================================
+     RECURSO COMPLEMENTARIO
+========================================= -->
+
+<div class="recurso">
+
+<h3>
+    Recurso complementario
+</h3>
+
+<p>
+Consulta el procedimiento para preparar
+geles de agarosa y realizar
+la electroforesis de ácidos nucleicos.
+</p>
+
+<a
+    href="recursos/preparacion-geles.html"
+    class="boton boton-naranja"
+>
+    Consultar elaboración de geles de agarosa →
+</a>
+
+</div>
+
+
+<!-- =========================================
+     5. RESULTADOS
+========================================= -->
+
+<section class="seccion" id="resultados">
+
+<h2>5. Registro de resultados</h2>
+
+<p>
+Registrar los siguientes datos experimentales:
+</p>
+
+<ul>
+
+<li>Volumen final de ARN obtenido.</li>
+
+<li>Concentración de ARN (ng/µL).</li>
+
+<li>Relación de absorbancia A260/A280.</li>
+
+<li>Relación de absorbancia A260/A230.</li>
+
+<li>Características del material obtenido.</li>
+
+<li>Observaciones durante el procedimiento.</li>
+
+</ul>
+
+<p>
+Tomar una captura de la evidencia visual
+de la integridad del ARN en el gel.
+Pegar la imagen impresa en la bitácora.
+Asegurarse de que la imagen tenga
+la calidad adecuada para su posterior edición.
+</p>
+
+</section>
+
+
+<!-- =========================================
+     6. CUESTIONARIO
+========================================= -->
+
+<section class="seccion" id="cuestionario">
+
+<h2>6. Cuestionario</h2>
+
+<ol class="cuestionario">
+
+<li>
+¿Cuál es la función del TRIzol
+durante la extracción de ARN?
+</li>
+
+<li>
+¿Cuál es la función del cloroformo
+en el proceso de separación de las fases?
+</li>
+
+<li>
+¿Por qué se utiliza isopropanol
+durante la extracción de ARN?
+</li>
+
+<li>
+¿Qué indican los valores de absorbancia
+A260/A280 y A260/A230?
+</li>
+
+<li>
+¿Por qué es importante evitar
+la degradación del ARN
+durante el procedimiento?
+</li>
+
+<li>
+¿Cuál es la utilidad de realizar
+una electroforesis en gel de agarosa
+para evaluar el ARN obtenido?
+</li>
+
+</ol>
+
+</section>
+
+
+<!-- =========================================
+     7. SEGURIDAD
+========================================= -->
+
+<section class="seccion" id="seguridad">
+
+<h2>7. Consideraciones de seguridad</h2>
+
+<div class="seguridad">
+
+<ul>
+
+<li>
+Utilizar bata, guantes y lentes de seguridad
+durante todo el procedimiento.
+</li>
+
+<li>
+Evitar hablar durante la manipulación de la muestra.
+</li>
+
+<li>
+Manipular cuidadosamente los solventes
+para evitar salpicaduras y derrames.
+</li>
+
+<li>
+Manejar el TRIzol y el cloroformo
+de acuerdo con sus fichas de datos
+de seguridad y las indicaciones institucionales,
+utilizando las condiciones de ventilación
+y protección adecuadas.
+</li>
+
+<li>
+Disponer los residuos químicos y biológicos
+de acuerdo con las indicaciones institucionales.
+</li>
+
+</ul>
+
+</div>
+
+</section>
+
+
+<!-- =========================================
+     NAVEGACIÓN INFERIOR
+========================================= -->
+
+<nav class="navegacion" aria-label="Navegación al finalizar">
+
+<a href="../index.html" class="boton">
+    ← Regresar al menú principal
+</a>
+
+<a href="#procedimiento" class="boton boton-naranja">
+    ↑ Volver al procedimiento
+</a>
+
+</nav>
+
+</main>
+
+
+<!-- =========================================
+     PIE DE PÁGINA
+========================================= -->
 
 <footer>
 
-    Universidad Anáhuac México
+<strong>Universidad Anáhuac México</strong>
 
-    <br>
+<br>
 
-    Facultad de Ciencias de la Salud
+Facultad de Ciencias de la Salud
 
-    <br>
+<br>
 
-    Licenciatura en Biotecnología | Laboratorio de Metabolómica 
+Licenciatura en Biotecnología
+
+<br>
+
+Ciencias Ómicas: Metabolómica
+
+<br>
+
+Dr. Manuel Lara Lozano
 
 </footer>
 
 </body>
 
 </html>
-```
