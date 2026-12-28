@@ -100,7 +100,7 @@ body{background:white}
 @media(max-width:600px){.video-grid{grid-template-columns:1fr}}
 @media print{.recurso,.video-grid{display:none}}
 
-/* VISOR 3D AÑADIDO */
+/* VISOR 3D */
 .grafica-3d{
   width:100%;
   min-width:0;
@@ -120,11 +120,40 @@ body{background:white}
   border-radius:10px;
   background:#fff;
 }
+
+/* FIGURA DE RESULTADOS */
+.imagen-paso{
+  margin:25px auto;
+  max-width:650px;
+  text-align:center;
+}
+.imagen-paso img{
+  display:block;
+  width:100%;
+  height:auto;
+  max-height:420px;
+  object-fit:contain;
+  background:#F8F8F8;
+  border:1px solid var(--borde);
+  border-radius:10px;
+  padding:8px;
+}
+.imagen-paso figcaption{
+  color:#666;
+  font-size:13px;
+  font-style:italic;
+  margin-top:10px;
+}
+
 @media(max-width:600px){
   .grafica-3d{padding:10px;margin:20px 0}
   .grafica-3d iframe{height:480px}
+  .imagen-paso{max-width:100%;margin:20px auto}
 }
-@media print{.grafica-3d iframe{display:none}}
+
+@media print{
+  .grafica-3d iframe{display:none}
+}
 </style>
 </head>
 
@@ -139,7 +168,7 @@ body{background:white}
 
 <main class="contenedor">
 
-<!-- BOTONES DE NAVEGACIÓN CORREGIDOS -->
+<!-- BOTONES DE NAVEGACIÓN -->
 <nav aria-label="Navegación de la práctica" class="navegacion">
   <a class="boton" href="../index.html">← Regresar al menú principal</a>
   <a class="boton boton-naranja" href="#seguridad">Leer precauciones ↓</a>
@@ -373,8 +402,9 @@ body{background:white}
 Explora las curvas de disociación de RT-qPCR mediante una visualización tridimensional interactiva.
 Puedes rotar y acercar la gráfica utilizando el mouse o los controles táctiles disponibles.
 </p>
+
 <iframe
-  src="https://manuellaramvz.github.io/Manuel-Laboratorio-Metabolomica/transcriptomica/melting_3D.html"
+  src="./melting_3D.html"
   title="Curvas de disociación RT-qPCR en 3D"
   width="100%"
   height="650"
@@ -383,14 +413,18 @@ Puedes rotar y acercar la gráfica utilizando el mouse o los controles táctiles
   allowfullscreen>
 </iframe>
 </div>
-   <!---------------------------->
-   <! Presentación de resultados >
-   <!---------------------------->
 
-    <figure class="imagen-paso">
-    <img alt="RT-qPCR" 
-      loading="lazy" src="recursos/imagenes_qPCR/RT-qPCR.png"/>
-  <figcaption>Figura 1. Se muestra la curva de amplificación (<strong>A</strong>) y la curva de disociación (<strong>B</strong>) de la muestra procesada y el control negativo (H2O).
+<!-- PRESENTACIÓN DE RESULTADOS -->
+<figure class="imagen-paso">
+  <img
+    alt="RT-qPCR"
+    loading="lazy"
+    src="recursos/imagenes_qPCR/RT-qPCR.png">
+  <figcaption>
+    Figura 1. Se muestra la curva de amplificación
+    (<strong>A</strong>) y la curva de disociación
+    (<strong>B</strong>) de la muestra procesada
+    y el control negativo (H2O).
   </figcaption>
 </figure>
 </section>
